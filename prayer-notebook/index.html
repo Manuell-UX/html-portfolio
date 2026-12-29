@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prayer notebook</title>
+<meta name="claude:search" content="A prayer notebook app for Christian believers, shown on a phone. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, highlight words with coloured markers, mark prayers as answered, and look back by month and year. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6e1235">
+<!-- app-only -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prayer">
+<!-- /app-only -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;
+--cover:#6e1235;--cover2:#560c28;--yellow:#ffdf4d;
+--page:light-dark(#ffffff,#1d1116);--ink:light-dark(#24101a,#f8ecf0);--soft:light-dark(#705a63,#c3a9b3);
+--line:light-dark(#ecdfe4,#3c2730);--tint:light-dark(#f9eef1,#2b1a21);--link:light-dark(#6e1235,#ffb3c8);--ground:light-dark(#f0cbd5,#30101d);
+--y:#ffe566;--p:#ffb0cb;--b:#a5dcff;--size:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid light-dark(#1769c2,#8cc8ff);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+/* app shell */
+#app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;background:var(--page);position:relative;overflow:hidden}
+main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;border-top:1px solid var(--line);background:var(--page);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
+nav a{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);padding:4px 0;min-height:48px;border-radius:10px;white-space:nowrap}
+nav a[aria-current]{color:var(--link);font-weight:700}
+nav .write{color:var(--ink)}
+nav .write span{background:var(--yellow);color:var(--cover);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-top:-28px;box-shadow:0 0 0 5px var(--page)}
+
+.top{background:var(--cover);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 20px}
+.top h1{font-size:32px}
+.top p{color:#f6d5df;margin-top:6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--cover);color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;position:sticky;top:0;z-index:3}
+.bar button,.bar a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border-radius:10px}
+.bar .save{background:var(--yellow);color:var(--cover);font-weight:700;padding:0 20px;border-radius:22px}
+.bar h1{font-size:20px}
+.pad{padding:20px 20px 52px}
+h2{font-size:22px;margin:30px 0 10px}
+
+/* the page tucked in the cover */
+.cover{padding-bottom:74px}
+.leaf{display:block;margin:-54px 16px 0;background:var(--page);border-radius:4px 14px 14px 4px;padding:20px 20px 18px;position:relative;box-shadow:0 1px 0 var(--line),0 14px 30px -14px #3a061a88,0 0 0 1px var(--line)}
+.leaf h2{margin:0 44px 12px 0;font-size:24px}
+.ruled{font-size:17px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
+.clip{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rib{position:absolute;top:-6px;right:20px;width:20px;height:54px;background:var(--yellow);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.leaf .meta{margin-top:14px}
+.meta{color:var(--soft);font-size:15px}
+.ok{display:inline-flex;gap:5px;align-items:center;font-weight:700;color:var(--link)}
+.ok svg{width:18px;height:18px;stroke-width:2.6}
+
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.quick a{background:var(--tint);border-radius:14px;padding:14px 6px 12px;display:grid;justify-items:center;gap:6px;font-weight:700;font-size:15px;text-align:center}
+.quick svg{color:var(--link);width:28px;height:28px}
+
+/* lists */
+ul{list-style:none;margin:0;padding:0}
+.rows a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.day{text-align:center;color:var(--soft);font-size:13px;line-height:1.2}
+.day b{display:block;font:400 26px/1 "Young Serif",Georgia,serif;color:var(--link)}
+.rows strong{display:block;line-height:1.3;overflow-wrap:anywhere}
+.rows .snip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.rows .meta{font-size:14px;margin-top:3px}
+.rows i.r{width:12px;height:26px;background:var(--yellow);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);margin-top:-13px}
+.ava{width:46px;height:46px;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center;font:400 20px "Young Serif",Georgia,serif}
+.ava.project{border-radius:12px;background:var(--tint);color:var(--link)}
+.month{position:sticky;top:0;background:var(--page);padding:12px 0 6px;margin:12px 0 0;font-size:20px;z-index:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 20px;margin:0 -20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--tint);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--cover);color:#fff;font-weight:700}
+.empty{text-align:center;padding:36px 12px;color:var(--soft)}
+.empty h2{color:var(--ink);margin:0 0 8px}
+
+/* entry */
+.entry h1{font-size:30px;overflow-wrap:anywhere}
+.facts{color:var(--soft);margin:0 0 10px}
+.facts a{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ref{font-weight:700;color:var(--link);margin-top:6px}
+.markers{display:flex;align-items:center;gap:6px;margin:18px 0 0;padding:6px 8px 6px 14px;background:var(--tint);border-radius:28px}
+.markers span{flex:1;font-weight:700;font-size:15px}
+.markers button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.markers button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0003}
+.markers button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--link)}
+.hint{font-size:15px;color:var(--soft);padding:8px 14px 0}
+#words{--lh:calc(var(--size)*1.8);font-size:var(--size);line-height:var(--lh);background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px) var(--lh));margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.y,.p,.b{color:#24101a;padding:.12em 0}.y{background:var(--y)}.p{background:var(--p)}.b{background:var(--b)}
+#words.on{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.answer{margin-top:24px;padding:16px 18px;border-radius:14px;background:var(--tint)}
+.answer h3{font-size:20px;margin-bottom:6px}
+.answer p{white-space:pre-wrap;overflow-wrap:anywhere}
+.btn{display:flex;width:100%;min-height:50px;align-items:center;justify-content:center;gap:8px;border-radius:25px;background:var(--cover);color:#fff;font-weight:700;padding:8px 20px;margin-top:16px;text-align:center}
+.btn.line{background:none;color:var(--link);box-shadow:inset 0 0 0 1.5px currentColor}
+.txt{min-height:44px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* forms */
+label,.lab{display:block;font-weight:700;margin:18px 0 6px}
+input:not([type=file]),textarea,select{width:100%;min-height:48px;border:1.5px solid light-dark(#a88b96,#7d5f6b);border-radius:12px;background:var(--page);padding:10px 14px;font-size:16px}
+textarea{resize:vertical;line-height:1.6}
+#f-text{min-height:210px;font-size:18px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--tint);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:46px;border-radius:11px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--cover);color:#fff;font-weight:700}
+.err{color:light-dark(#b3001e,#ff9aa8);font-weight:700;margin-top:8px}
+.search{position:relative;margin-bottom:10px}
+.search svg{position:absolute;left:13px;top:12px;color:var(--soft)}
+.search input{padding-left:46px}
+
+#toast{position:absolute;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--page);border-radius:14px;padding:6px 8px 6px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;z-index:9}
+#toast button{min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline}
+
+/* preview: a phone beside a short guide */
+#guide{display:none}
+@media(min-width:640px){
+.preview body{background:var(--ground)}
+.preview #stage{height:100%;display:grid;grid-template-columns:minmax(0,340px) auto;gap:clamp(24px,6vw,90px);align-items:center;justify-content:center;padding:20px 24px}
+.preview #guide{display:block}
+.preview #guide h1{font-size:clamp(32px,5vw,50px)}
+.preview #guide ol{padding-left:1.2em;margin:18px 0 0}
+.preview #guide li{margin:10px 0;padding-left:4px}
+.preview #guide small{display:block;margin-top:20px;font-size:14px}
+.preview #app{width:378px;height:min(800px,calc(100vh - 40px));border:9px solid #1a0a11;border-radius:46px;box-shadow:0 0 0 1.5px #6d5560,0 34px 60px -22px #2b0413aa;margin:0}
+.preview #app .top{padding-top:30px}
+.preview #app .bar{padding-top:14px}
+.preview nav{padding-bottom:14px}
+}
+#stage{height:100%}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="guide">
+<h1>Prayer notebook</h1>
+<ol>
+<li>Tap the page on the Home screen to open a prayer from 5 years ago.</li>
+<li>Pick a marker colour and slide across the words.</li>
+<li>Tap Write to add your own prayer.</li>
+<li>Open Journal and choose a year.</li>
+</ol>
+<small>This is a preview. The people and prayers in it are made up. Verses are from the King James Version.</small>
+</section>
+<div id="app">
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" hidden></div>
+<nav id="nav" aria-label="Main"></nav>
+</div>
+</div>
+<script>
+{
+const PREVIEW=false;
+document.documentElement.classList.toggle('preview',PREVIEW);
+const KEY='prayer-notebook',DRAFT=KEY+'-draft',PREF=KEY+'-pref';
+const $=s=>document.querySelector(s),main=$('#main'),nav=$('#nav'),toastEl=$('#toast');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+/* ---------- icons ---------- */
+const P={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+journal:'<path d="M12 6c-2-1.600-5-2-8-2v14c3 0 6 .4 8 2 2-1.600 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
+write:'<path d="m4 20 1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/>',
+people:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>',
+more:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+prayer:'<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.700C20 15 12 20 12 20z"/>',
+verse:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM12 7.500v7M9.500 10h5"/>',
+word:'<path d="M4 5h16v11h-9l-5 4v-4H4zM8 9.500h8M8 12.500h5"/>',
+back:'<path d="m14 5-7 7 7 7"/>',check:'<path d="m5 13 4.500 4.500L19 7"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
+ribbon:'<path d="M7 4h10v16l-5-4-5 4z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',project:'<path d="M4 20V9l8-5 8 5v11zM10 20v-6h4v6"/>'};
+const ic=(n,x='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${x}>${P[n]}</svg>`;
+const TYPE={prayer:'Prayer',verse:'Verse',word:'God shared'};
+
+/* ---------- dates (always the phone's own day) ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>iso(new Date());
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(s,o)=>dt(s).toLocaleDateString(undefined,o);
+const long=s=>fmt(s,{day:'numeric',month:'long',year:'numeric'});
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function span(s){ // whole years, else months, else days
+  const a=dt(s),b=dt(today());let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();
+  if(b.getDate()<a.getDate())m--;
+  if(m>=12)return plural(Math.floor(m/12),'year');
+  if(m>=1)return plural(m,'month');
+  return plural(Math.max(0,Math.round((b-a)/864e5)),'day');
+}
+function ago(s){
+  const t=today();if(s===t)return'today';if(s>t)return'on '+long(s);
+  return span(s)+' ago'+(s.slice(5)===t.slice(5)?' today':'');
+}
+
+/* ---------- storage ---------- */
+let db={v:1,subjects:[],entries:[]},broken=false;
+const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
+function clean(o){ // accept only well-formed records, from storage or a backup file
+  if(!o||!Array.isArray(o.entries)||!Array.isArray(o.subjects))throw Error('not a notebook');
+  const okId=x=>typeof x==='string'&&/^[a-z0-9]+$/i.test(x);
+  const subjects=o.subjects.filter(s=>s&&okId(s.id)&&s.name).map(s=>({id:s.id,name:String(s.name),kind:s.kind==='project'?'project':'person'}));
+  const entries=o.entries.filter(e=>e&&okId(e.id)&&isDate(e.date)&&TYPE[e.type]).map(e=>({id:e.id,type:e.type,date:e.date,title:String(e.title||''),text:String(e.text||''),ref:String(e.ref||''),
+    subject:subjects.some(s=>s.id===e.subject)?e.subject:'',star:!!e.star,
+    marks:Object.fromEntries(Object.entries(e.marks||{}).filter(([k,c])=>/^\d+$/.test(k)&&['y','p','b'].includes(c))),
+    answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}));
+  return{v:1,subjects,entries};
+}
+function load(){
+  const raw=read(KEY);
+  if(raw){try{db=clean(JSON.parse(raw));return}catch{put(KEY+'-damaged-'+Date.now(),raw)}}
+  db=PREVIEW?sample():{v:1,subjects:[],entries:[]};
+}
+function save(){
+  const ok=put(KEY,JSON.stringify(db));broken=!ok;
+  if(!ok)toast('This phone did not let the notebook save. Free some space, then try again.');
+  return ok;
+}
+
+function sample(){
+  const back=(y,days=0)=>{const n=new Date();return iso(new Date(n.getFullYear()-y,n.getMonth(),n.getDate()-days))};
+  const S=[['s1','Grace','person'],['s2','Daniel','person'],['s3','Community kitchen','project'],['s4','Mum','person']];
+  const E=[
+  ['prayer',back(5),'Peace for Grace','Lord, I lift up Grace today. She is waiting for her test results and she is afraid. Give her peace that does not depend on the news. Put the right doctors around her, and let her sleep tonight.','','s1',1,[17,26,'y'],[back(5,-24),'Grace called this morning. The results were clear. We cried and thanked God together.']],
+  ['verse',back(5,-3),'','Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.','Philippians 4:6','s1',0,[5,9,'b']],
+  ['word',back(4,70),'Do not hurry','This morning the word “wait” stayed with me. I have been trying to open every door myself. I believe God is asking me to be still and let Him go first.','','',1,[24,30,'p']],
+  ['prayer',back(3,40),'Mum’s knee surgery','Father, be with Mum in the operating room. Guide the hands of the surgeon and give her strength to walk again.','','s4',0,null,[back(3,-60),'She walked to church on her own.']],
+  ['verse',back(2,95),'For the kitchen','And the LORD answered me, and said, Write the vision, and make it plain upon tables, that he may run that readeth it.','Habakkuk 2:2','s3',1,[7,15,'y']],
+  ['prayer',back(2,90),'A place to cook','God, You see the families on our street. We need a room, a stove and people who will serve with joy. Show us the door You have already opened.','','s3',0,[21,28,'y']],
+  ['prayer',back(0,210),'Work for Daniel','Lord, Daniel has been without work since spring. Provide for his children. Remind him that his worth is not in a job title.','','s2',0,null],
+  ['prayer',back(0,34),'Volunteers','Thank You for six new helpers this month. Keep us kind to each other when we are tired.','','s3',0,null],
+  ['verse',back(0,12),'','I sought the LORD, and he heard me, and delivered me from all my fears.','Psalm 34:4','',0,[4,7,'p']],
+  ['prayer',back(0,3),'Daniel’s interview','He has a second interview on Monday. Give him calm words and favour with the people he meets.','','s2',1,[7,10,'b']]];
+  return{v:1,subjects:S.map(([id,name,kind])=>({id,name,kind})),entries:E.map(([type,date,title,text,ref,subject,star,m,a],i)=>{
+    const marks={};if(m)for(let k=m[0];k<=m[1];k++)marks[k]=m[2];
+    return{id:'e'+i,type,date,title,text,ref,subject,star:!!star,marks,answered:a?{date:a[0],note:a[1]}:null,updated:0}})};
+}
+
+/* ---------- small helpers ---------- */
+const entry=id=>db.entries.find(e=>e.id===id),subj=id=>db.subjects.find(s=>s.id===id);
+const newest=l=>[...l].sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated);
+const headline=e=>e.title||(e.type==='verse'&&e.ref)||'';
+let toastT;
+function toast(msg,undo){
+  clearTimeout(toastT);toastEl.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">Undo</button>':''}`;toastEl.hidden=false;
+  if(undo)$('#undo').onclick=()=>{toastEl.hidden=true;undo()};
+  toastT=setTimeout(()=>toastEl.hidden=true,undo?8000:4500);
+}
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+
+/* words and marks */
+function wordsHTML(e,live){
+  let w=-1,out='';const T=e.text.split(/(\s+)/);
+  T.forEach(t=>{if(!t)return;
+    if(/\S/.test(t)){w++;out+=`<span data-w="${w}" class="${e.marks[w]||''}"${live?' tabindex="0" role="button"':''}>${esc(t)}</span>`}
+    else out+=`<span data-g="${w}" class="${w>=0&&e.marks[w]&&e.marks[w]===e.marks[w+1]&&!t.includes('\n')?e.marks[w]:''}">${esc(t)}</span>`});
+  return out;
+}
+function moveMarks(oldText,newText,marks){ // keep marks on the same words after an edit
+  const a=oldText.split(/\s+/).filter(Boolean),b=newText.split(/\s+/).filter(Boolean),out={};
+  let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+  let s=0;while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s])s++;
+  for(const k in marks){const i=+k;if(i<p)out[i]=marks[k];else if(i>=a.length-s)out[i+b.length-a.length]=marks[k]}
+  return out;
+}
+
+const metaLine=e=>[TYPE[e.type],e.type==='verse'&&e.title&&e.ref?esc(e.ref):'',subj(e.subject)?'for '+esc(subj(e.subject).name):''].filter(Boolean).join(' · ');
+const row=(e,year)=>`<li><a href="#entry-${e.id}"><span class="day"><b>${+e.date.slice(8)}</b>${esc(fmt(e.date,year?{month:'short',year:'numeric'}:{weekday:'short'}))}</span>
+<span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}<span class="snip">${esc(e.text)}</span><span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}Answered</span>`:''}</span></span>${e.star?'<i class="r" role="img" aria-label="Important"></i>':'<span></span>'}</a></li>`;
+
+/* ---------- screens ---------- */
+const V={};
+function lookBack(){
+  const t=today(),old=db.entries.filter(e=>e.date<t).sort((a,b)=>a.date.localeCompare(b.date));
+  return old.find(e=>e.date.slice(5)===t.slice(5))||old.find(e=>e.date.slice(5,7)===t.slice(5,7)&&e.date.slice(0,4)<t.slice(0,4))||old.find(e=>(dt(t)-dt(e.date))/864e5>30);
+}
+V.home=()=>{
+  const e=lookBack(),s=e&&subj(e.subject);
+  const verb=e&&{prayer:s?`you prayed for ${s.name}`:'you prayed this',verse:'you kept this verse',word:'you wrote what God shared'}[e.type];
+  const open=db.subjects.map(s=>({s,l:db.entries.filter(x=>x.subject===s.id&&x.type==='prayer'&&!x.answered)})).filter(x=>x.l.length)
+    .map(x=>({...x,first:x.l.reduce((a,b)=>a.date<b.date?a:b)})).sort((a,b)=>a.first.date.localeCompare(b.first.date));
+  const a=e&&ago(e.date);
+  return`<header class="top cover"><h1>${esc(fmt(today(),{weekday:'long',day:'numeric',month:'long'}))}</h1></header>
+${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(a[0].toUpperCase()+a.slice(1))}, ${esc(verb)}</h2><div class="ruled"><div class="clip">${wordsHTML(e)}</div></div><p class="meta">${e.answered?`<span class="ok">${ic('check')}Answered ${esc(long(e.answered.date))}</span>`:esc(long(e.date))}</p></a>`
+:db.entries.length?`<a class="leaf" href="#write"><h2>What is on your heart today?</h2><p class="meta">As months pass, prayers from earlier times will appear here.</p></a>`
+:`<a class="leaf" href="#write"><i class="rib"></i><h2>Your first page</h2><div class="ruled">Write the vision, and make it plain upon tables, that he may run that readeth it.</div><p class="meta">Habakkuk 2:2 (KJV)</p><span class="btn">Write your first prayer</span></a>`}
+<div class="pad" style="padding-top:0"><div class="quick">${Object.keys(TYPE).map(t=>`<a href="#write" data-type="${t}">${ic(t)}${TYPE[t]}</a>`).join('')}</div>
+${open.length?`<h2>Still praying</h2><ul class="rows">${open.map(({s,first})=>`<li><a href="#for-${s.id}">${ava(s)}<span><strong>${esc(s.name)}</strong><span class="meta">Since ${esc(long(first.date))}</span></span><span class="meta">${span(first.date)}</span></a></li>`).join('')}</ul>`:''}</div>`;
+};
+const ava=s=>`<span class="ava ${s.kind}">${s.kind==='project'?ic('project'):esc([...s.name][0].toUpperCase())}</span>`;
+
+const F={q:'',show:'all',year:'all'};
+const SHOW={all:'All',prayer:'Prayers',verse:'Verses',word:'God shared',star:'Important',answered:'Answered'};
+V.journal=()=>{
+  const years=[...new Set(db.entries.map(e=>e.date.slice(0,4)))].sort().reverse();if(F.year!=='all'&&!years.includes(F.year))F.year='all';
+  return`<header class="top"><h1>Journal</h1></header><div class="pad"><div class="search">${ic('search')}<input id="q" type="search" placeholder="Search words, names or verses" aria-label="Search" value="${esc(F.q)}"></div>
+<div class="chips" role="group" aria-label="Year">${['all',...years].map(y=>`<button type="button" data-year="${y}" aria-pressed="${F.year===y}">${y==='all'?'Every year':y}</button>`).join('')}</div>
+<div class="chips" role="group" aria-label="Kind" style="margin-top:4px">${Object.entries(SHOW).map(([k,v])=>`<button type="button" data-show="${k}" aria-pressed="${F.show===k}">${v}</button>`).join('')}</div>
+<div id="list">${list()}</div></div>`;
+};
+function list(){
+  const q=F.q.trim().toLowerCase();
+  const l=newest(db.entries).filter(e=>(F.year==='all'||e.date.startsWith(F.year))&&(F.show==='all'||e.type===F.show||(F.show==='star'&&e.star)||(F.show==='answered'&&e.answered))
+    &&(!q||[e.title,e.text,e.ref,subj(e.subject)?.name,e.answered?.note,long(e.date)].join(' ').toLowerCase().includes(q)));
+  if(!l.length)return`<div class="empty"><h2>${db.entries.length?'Nothing found':'No pages yet'}</h2><p>${db.entries.length?'Try another year or a shorter word.':'What you write will be kept here by month and year.'}</p></div>`;
+  let m='',out='';
+  for(const e of l){const k=e.date.slice(0,7);if(k!==m){out+=`${m?'</ul>':''}<h2 class="month">${esc(fmt(e.date,{month:'long',year:'numeric'}))}</h2><ul class="rows">`;m=k}out+=row(e)}
+  return out+'</ul>';
+}
+
+V.people=()=>{
+  const g=k=>db.subjects.filter(s=>s.kind===k).map(s=>{const l=db.entries.filter(e=>e.subject===s.id),a=l.filter(e=>e.answered).length,f=l.map(e=>e.date).sort()[0];
+    return`<li><a href="#for-${s.id}">${ava(s)}<span><strong>${esc(s.name)}</strong><span class="meta">${f?`Since ${esc(fmt(f,{month:'long',year:'numeric'}))}`:'Nothing written yet'}${a?` · ${a} answered`:''}</span></span><span class="meta">${plural(l.length,'page')}</span></a></li>`}).join('');
+  const p=g('person'),j=g('project');
+  return`<header class="top"><h1>Praying for</h1></header><div class="pad">${p?`<h2 style="margin-top:0">People</h2><ul class="rows">${p}</ul>`:''}${j?`<h2>Projects</h2><ul class="rows">${j}</ul>`:''}
+${p||j?'':'<div class="empty"><h2>No one here yet</h2><p>When you write a prayer, choose who or what it is for. Their name will appear here.</p></div>'}<a class="btn line" href="#write">Write a new prayer</a></div>`;
+};
+V.for=id=>{
+  const s=subj(id);if(!s)return V.people();
+  const l=newest(db.entries.filter(e=>e.subject===id)),f=l.at(-1);
+  return`<div class="bar"><button type="button" data-act="back" aria-label="Back">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${esc(s.name)}</h1>${f?`<p>In your notebook since ${esc(long(f.date))}.</p>`:''}</header>
+<div class="pad"><a class="btn" href="#write" data-for="${id}" style="margin-top:0">Pray for ${esc(s.name)}</a><ul class="rows" style="margin-top:14px">${l.map(e=>row(e,1)).join('')}</ul>
+<label for="rename">Name</label><input id="rename" value="${esc(s.name)}" autocomplete="off"><div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><button class="txt" type="button" data-act="rename" data-id="${id}">Save name</button><button class="txt" type="button" data-act="unlist" data-id="${id}">Remove from list</button></div></div>`;
+};
+
+let pen='',answering=false;
+V.entry=id=>{
+  const e=entry(id);if(!e)return V.journal();const s=subj(e.subject);
+  return`<div class="bar"><button type="button" data-act="back" aria-label="Back">${ic('back')}</button><span style="display:flex"><button type="button" data-act="star" aria-pressed="${e.star}" aria-label="Mark as important">${ic('ribbon',e.star?'style="fill:var(--yellow);stroke:var(--yellow)"':'')}</button><a href="#edit-${id}" aria-label="Edit">${ic('write')}</a><button type="button" data-act="del" aria-label="Delete">${ic('trash')}</button></span></div>
+<article class="pad entry"><p class="facts">${esc(fmt(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}<br>${TYPE[e.type]}${s?` for <a href="#for-${s.id}">${esc(s.name)}</a>`:''}, ${esc(ago(e.date))}</p>
+${headline(e)?`<h1>${esc(headline(e))}</h1>`:''}${e.type==='verse'&&e.title&&e.ref?`<p class="ref">${esc(e.ref)}</p>`:''}
+<div class="markers" role="group" aria-label="Markers"><span>Mark words</span>${[['y','Yellow'],['p','Pink'],['b','Blue']].map(([c,n])=>`<button type="button" data-pen="${c}" style="--c:var(--${c})" aria-label="${n} marker" aria-pressed="${pen===c}"></button>`).join('')}</div>
+<p class="hint" ${pen?'':'hidden'}>Slide across the words to mark them. Tap a marked word to clear it. Tap the colour again when you finish.</p>
+<div id="words" class="${pen?'on':''}">${wordsHTML(e,!!pen)}</div>
+${e.answered?`<section class="answer"><h3>Answered ${esc(long(e.answered.date))}</h3>${e.answered.note?`<p>${esc(e.answered.note)}</p>`:''}<button class="txt" type="button" data-act="answering">Change</button> &nbsp; <button class="txt" type="button" data-act="unanswer">Not answered yet</button></section>`:''}
+${answering?`<section class="answer"><h3>How did God answer?</h3><label for="a-date">Date</label><input id="a-date" type="date" value="${e.answered?.date||today()}"><label for="a-note">What happened</label><textarea id="a-note" rows="4">${esc(e.answered?.note)}</textarea><p class="err" id="err" role="alert"></p><button class="btn" type="button" data-act="answer">Save answer</button></section>`
+:e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}This prayer was answered</button>`:''}</article>`;
+};
+
+/* writing */
+let D=null; // the page being written
+const blank=()=>({id:'',type:'prayer',title:'',text:'',ref:'',subject:'',name:'',kind:'person',date:'',star:false});
+const stored=()=>{try{return JSON.parse(read(DRAFT))}catch{return null}};
+const keep=()=>{if(D)put(DRAFT,JSON.stringify(D))};
+let preset=null;
+function form(){
+  return`<div class="bar"><button type="button" data-act="cancel">Close</button><h1>${D.id?'Edit page':'New page'}</h1><button type="button" class="save" data-act="save">Save</button></div>
+<div class="pad" style="padding-top:16px"><div class="seg" role="group" aria-label="Kind of page">${Object.entries(TYPE).map(([k,v])=>`<button type="button" data-kind="${k}" aria-pressed="${D.type===k}">${v}</button>`).join('')}</div>
+${D.type==='verse'?`<label for="f-ref">Bible reference</label><input id="f-ref" data-f="ref" value="${esc(D.ref)}" placeholder="Psalm 34:4" autocomplete="off">`:''}
+<label for="f-text">${{prayer:'Your prayer',verse:'The verse, and what it means to you',word:'What God shared with you'}[D.type]}</label><textarea id="f-text" data-f="text">${esc(D.text)}</textarea><p class="err" id="err" role="alert"></p>
+<label for="f-subject">Who or what is it for?</label><select id="f-subject" data-f="subject"><option value="">No one in particular</option>${['person','project'].map(k=>{const o=db.subjects.filter(s=>s.kind===k);return o.length?`<optgroup label="${k==='person'?'People':'Projects'}">${o.map(s=>`<option value="${s.id}" ${D.subject===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:''}).join('')}<option value="+" ${D.subject==='+'?'selected':''}>Add a new person or project</option></select>
+${D.subject==='+'?`<label for="f-name">Name</label><input id="f-name" data-f="name" value="${esc(D.name)}" autocomplete="off"><div class="seg" role="group" aria-label="Person or project" style="margin-top:10px">${[['person','Person'],['project','Project']].map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${D.kind===k}">${v}</button>`).join('')}</div>`:''}
+<label for="f-date">Date</label><input id="f-date" data-f="date" type="date" value="${esc(D.date||today())}"><p class="meta" style="margin-top:6px">Copying from a paper notebook? Choose the day you first wrote it.</p>
+<label for="f-title">Title (optional)</label><input id="f-title" data-f="title" value="${esc(D.title)}" autocomplete="off">
+${!D.id&&D.text.trim()?'<button class="txt" type="button" data-act="discard" style="margin-top:14px">Throw away this draft</button>':''}</div>`;
+}
+V.write=()=>{
+  const d=stored();D=d&&!d.id&&TYPE[d.type]?{...blank(),...d}:blank();
+  if(preset){if(preset.type)D.type=preset.type;if(preset.subject)D.subject=preset.subject;preset=null}
+  return form();
+};
+V.edit=id=>{
+  const e=entry(id);if(!e)return V.journal();const d=stored();
+  D=d&&d.id===id&&TYPE[d.type]?{...blank(),...d}:{...blank(),id,type:e.type,title:e.title,text:e.text,ref:e.ref,subject:e.subject,date:e.date};
+  return form();
+};
+function commit(){
+  if(!D.text.trim()&&!(D.type==='verse'&&D.ref.trim())){$('#err').textContent='Write something first, then save.';$('#f-text').focus();return}
+  const before=JSON.stringify(db);let subject=D.subject;
+  if(subject==='+'){
+    const name=D.name.trim(),same=db.subjects.find(s=>s.name.toLowerCase()===name.toLowerCase()&&s.kind===D.kind);
+    if(!name)subject='';else if(same)subject=same.id;else{subject=uid();db.subjects.push({id:subject,name,kind:D.kind})}
+  }
+  const old=D.id&&entry(D.id),text=D.text.replace(/\s+$/,'');
+  const e={...(old||{id:uid(),star:false,marks:{},answered:null}),type:D.type,title:D.title.trim(),text,ref:D.ref.trim(),subject,date:isDate(D.date)?D.date:(old?old.date:today()),updated:Date.now()};
+  if(old){e.marks=moveMarks(old.text,text,old.marks);db.entries[db.entries.indexOf(old)]=e}else db.entries.push(e);
+  if(!save()){db=JSON.parse(before);return} // words stay in the form
+  put(DRAFT,null);D=null;if(!PREVIEW)navigator.storage?.persist?.();
+  toast('Saved in your notebook');location.replace('#entry-'+e.id);
+}
+
+const pref=()=>{try{return JSON.parse(read(PREF))||{}}catch{return{}}};
+const SIZES={small:16,medium:18,large:23};
+const setSize=()=>document.documentElement.style.setProperty('--size',(SIZES[pref().size]||18)+'px');
+let sure=false;
+V.more=()=>`<header class="top"><h1>More</h1></header><div class="pad"><h2 style="margin-top:0">Reading size</h2><div class="seg" role="group" aria-label="Reading size">${Object.keys(SIZES).map(k=>`<button type="button" data-size="${k}" aria-pressed="${(pref().size||'medium')===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+${PREVIEW?`<h2>About this preview</h2><p>The people and prayers here are made up so you can see a notebook in use. Please do not keep real prayers in this preview. They stay only in this browser and can be lost.</p><button class="btn line" type="button" data-act="wipe">${sure?'Tap again to clear every page':'Try it with an empty notebook'}</button>${db.entries.some(e=>e.id==='e0')?'':'<button class="btn line" type="button" data-act="samples">Bring back the example pages</button>'}`
+:`<h2>Keep your notebook safe</h2><p>Your pages are kept only on this phone. No one else can read them, and a lost phone means lost pages. Save a backup file often, somewhere you trust.</p><button class="btn" type="button" data-act="backup">Save a backup file</button><button class="btn line" type="button" data-act="restore">Open a backup file</button><input id="file" type="file" accept=".json,application/json" hidden>
+<h2>Put it on your home screen</h2><p>iPhone: open this page in Safari, tap Share, then Add to Home Screen.</p><p style="margin-top:8px">Android: open it in Chrome, tap the three dots, then Install app or Add to Home screen.</p>`}</div>`;
+
+/* ---------- routing ---------- */
+const TABS=[['home','Home','home'],['journal','Journal','journal'],['write','Write','write'],['people','Praying for','people'],['more','More','more']];
+let at='';
+function render(){
+  const h=location.hash.slice(1)||'home',[v,id]=h.split(/-(.*)/s),name=V[v]?v:'home',y=main.scrollTop;
+  if(at!==h){pen='';answering=false;sure=false}
+  if(name!=='write'&&name!=='edit')D=null;
+  main.innerHTML=V[name](id);main.scrollTop=at===h?y:0;
+  const tab={entry:'journal',for:'people',edit:'journal'}[name]||name;
+  nav.hidden=name==='write'||name==='edit';
+  nav.innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${k}" ${tab===k?'aria-current="page"':''}><span>${ic(i)}</span>${l}</a>`).join('');
+  if(at&&at!==h)main.focus({preventScroll:true});at=h;
+}
+let depth=0;
+addEventListener('hashchange',()=>{depth++;render()});
+const back=()=>depth>0?(depth-=2,history.back()):go('home');
+
+/* ---------- actions ---------- */
+const current=()=>entry(at.split(/-(.*)/s)[1]);
+function change(fn){const b=JSON.stringify(db);fn();if(!save())db=JSON.parse(b);render()}
+const A={back,
+  star(){const e=current();change(()=>{e.star=!e.star;e.updated=Date.now()})},
+  del(){const e=current(),i=db.entries.indexOf(e);db.entries.splice(i,1);
+    if(!save()){db.entries.splice(i,0,e);return}
+    location.replace('#journal');toast('Page deleted',()=>{db.entries.push(e);save();go('entry-'+e.id)})},
+  answering(){answering=true;render();$('#a-note').focus()},
+  answer(){const e=current(),date=$('#a-date').value,note=$('#a-note').value.trim();
+    if(!isDate(date)){$('#err').textContent='Choose the date it was answered.';return}
+    answering=false;change(()=>{e.answered={date,note};e.updated=Date.now()})},
+  unanswer(){const e=current(),old=e.answered;answering=false;change(()=>{e.answered=null;e.updated=Date.now()});toast('Moved back to still praying',()=>change(()=>{e.answered=old}))},
+  save:commit,
+  cancel(){const had=!D.id&&D.text.trim();if(!had)put(DRAFT,null);D=null;back();if(had)toast('Kept as a draft. Tap Write to finish it.')},
+  discard(){const old={...D};put(DRAFT,null);D=null;render();toast('Draft thrown away',()=>{put(DRAFT,JSON.stringify(old));go('write')})},
+  rename(b){const n=$('#rename').value.trim();if(n)change(()=>{subj(b.dataset.id).name=n})},
+  unlist(b){const s=subj(b.dataset.id),l=db.entries.filter(e=>e.subject===s.id);
+    db.subjects=db.subjects.filter(x=>x!==s);l.forEach(e=>e.subject='');save();location.replace('#people');
+    toast('Removed. The pages are still in your journal.',()=>{db.subjects.push(s);l.forEach(e=>e.subject=s.id);save();render()})},
+  wipe(){if(!sure){sure=true;return render()}sure=false;db={v:1,subjects:[],entries:[]};save();put(DRAFT,null);go('home')},
+  samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
+  async backup(){
+    const name=`prayer-notebook-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+  },
+  restore(){$('#file').click()}
+};
+$('#app').addEventListener('click',ev=>{
+  const b=ev.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(b.matches('a[href="#write"]')){preset={type:d.type,subject:d.for};if(at==='write')render()}
+  if(d.act)A[d.act](b);
+  else if(d.pen){pen=pen===d.pen?'':d.pen;render();$(`[data-pen=${d.pen}]`).focus()}
+  else if(d.year){F.year=d.year;chips(b)}
+  else if(d.show){F.show=d.show;chips(b)}
+  else if(d.kind){D.type=d.kind;keep();render2()}
+  else if(d.sk){D.kind=d.sk;keep();render2()}
+  else if(d.size){put(PREF,JSON.stringify({size:d.size}));setSize();render()}
+});
+function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);$('#list').innerHTML=list()}
+function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y}
+main.addEventListener('input',ev=>{
+  if(ev.target.id==='q'){F.q=ev.target.value;$('#list').innerHTML=list();return}
+  const f=ev.target.dataset.f;if(!f||!D)return;D[f]=ev.target.value;keep();
+  if(f==='subject'){render2();if(D.subject==='+')$('#f-name').focus();else $('#f-subject').focus()}
+});
+main.addEventListener('change',async ev=>{
+  if(ev.target.id!=='file'||!ev.target.files[0])return;
+  try{const n=clean(JSON.parse(await ev.target.files[0].text()));let c=0;
+    const b=JSON.stringify(db);
+    for(const s of n.subjects)if(!subj(s.id))db.subjects.push(s);
+    for(const e of n.entries){const o=entry(e.id);if(!o){db.entries.push(e);c++}else if(e.updated>o.updated){db.entries[db.entries.indexOf(o)]=e;c++}}
+    if(!save()){db=JSON.parse(b);return}
+    toast(c?`${plural(c,'page')} added from the backup`:'Everything in that backup is already here');
+  }catch{toast('That file is not a prayer notebook backup.')}
+  ev.target.value='';
+});
+
+/* marker: slide over words like a pen; a vertical swipe still scrolls */
+let M=null;
+const at_=(x,y)=>{const w=document.elementFromPoint(x,y)?.closest('#words [data-w]');return w?+w.dataset.w:null};
+function paint(e){for(const s of $('#words').children){const w=+(s.dataset.w??s.dataset.g);s.className=s.dataset.w!=null?e.marks[w]||'':w>=0&&e.marks[w]&&e.marks[w]===e.marks[w+1]&&!s.textContent.includes('\n')?e.marks[w]:''}}
+function stroke(to){const m={...M.base};for(let i=Math.min(M.from,to);i<=Math.max(M.from,to);i++)M.erase?delete m[i]:m[i]=pen;M.e.marks=m;paint(M.e)}
+main.addEventListener('pointerdown',ev=>{
+  if(!pen||ev.button)return;const w=ev.target.closest('#words [data-w]');if(!w)return;
+  const e=current(),i=+w.dataset.w;M={e,from:i,base:e.marks,erase:e.marks[i]===pen,id:ev.pointerId};stroke(i);
+});
+addEventListener('pointermove',ev=>{if(!M||ev.pointerId!==M.id)return;const i=at_(ev.clientX,ev.clientY);if(i!=null)stroke(i)});
+function lift(ok){if(!M)return;const m=M;M=null;if(ok){m.e.updated=Date.now();if(save())return}m.e.marks=m.base;paint(m.e)}
+addEventListener('pointerup',ev=>{if(M&&ev.pointerId===M.id)lift(true)});
+addEventListener('pointercancel',()=>lift(false));
+main.addEventListener('keydown',ev=>{
+  const w=pen&&ev.target.closest('#words [data-w]');if(!w||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();
+  const e=current(),i=+w.dataset.w;M={e,from:i,base:e.marks,erase:e.marks[i]===pen};stroke(i);lift(true);
+});
+addEventListener('storage',ev=>{if(ev.key===KEY&&!D){load();render()}});
+
+load();setSize();render();
+if(!PREVIEW&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
