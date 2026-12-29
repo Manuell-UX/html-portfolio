@@ -1,6 +1,6 @@
 {
-  "name": "Prayer Notebook",
-  "short_name": "Prayer",
+  "name": "My Prayer Pages",
+  "short_name": "Prayer Pages",
   "description": "A notebook for prayers, verses and what God shares with you.",
   "start_url": "./",
   "scope": "./",
@@ -8,8 +8,23 @@
   "background_color": "#6e1235",
   "theme_color": "#6e1235",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

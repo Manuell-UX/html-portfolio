@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Prayer notebook</title>
-<meta name="claude:search" content="A prayer notebook app for Christian believers, shown on a phone. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
+<title>My Prayer Pages</title>
+<meta name="claude:search" content="My Prayer Pages, a prayer notebook app for Christian believers, shown on a phone. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6e1235">
 <!-- app-only -->
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Prayer">
+<meta name="apple-mobile-web-app-title" content="My Prayer Pages">
 <!-- /app-only -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,13 +183,14 @@ textarea{resize:vertical;line-height:1.6}
 const PREVIEW=false;
 const HELPER=''; // web address of the Bible helper's server, such as https://name.vercel.app (empty: not turned on)
 document.documentElement.classList.toggle('preview',PREVIEW);
-const KEY='prayer-notebook',DRAFT=KEY+'-draft',PREF=KEY+'-pref';
+const KEY='prayer-notebook', // never change this: people's saved pages are stored under it
+  DRAFT=KEY+'-draft',PREF=KEY+'-pref';
 const RULES=null; // the preview build puts the helper's instructions here; the real app keeps them on the server
 
 /* ---------- words on screen, in both languages ---------- */
 const STR={
 en:{
- app:'Prayer notebook',main:'Main',language:'Language',settings:'Settings',
+ app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
  guide:['Choose English or Français at the top of the Home screen.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
@@ -222,7 +223,7 @@ en:{
  safe:'Keep your notebook safe',safeText:'Your pages are kept only on this phone. A lost phone means lost pages, so save a backup file often, somewhere you trust.',backup:'Save a backup file',restore:'Open a backup file',
  homeScreen:'Put it on your home screen',ios:'iPhone: open this page in Safari, tap Share, then Add to Home Screen.',android:'Android: open it in Chrome, tap the three dots, then Install app or Add to Home screen.',
  deleted:'Page deleted',pickDate:'Choose the date it was answered.',backStill:'Moved back to still praying',draftKept:'Kept as a draft. Tap Write to finish it.',draftGone:'Draft thrown away',unlisted:'Removed. The pages are still in your journal.',
- added:n=>`${n} added from the backup`,same:'Everything in that backup is already here',badFile:'That file is not a prayer notebook backup.',
+ added:n=>`${n} added from the backup`,same:'Everything in that backup is already here',badFile:'That file is not a My Prayer Pages backup.',
  helper:'Bible helper',helperIntro:'Ask for a verse, the meaning of a passage, or help finding words to pray.',
  starts:['Which verses help when I am afraid?','What does the Bible say about forgiveness?','Explain Psalm 23 in simple words','Help me pray for someone who is sick'],
  askHint:'Ask your question',send:'Send',stop:'Stop',thinking:'Looking for an answer…',newTalk:'New conversation',
@@ -232,7 +233,7 @@ en:{
  askErr:{off:'The Bible helper is not turned on yet.',denied:'The helper needs your permission to answer. Reload the page to be asked again.',busy:'Too many questions right now. Please try again a little later.',refused:'The helper cannot answer that. Try asking in another way.',offline:'You need internet to ask a question. Your notebook still works without it.',failed:'The answer did not arrive. Please try again.'}
 },
 fr:{
- app:'Carnet de prière',main:'Navigation',language:'Langue',settings:'Réglages',
+ app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
  guide:['Choisissez English ou Français en haut de l’accueil.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
@@ -265,7 +266,7 @@ fr:{
  safe:'Protégez votre carnet',safeText:'Vos pages sont gardées seulement sur ce téléphone. Si vous le perdez, vous perdez vos pages. Enregistrez souvent une sauvegarde dans un endroit sûr.',backup:'Enregistrer une sauvegarde',restore:'Ouvrir une sauvegarde',
  homeScreen:'Ajouter à l’écran d’accueil',ios:'iPhone : ouvrez cette page dans Safari, touchez Partager, puis Sur l’écran d’accueil.',android:'Android : ouvrez-la dans Chrome, touchez les trois points, puis Installer l’application ou Ajouter à l’écran d’accueil.',
  deleted:'Page supprimée',pickDate:'Choisissez la date de la réponse.',backStill:'Remise dans les prières en cours',draftKept:'Brouillon gardé. Touchez Écrire pour le finir.',draftGone:'Brouillon jeté',unlisted:'Retiré. Les pages restent dans votre journal.',
- added:n=>`${n} ajoutée(s) depuis la sauvegarde`,same:'Tout le contenu de cette sauvegarde est déjà ici',badFile:'Ce fichier n’est pas une sauvegarde du carnet de prière.',
+ added:n=>`${n} ajoutée(s) depuis la sauvegarde`,same:'Tout le contenu de cette sauvegarde est déjà ici',badFile:'Ce fichier n’est pas une sauvegarde de Mes pages de prière.',
  helper:'Aide biblique',helperIntro:'Demandez un verset, le sens d’un passage, ou de l’aide pour trouver les mots d’une prière.',
  starts:['Quels versets lire quand j’ai peur ?','Que dit la Bible sur le pardon ?','Expliquez le Psaume 23 avec des mots simples','Aidez-moi à prier pour une personne malade'],
  askHint:'Posez votre question',send:'Envoyer',stop:'Arrêter',thinking:'Je cherche une réponse…',newTalk:'Nouvelle conversation',
@@ -376,7 +377,10 @@ function sample(){
     return{id:'e'+i,type,date,title,text,ref,subject:who<0?'':'s'+who,star:!!star,marks,answered:done?{date:done,note}:null,updated:0}})};
 }
 function setLang(l){
-  const old=lang;lang=STR[l]?l:'en';T=STR[lang];document.documentElement.lang=lang;if(!PREVIEW)document.title=T.app;
+  const old=lang;lang=STR[l]?l:'en';T=STR[lang];document.documentElement.lang=lang;if(!PREVIEW){ // the name under the icon follows the language chosen before installing
+    document.title=T.app;$('meta[name=apple-mobile-web-app-title]').content=T.app;
+    const m=$('link[rel=manifest]'),h=lang==='fr'?'manifest.fr.webmanifest':'manifest.webmanifest';if(m.getAttribute('href')!==h)m.setAttribute('href',h);
+  }
   if(PREVIEW){
     $('#guide').innerHTML=`<h1>${T.app}</h1><ol>${T.guide.map(x=>`<li>${x}</li>`).join('')}</ol><small>${T.guideNote}</small>`;
     if(old!==lang&&db.entries.length){ // untouched example pages follow the language
@@ -643,7 +647,7 @@ const A={back,
   wipe(){if(!sure){sure=true;return render()}sure=false;db={v:1,subjects:[],entries:[]};save();put(DRAFT,null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
-    const name=`prayer-notebook-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
+    const name=`${lang==='fr'?'mes-pages-de-priere':'my-prayer-pages'}-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
   },
