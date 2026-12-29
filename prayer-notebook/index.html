@@ -64,7 +64,7 @@ h2{font-size:22px;margin:30px 0 10px}
 .tools a{width:44px;height:44px;display:grid;place-items:center}
 
 /* bible helper */
-.ask{min-height:100%;display:flex;flex-direction:column}
+.helper{min-height:100%;display:flex;flex-direction:column}
 .talk{flex:1;padding:18px 20px 8px;display:flex;flex-direction:column;gap:14px}
 .me{align-self:flex-end;max-width:88%;background:var(--cover);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ai p{margin:0 0 10px;overflow-wrap:anywhere;font-size:17px}
@@ -552,7 +552,7 @@ ${chat.turns.map(t=>t.role==='user'?`<div class="me">${esc(t.content)}</div>`:`<
 ${chat.busy?`<div class="ai" id="live">${chat.live?answerHTML(chat.live,true):`<p class="meta">${T.thinking}</p>`}</div>`:''}${chat.err?`<p class="err" role="alert">${T.askErr[chat.err]}</p>`:''}
 ${chat.turns.length&&!chat.busy?`<button class="txt" type="button" data-act="newtalk" style="align-self:flex-start">${T.newTalk}</button>`:''}`;
 const sendHTML=()=>chat.busy?`<button type="button" data-act="stop">${T.stop}</button>`:`<button type="button" data-act="send">${T.send}</button>`;
-V.ask=()=>`<div class="ask"><header class="top"><h1>${T.helper}</h1></header><div class="talk" id="talk">${talkHTML()}</div>
+V.ask=()=>`<div class="helper"><header class="top"><h1>${T.helper}</h1></header><div class="talk" id="talk">${talkHTML()}</div>
 <div class="send"><div><textarea id="ask-q" rows="1" maxlength="3000" aria-label="${T.askHint}" placeholder="${T.askHint}">${esc(chat.draft)}</textarea><span id="ask-b">${sendHTML()}</span></div><p>${T.askNote}</p></div></div>`;
 const grow=()=>{const q=$('#ask-q');if(q){q.style.height='auto';q.style.height=Math.min(150,q.scrollHeight+3)+'px'}};
 function drawTalk(){if(!$('#talk'))return;$('#talk').innerHTML=talkHTML();$('#ask-b').innerHTML=sendHTML();const q=$('#ask-q');if(q.value!==chat.draft)q.value=chat.draft;grow()}
