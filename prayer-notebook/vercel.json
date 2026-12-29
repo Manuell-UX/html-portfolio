@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "https://manuell-ux.github.io/html-portfolio/prayer-notebook/",
+      "permanent": false
+    }
+  ]
+}

@@ -181,6 +181,7 @@ textarea{resize:vertical;line-height:1.6}
 <script>
 {
 const PREVIEW=false;
+const HELPER=''; // web address of the Bible helper's server, such as https://name.vercel.app (empty: not turned on)
 document.documentElement.classList.toggle('preview',PREVIEW);
 const KEY='prayer-notebook',DRAFT=KEY+'-draft',PREF=KEY+'-pref';
 const RULES=null; // the preview build puts the helper's instructions here; the real app keeps them on the server
@@ -226,6 +227,7 @@ en:{
  starts:['Which verses help when I am afraid?','What does the Bible say about forgiveness?','Explain Psalm 23 in simple words','Help me pray for someone who is sick'],
  askHint:'Ask your question',send:'Send',stop:'Stop',thinking:'Looking for an answer…',newTalk:'New conversation',
  askNote:'Answers come from an AI, not a pastor, and it can make mistakes. Check verses in your own Bible. Only what you send here goes to the AI, not your notebook.',
+ askPrivacy:'Your question goes over the internet to Anthropic, the company that makes the AI, which can keep it for about 30 days. Please leave out full names and private details.',
  keepVerse:'Keep in my notebook',
  askErr:{off:'The Bible helper is not turned on yet.',denied:'The helper needs your permission to answer. Reload the page to be asked again.',busy:'Too many questions right now. Please try again a little later.',refused:'The helper cannot answer that. Try asking in another way.',offline:'You need internet to ask a question. Your notebook still works without it.',failed:'The answer did not arrive. Please try again.'}
 },
@@ -268,6 +270,7 @@ fr:{
  starts:['Quels versets lire quand j’ai peur ?','Que dit la Bible sur le pardon ?','Expliquez le Psaume 23 avec des mots simples','Aidez-moi à prier pour une personne malade'],
  askHint:'Posez votre question',send:'Envoyer',stop:'Arrêter',thinking:'Je cherche une réponse…',newTalk:'Nouvelle conversation',
  askNote:'Les réponses viennent d’une IA, pas d’un pasteur, et elle peut se tromper. Vérifiez les versets dans votre Bible. Seul ce que vous envoyez ici va à l’IA, pas votre carnet.',
+ askPrivacy:'Votre question passe par internet jusqu’à Anthropic, l’entreprise qui fabrique l’IA, qui peut la garder environ 30 jours. N’écrivez pas de noms complets ni de détails privés.',
  keepVerse:'Garder dans mon carnet',
  askErr:{off:'L’aide biblique n’est pas encore activée.',denied:'L’aide a besoin de votre accord pour répondre. Rechargez la page pour choisir de nouveau.',busy:'Trop de questions en ce moment. Réessayez un peu plus tard.',refused:'L’aide ne peut pas répondre à cela. Essayez de poser la question autrement.',offline:'Il faut internet pour poser une question. Votre carnet marche sans connexion.',failed:'La réponse n’est pas arrivée. Veuillez réessayer.'}
 }};
@@ -547,7 +550,7 @@ function answerHTML(text,live){ // a verse arrives on its own line as [[referenc
     if(m){const ref=m[1].trim(),t=m[2].trim();return`<div class="vs"><b>${esc(ref)}</b><p>${esc(t)}</p>${live?'':`<button class="txt" type="button" data-act="keepverse" data-ref="${esc(ref)}" data-text="${esc(t)}">${T.keepVerse}</button>`}</div>`}
     return`<p>${esc(l.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'$1: $2').replace(/^#+\s*/,'')).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p>`}).join('');
 }
-const talkHTML=()=>`${chat.turns.length||chat.busy?'':`<p style="font-size:17px">${T.helperIntro}</p><div class="starts">${T.starts.map(q=>`<button type="button" data-q="${esc(q)}">${q}</button>`).join('')}</div>`}
+const talkHTML=()=>`${chat.turns.length||chat.busy?'':`<p style="font-size:17px">${T.helperIntro}</p><div class="starts">${T.starts.map(q=>`<button type="button" data-q="${esc(q)}">${q}</button>`).join('')}</div>${PREVIEW?'':`<p class="meta">${T.askPrivacy}</p>`}`}
 ${chat.turns.map(t=>t.role==='user'?`<div class="me">${esc(t.content)}</div>`:`<div class="ai">${answerHTML(t.content)}</div>`).join('')}
 ${chat.busy?`<div class="ai" id="live">${chat.live?answerHTML(chat.live,true):`<p class="meta">${T.thinking}</p>`}</div>`:''}${chat.err?`<p class="err" role="alert">${T.askErr[chat.err]}</p>`:''}
 ${chat.turns.length&&!chat.busy?`<button class="txt" type="button" data-act="newtalk" style="align-self:flex-start">${T.newTalk}</button>`:''}`;
@@ -563,10 +566,11 @@ async function reply(turns,signal,onText){ // resolves to the whole answer, or r
     const sample=await window.claude?.use('sample');if(!sample)throw{code:'off'};
     return(await sample([{role:'user',content:RULES(lang)},...turns],{cache:false,signal,onText:({text})=>onText(text)})).text;
   }
+  if(!HELPER)throw{code:'off'};
   if(navigator.onLine===false)throw{code:'offline'};
   let text='';
   try{
-    const res=await fetch('api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang,messages:turns}),signal});
+    const res=await fetch(HELPER+'/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang,messages:turns}),signal});
     if(!res.ok)throw{code:res.status===429?'busy':[404,405,501,503].includes(res.status)?'off':'failed'};
     const rd=res.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',end=false;
     for(;;){const{done,value}=await rd.read();if(done)break;buf+=value;const lines=buf.split('\n');buf=lines.pop();

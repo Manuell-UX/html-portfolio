@@ -3,6 +3,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { rules } from './_prompt.js';
 
+// The web addresses whose pages may use the helper.
+const APP_ORIGINS = ['https://manuell-ux.github.io'];
 const MODEL = 'claude-opus-5-6';
 const MAX_TURNS = 11;
 const PER_WINDOW = 15; // questions per visitor
@@ -29,12 +31,18 @@ function valid(body) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'failed' });
-  // Only this app's own pages may use the helper from a browser.
+  // Only the app's own pages may use the helper from a browser.
   const origin = req.headers.origin;
-  let sameSite = false;
-  try { sameSite = new URL(origin).host === req.headers.host; } catch {}
-  if (!sameSite) return res.status(403).json({ error: 'failed' });
+  if (!APP_ORIGINS.includes(origin)) return res.status(403).json({ error: 'failed' });
+  res.setHeader('access-control-allow-origin', origin);
+  res.setHeader('vary', 'origin');
+  if (req.method === 'OPTIONS') { // the browser asks first whether it may send a question
+    res.setHeader('access-control-allow-methods', 'POST');
+    res.setHeader('access-control-allow-headers', 'content-type');
+    res.setHeader('access-control-max-age', '86400');
+    return res.status(204).end();
+  }
+  if (req.method !== 'POST') return res.status(405).json({ error: 'failed' });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'off' });
   if (!valid(req.body)) return res.status(400).json({ error: 'failed' });
   if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim())) return res.status(429).json({ error: 'busy' });
