@@ -1,0 +1,8 @@
+{
+  "name": "prayer-notebook",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "preview": "node tools/build-preview.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" }
+}
