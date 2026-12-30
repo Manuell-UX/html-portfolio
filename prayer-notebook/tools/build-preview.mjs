@@ -10,6 +10,7 @@ const swap = (from, to) => {
 };
 html = html.replace(/<!-- app-only -->[\s\S]*?<!-- \/app-only -->\n/, '');
 swap('const PREVIEW=false', 'const PREVIEW=true');
+if (process.argv[3]) swap("const TONE='wine'", `const TONE='${process.argv[3]}'`); // open in another colour: ... <output.html> sky
 swap('const RULES=null', 'const RULES=' + rules.toString().replaceAll('</', '<\\/'));
 // A pretend account that lives only inside the preview, on the same device: nothing is sent anywhere.
 swap('const CLOUD=null', `const CLOUD=(()=>{

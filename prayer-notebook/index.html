@@ -5,8 +5,8 @@
 <title>My Prayer Pages</title>
 <meta name="claude:search" content="My Prayer Pages, a prayer notebook app for Christian believers, shown on a phone and drawn like an old printed Bible, with white pages and black ink drawings touched with gold, coral and green. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, group people into categories such as family or pastors, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme:light)" content="#83a0be">
-<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#6e1235">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#4a0c24">
 <!-- app-only -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -33,6 +33,15 @@
 --y:#ffe566;--p:#ffb0cb;--b:#a5dcff;--size:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
+/* wine: the app's first colour, a wine red top over white pages and pale rose boxes */
+:root[data-tone=wine]{--wine:light-dark(#6e1235,#4a0c24);--wall:var(--page);--wallbar:linear-gradient(var(--wine),var(--wine));--over:var(--wine);--gap:var(--wine);--onhead:#fff;--headsoft:#f6d5df;--head:var(--tint);
+--cover:light-dark(#6e1235,#ffb3c8);--on:light-dark(#fff,#24101a);--link:var(--cover);--thin:light-dark(#6e123540,#ffffff4d);--page:light-dark(#fff,#1d1116);--ink:light-dark(#24101a,#f8ecf0);--soft:light-dark(#705a63,#c3a9b3);--line:light-dark(#ecdfe4,#3c2730);--tint:light-dark(#f9eef1,#2b1a21);--edge:light-dark(#a88b96,#7d5f6b);--ground:light-dark(#f0cbd5,#30101d)}
+[data-tone=wine] :is(.top,.bar){--thin:#ffffff66;--head:var(--wine);--line-ink:#fff;--cut:var(--wine);--ol:#0000}
+[data-tone=wine] :is(.top,.bar) :focus-visible{outline-color:#8cc8ff}
+[data-tone=wine] :is(.stamp,.ava){color:var(--ink)}[data-tone=wine] .top :is(.stamp,.ava){color:#fff}
+[data-tone=wine] :is(nav,.send,.month){background:var(--page)}
+[data-tone=wine] .me-name{text-shadow:0 0 5px var(--wine),0 0 2px var(--wine)}
+[data-tone=wine] .cover .scene{-webkit-mask-image:none;mask-image:none}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -215,6 +224,7 @@ input:not([type=file]),textarea,select{width:100%;min-height:48px;border:1px sol
 textarea{resize:vertical;line-height:1.6}
 #f-text{min-height:226px;font-size:18px;line-height:36px;padding:4px 14px;border:1px solid var(--edge);background:repeating-linear-gradient(var(--page) 0 35px,var(--line) 35px 36px) 0 4px local var(--page)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--tint);border-radius:10px;padding:4px;gap:4px}
+.swatch{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003,0 0 0 2px #fff}
 .looks button{display:grid;justify-items:center;align-content:center;gap:5px;padding:10px 2px}
 .seg button{min-height:46px;border-radius:7px;font-size:15px}
 @media(max-width:359px){.looks button{font-size:13px}.way button{font-size:14px}}
@@ -240,6 +250,7 @@ nav{padding-left:max(6px,calc((100cqw - 640px)/2));padding-right:max(6px,calc((1
 .top.cover{--sw:min(100cqw,820px,84cqh);padding-bottom:calc(var(--sw)*.47)}
 .top.cover .scene{width:var(--sw);left:calc((100% - var(--sw))/2);height:calc(var(--sw)*.513);-webkit-mask-image:linear-gradient(#000 78%,#0000),linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask-image:linear-gradient(#000 78%,#0000),linear-gradient(90deg,#0000,#000 14% 86%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 .inkbar button{flex-basis:52px}.inkbar .dot::before{width:26px;height:26px}
+[data-tone=wine] .top.cover .scene{-webkit-mask-image:linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask-image:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}
 #toast{left:max(16px,calc((100cqw - 560px)/2));right:max(16px,calc((100cqw - 560px)/2))}
 }
 
@@ -337,7 +348,7 @@ en:{
   ['How long',['We keep your pages until you delete them or your account. Safety copies can keep them for a few more days, then they are erased too.']],
   ['Your rights',['You can read and correct your pages in the app, take them with you with a backup file, and stop at any time by deleting your account, in Settings.',`Questions or requests: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(contact email to be added)'}. You can also complain to the privacy office where you live, if there is one: for example the Office of the Privacy Commissioner in Canada, or the Commission d’accès à l’information in Quebec.`]]]},
  hand:{way:'How to write',type:'Type',write:'Write by hand',tools:'Pens',inks:{k:'Black pen',u:'Blue pen',r:'Red pen',y:'Yellow marker'},erase:'Eraser',redo:'Redo',page:'Handwritten page',finger:'Write with a finger',fingerNote:'Turn this off to scroll with your fingers and write only with a pen.',note:'Handwriting cannot be searched. Add a title to find this page easily later.',full:'This page is full. Save it, then start a new one.',missing:'This handwriting is not on this device yet. Open the app with internet, signed in to your account.'},
- look:'Light or dark',looks:{light:'Light',dark:'Dark',auto:'Automatic'},lookNote:'Automatic does the same as your phone.',
+ tone:'Color',tones:{sky:'Sky blue',wine:'Wine red'},look:'Light or dark',looks:{light:'Light',dark:'Dark',auto:'Automatic'},lookNote:'Automatic does the same as your phone.',
  size:'Reading size',sizes:{small:'Small',medium:'Medium',large:'Large'},
  about:'About this preview',aboutText:'The people and prayers here are made up so you can see a notebook in use. Please do not keep real prayers in this preview. They stay only in this browser and can be lost.',
  wipe:'Try it with an empty notebook',wipeSure:'Tap again to clear every page',samples:'Bring back the example pages',
@@ -407,7 +418,7 @@ fr:{
   ['Combien de temps',['Nous gardons vos pages jusqu’à ce que vous les supprimiez, ou que vous supprimiez votre compte. Des copies de sécurité peuvent les garder quelques jours de plus, puis elles sont effacées aussi.']],
   ['Vos droits',['Vous pouvez lire et corriger vos pages dans l’application, les emporter avec une sauvegarde, et arrêter à tout moment en supprimant votre compte, dans Réglages.',`Questions ou demandes : ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(e-mail de contact à ajouter)'}. Vous pouvez aussi vous plaindre auprès de l’organisme qui protège la vie privée là où vous vivez, s’il y en a un : par exemple le Commissariat à la protection de la vie privée au Canada, ou la Commission d’accès à l’information au Québec.`]]]},
  hand:{way:'Comment écrire',type:'Clavier',write:'À la main',tools:'Stylos',inks:{k:'Stylo noir',u:'Stylo bleu',r:'Stylo rouge',y:'Surligneur jaune'},erase:'Gomme',redo:'Rétablir',page:'Page écrite à la main',finger:'Écrire avec le doigt',fingerNote:'Décochez pour faire défiler avec les doigts et écrire seulement au stylet.',note:'La recherche ne lit pas l’écriture à la main. Ajoutez un titre pour retrouver cette page facilement.',full:'Cette page est pleine. Gardez-la, puis commencez-en une autre.',missing:'Cette page écrite à la main n’est pas encore sur cet appareil. Ouvrez l’application avec internet, connecté à votre compte.'},
- look:'Clair ou sombre',looks:{light:'Clair',dark:'Sombre',auto:'Automatique'},lookNote:'Automatique suit le réglage de votre téléphone.',
+ tone:'Couleur',tones:{sky:'Bleu ciel',wine:'Rouge vin'},look:'Clair ou sombre',looks:{light:'Clair',dark:'Sombre',auto:'Automatique'},lookNote:'Automatique suit le réglage de votre téléphone.',
  size:'Taille du texte',sizes:{small:'Petite',medium:'Moyenne',large:'Grande'},
  about:'À propos de cet aperçu',aboutText:'Les personnes et les prières sont inventées pour montrer un carnet déjà utilisé. N’y gardez pas de vraies prières. Elles restent seulement dans ce navigateur et peuvent être perdues.',
  wipe:'Essayer avec un carnet vide',wipeSure:'Touchez encore pour tout effacer',samples:'Remettre les pages d’exemple',
@@ -477,7 +488,7 @@ ht:{
   ['Konbyen tan',['Nou kenbe paj ou yo jiskaske ou efase yo, oswa ou efase kont ou. Kopi sekirite yo ka kenbe yo kèk jou anplis, epi yo efase tou.']],
   ['Dwa ou',['Ou ka li epi korije paj ou yo nan aplikasyon an, pran yo ak ou nan yon kopi, epi sispann nenpòt lè si ou efase kont ou, nan Reglaj.',`Kesyon oswa demann: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(imèl kontak la ap vini)'}. Ou ka pote plent tou nan biwo ki pwoteje vi prive kote w ap viv la, si gen youn: pa egzanp Commissariat à la protection de la vie privée nan Kanada, oswa Commission d’accès à l’information nan Kebèk.`]]]},
  hand:{way:'Kijan pou ekri',type:'Klavye',write:'Ekri alamen',tools:'Plim',inks:{k:'Plim nwa',u:'Plim ble',r:'Plim wouj',y:'Makè jòn'},erase:'Gòm',redo:'Refè',page:'Paj ki ekri alamen',finger:'Ekri ak dwèt ou',fingerNote:'Dekoche sa pou desann paj la ak dwèt ou epi ekri ak plim sèlman.',note:'Rechèch la pa ka li sa ki ekri alamen. Mete yon tit pou jwenn paj sa a fasil pita.',full:'Paj sa a plen. Sere l, epi kòmanse yon lòt.',missing:'Paj sa a ki ekri alamen poko sou aparèy sa a. Ouvri aplikasyon an ak entènèt, konekte nan kont ou.'},
- look:'Klè oswa fonse',looks:{light:'Klè',dark:'Fonse',auto:'Otomatik'},lookNote:'Otomatik fè menm jan ak telefòn ou.',
+ tone:'Koulè',tones:{sky:'Ble syèl',wine:'Wouj diven'},look:'Klè oswa fonse',looks:{light:'Klè',dark:'Fonse',auto:'Otomatik'},lookNote:'Otomatik fè menm jan ak telefòn ou.',
  size:'Gwosè lèt yo',sizes:{small:'Piti',medium:'Mwayen',large:'Gwo'},
  about:'Sou apèsi sa a',aboutText:'Moun yo ak lapriyè yo envante pou ou ka wè yon kaye k ap sèvi. Tanpri pa mete vrè lapriyè nan apèsi sa a. Yo rete sèlman nan navigatè sa a epi yo ka pèdi.',
  wipe:'Eseye ak yon kaye vid',wipeSure:'Touche ankò pou efase tout paj yo',samples:'Remete paj egzanp yo',
@@ -858,8 +869,10 @@ function finish(ink){
 const pref=()=>{try{return JSON.parse(read(PREF))||{}}catch{return{}}};
 const SIZES={small:16,medium:18,large:23};
 const setSize=()=>document.documentElement.style.setProperty('--size',(SIZES[pref().size]||18)+'px');
+const TONE='wine',TONES={wine:'#6e1235',sky:'linear-gradient(#83a0be,#d8d2c4)'},tone=()=>TONES[pref().tone]?pref().tone:TONE; // TONE is what people see until they choose
 const setMode=()=>{ // the choice in Settings wins over the phone's own setting
-  const m=['light','dark'].includes(pref().mode)?pref().mode:'',c={light:'#83a0be',dark:'#000000'};
+  const m=['light','dark'].includes(pref().mode)?pref().mode:'',t=tone(),c=t==='wine'?{light:'#6e1235',dark:'#4a0c24'}:{light:'#83a0be',dark:'#000000'};
+  document.documentElement.dataset.tone=t;
   if(m)document.documentElement.dataset.look=m;else delete document.documentElement.dataset.look;
   document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.content=c[m||(x.media.includes('dark')?'dark':'light')]);
 };
@@ -868,6 +881,7 @@ let sure=false;
 V.more=()=>{if(!pref().seen)setPref('seen',1);return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${T.settings}</h1></header><div class="pad"><h2 style="margin-top:0"><label for="my-name" style="all:unset">${T.yourName}</label></h2><input id="my-name" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" value="${esc(myName())}"><p class="meta" style="margin-top:8px">${T.nameNote}</p>
 ${CLOUD?`<h2>${T.acc.title}</h2>${signedIn()?`<p>${T.acc.as} <b style="overflow-wrap:anywhere">${esc(me.email)}</b></p><p id="acc-line" class="${sv.err?'err':'meta'}">${esc(saveLine())}</p>`:`<p>${me?T.acc.again:T.acc.short}</p>`}<a class="btn ${signedIn()?'line':''}" href="#account">${signedIn()?T.acc.manage:T.acc.open}</a>`:''}
 <h2>${T.language}</h2><div class="seg" role="group" aria-label="${T.language}">${[['en','English'],['fr','Français'],['ht','Kreyòl']].map(([k,v])=>`<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${lang===k}">${v}</button>`).join('')}</div>
+<h2>${T.tone}</h2><div class="seg looks" role="group" aria-label="${T.tone}">${Object.keys(TONES).map(k=>`<button type="button" data-tone="${k}" aria-pressed="${tone()===k}"><span class="swatch" style="background:${TONES[k]}"></span>${T.tones[k]}</button>`).join('')}</div>
 <h2>${T.look}</h2><div class="seg looks" role="group" aria-label="${T.look}">${[['light','sun'],['dark','moon'],['auto','phone']].map(([k,i])=>`<button type="button" data-mode="${k}" aria-pressed="${(pref().mode||'auto')===k}">${ic(i)}${T.looks[k]}</button>`).join('')}</div><p class="meta" style="margin-top:8px">${T.lookNote}</p>
 <h2>${T.size}</h2><div class="seg" role="group" aria-label="${T.size}">${Object.keys(SIZES).map(k=>`<button type="button" data-size="${k}" aria-pressed="${(pref().size||'medium')===k}">${T.sizes[k]}</button>`).join('')}</div>
 ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type="button" data-act="wipe">${sure?T.wipeSure:T.wipe}</button>${db.entries.some(e=>e.id==='e0')?'':`<button class="btn line" type="button" data-act="samples">${T.samples}</button>`}`
@@ -1326,6 +1340,7 @@ $('#app').addEventListener('click',ev=>{
   else if(d.sk){D.kind=d.sk;keep();render2()}
   else if(d.q){chat.draft=d.q;ask()}
   else if(d.lang){setPref('lang',d.lang);setLang(d.lang);render()}
+  else if(d.tone){setPref('tone',d.tone);setMode();render()}
   else if(d.mode){setPref('mode',d.mode);setMode();render()}
   else if(d.size){setPref('size',d.size);setSize();render()}
 });
