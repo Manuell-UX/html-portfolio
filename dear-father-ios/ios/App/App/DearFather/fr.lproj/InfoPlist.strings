@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Cher Père";
+"NSMicrophoneUsageDescription" = "Cher Père utilise le micro seulement quand vous enregistrez une prière à voix haute.";
+"NSFaceIDUsageDescription" = "Cher Père utilise Face ID pour ouvrir votre carnet de prière verrouillé.";

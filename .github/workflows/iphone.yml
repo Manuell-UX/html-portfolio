@@ -1,0 +1,66 @@
+# Builds the iPhone app on a rented Mac and tries it on a simulated iPhone. It signs nothing and sends nothing to Apple.
+name: iPhone app
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['dear-father-ios/**', 'prayer-notebook/index.html', '.github/workflows/iphone.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: dear-father-ios
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run sync && git diff --exit-code -- ios
+      - name: Build for a real iPhone (not signed)
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/out CODE_SIGNING_ALLOWED=NO build | grep -E "error|warning: .*(App/App|Info.plist|icon)|BUILD" 
+          A=/tmp/out/Build/Products/Release-iphoneos/App.app
+          ls $A | head -40; ls $A/*.lproj; plutil -p $A/Info.plist | grep -E "Display|Usage|MinimumOS|Localiz|DTSDKName|BundleIdentifier"; du -sh $A
+  try:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run sync
+      - run: which xcodegen || brew install xcodegen
+      - run: cd check && xcodegen generate
+      - name: Start a simulated iPhone
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices'];l=[x for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone') and 'SE' not in x['name'] and 'e' != x['name'][-1]]
+          print(l[-1]['udid']); print(l[-1]['name'],file=sys.stderr)")
+          echo "ID=$ID" >> $GITHUB_ENV
+          xcrun simctl boot $ID; mkdir -p /tmp/shots
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination "id=$ID" -derivedDataPath /tmp/out build | grep -E "error|BUILD"
+          xcodebuild -project check/Check.xcodeproj -scheme Check -destination "id=$ID" -derivedDataPath /tmp/chk build-for-testing | grep -E "error|BUILD"
+      - name: Use the app
+        run: |
+          xcrun simctl bootstatus $ID
+          xcrun simctl status_bar $ID override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install $ID /tmp/out/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl spawn $ID notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn $ID notifyutil -p com.apple.BiometricKit.enrollmentChanged
+          (while sleep 3; do xcrun simctl spawn $ID notifyutil -p com.apple.BiometricKit_Sim.pearl.match; done) >/dev/null 2>&1 & FACE=$!
+          xcodebuild -project check/Check.xcodeproj -scheme Check -destination "id=$ID" -derivedDataPath /tmp/chk test-without-building > /tmp/shots/log.txt 2>&1; R=$?
+          kill $FACE; grep -E "^SEEN|error:|Test Case|TEST" /tmp/shots/log.txt; exit $R
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: iphone-pictures, path: /tmp/shots, retention-days: 7 }

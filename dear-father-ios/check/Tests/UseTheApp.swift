@@ -1,0 +1,73 @@
+import XCTest
+
+/// Uses the real app on a simulated iPhone the way a person would, and keeps pictures in /tmp/shots.
+final class UseTheApp: XCTestCase {
+    let app = XCUIApplication(bundleIdentifier: "com.dearfatherapp.app")
+    let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+
+    override func setUp() { continueAfterFailure = false }
+
+    func shot(_ name: String) {
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/shots/\(name).png"))
+    }
+    func find(_ text: String, _ wait: TimeInterval = 15) -> XCUIElement {
+        let e = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", text)).firstMatch
+        if !e.waitForExistence(timeout: wait) { shot("missing"); XCTFail("not on the screen: \(text)") }
+        return e
+    }
+    func press(_ text: String) {
+        let e = find(text)
+        for _ in 0..<8 where !e.isHittable { app.swipeUp() }
+        e.tap()
+    }
+    func allow() {
+        let alert = phone.alerts.firstMatch
+        guard alert.waitForExistence(timeout: 8) else { return }
+        for name in ["Allow", "OK"] where alert.buttons[name].exists { alert.buttons[name].tap(); return }
+        alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
+    }
+    func start(_ language: String) {
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(\(language))"]
+        app.launch()
+    }
+
+    func test1WriteAndRemind() {
+        start("en")
+        _ = find("Write"); sleep(1); shot("1-home")
+        app.webViews.links["Write"].firstMatch.tap()
+        let box = app.webViews.textViews.firstMatch
+        XCTAssert(box.waitForExistence(timeout: 10)); box.tap(); sleep(1)
+        box.typeText("Lord, thank You for this day."); shot("2-writing")
+        app.webViews.buttons["Save"].firstMatch.tap()
+        _ = find("Remind me to pray"); sleep(1); shot("3-page")
+        press("Remind me to pray"); press("Save the reminder"); allow()
+        let line = find("Your phone will ring"); for _ in 0..<4 where !line.isHittable { app.swipeUp() }
+        shot("4-reminder"); print("SEEN reminder is set")
+        press("Share this page"); sleep(3); shot("5-share")
+    }
+
+    func test2PagesStayAndLock() {
+        start("en")
+        _ = find("Write"); app.webViews.links["Journal"].firstMatch.tap()
+        _ = find("Lord, thank You"); shot("6-journal"); print("SEEN page kept after closing")
+        app.webViews.links["Home"].firstMatch.tap(); press("Settings"); sleep(1); shot("7-settings")
+        press("Choose a code"); sleep(1)
+        let codes = app.webViews.secureTextFields
+        codes.element(boundBy: 0).tap(); codes.element(boundBy: 0).typeText("2468")
+        codes.element(boundBy: 1).tap(); codes.element(boundBy: 1).typeText("2468")
+        press("Turn on the lock"); _ = find("The lock is on"); print("SEEN lock is on")
+        press("Use Face ID"); allow(); _ = find("Stop using Face ID", 20); shot("8-lock"); print("SEEN Face ID is on")
+        XCUIDevice.shared.press(.home); sleep(2); app.terminate(); app.launch(); sleep(1); shot("9-locked")
+        _ = find("Write", 25); print("SEEN Face ID opened the app"); shot("10-open")
+    }
+
+    func test3Kreyol() { start("ht"); sleep(12); shot("11-kreyol") }
+    func test4French() { start("fr"); sleep(12); shot("12-french") }
+    func test5Voice() {
+        start("en"); _ = find("Write", 25); app.webViews.links["Write"].firstMatch.tap()
+        press("Voice"); sleep(1); shot("13-voice")
+        press("Start recording"); allow(); sleep(4); shot("14-recording")
+        press("Stop"); _ = find("Play"); shot("15-recorded"); print("SEEN voice is recorded")
+    }
+}

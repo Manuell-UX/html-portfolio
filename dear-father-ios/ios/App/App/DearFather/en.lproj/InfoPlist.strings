@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Dear Father";
+"NSMicrophoneUsageDescription" = "Dear Father uses the microphone only when you record a spoken prayer.";
+"NSFaceIDUsageDescription" = "Dear Father uses Face ID to open your locked prayer notebook.";

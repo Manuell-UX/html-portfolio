@@ -1,0 +1,14 @@
+name: Check
+options: { bundleIdPrefix: com.dearfatherapp.check, deploymentTarget: { iOS: '15.0' } }
+settings: { GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: '5.0', CODE_SIGNING_ALLOWED: 'YES', CODE_SIGN_IDENTITY: '-' }
+targets:
+  Shell: { type: application, platform: iOS, sources: [Shell] }
+  CheckUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: Shell }]
+schemes:
+  Check:
+    build: { targets: { Shell: all, CheckUITests: [test] } }
+    test: { targets: [CheckUITests] }
