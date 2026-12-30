@@ -4,7 +4,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { rules } from './_prompt.js';
 
 // The web addresses whose pages may use the helper.
-const APP_ORIGINS = ['https://manuell-ux.github.io'];
+const APP_ORIGINS = ['https://dearfatherapp.com', 'https://manuell-ux.github.io'];
 const MODEL = 'claude-opus-5-6';
 const MAX_TURNS = 11;
 const PER_WINDOW = 15; // questions per visitor

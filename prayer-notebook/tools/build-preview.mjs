@@ -13,7 +13,7 @@ swap('const PREVIEW=false', 'const PREVIEW=true');
 if (process.argv[3]) swap("const TONE='wine'", `const TONE='${process.argv[3]}'`); // open in another colour: ... <output.html> sky
 swap('const RULES=null', 'const RULES=' + rules.toString().replaceAll('</', '<\\/'));
 // A pretend account that lives only inside the preview, on the same device: nothing is sent anywhere.
-swap('const CLOUD=null', `const CLOUD=(()=>{
+swap(html.match(/const CLOUD=\{[^}]*\}/)?.[0] || 'const CLOUD=null', `const CLOUD=(()=>{
   const real=window.fetch?.bind(window),url='https://preview.invalid',K='prayer-notebook-pretend';
   const get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch{return{}}},set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch{}};
   const reply=(o,status=200)=>new Response(JSON.stringify(o),{status});
