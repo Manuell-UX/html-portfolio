@@ -31,6 +31,17 @@ final class UseTheApp: XCTestCase {
         for name in ["Allow", "OK"] where alert.buttons[name].exists { alert.buttons[name].tap(); return }
         alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
     }
+    /// Follows the first Face ID question second by second, wherever iOS draws it.
+    func face() {
+        for i in 0..<12 {
+            shot("8-face-\(10 + i)")
+            for place in [phone, app] {
+                let b = place.buttons.matching(NSPredicate(format: "label IN {'Allow', 'OK'}")).firstMatch
+                if b.exists { print("SEEN question: \(place.alerts.firstMatch.label)"); b.tap(); break }
+            }
+            sleep(1)
+        }
+    }
     func start(_ language: String) {
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(\(language))"]
@@ -54,17 +65,21 @@ final class UseTheApp: XCTestCase {
         press("Share this page"); sleep(3); shot("5-share")
     }
 
-    func test2PagesStayAndLock() {
+    func test2PagesStay() {
         start("en")
         ready(); app.webViews.links["Journal"].firstMatch.tap()
         see("Lord, thank You"); shot("6-journal"); print("SEEN page kept after closing")
-        app.webViews.links["Home"].firstMatch.tap(); press("Settings"); sleep(1); shot("7-settings")
+    }
+
+    /// Runs last, because the lock stays on for whatever comes after it.
+    func test9Lock() {
+        start("en"); ready(); press("Settings"); sleep(1); shot("7-settings")
         press("Choose a code"); sleep(1)
         let codes = app.webViews.secureTextFields
         codes.element(boundBy: 0).tap(); codes.element(boundBy: 0).typeText("2468")
         codes.element(boundBy: 1).tap(); codes.element(boundBy: 1).typeText("2468")
         press("Turn on the lock"); see("The lock is on"); print("SEEN lock is on")
-        press("Use Face ID"); allow(); see("Stop using Face ID", 20); shot("8-lock"); print("SEEN Face ID is on")
+        press("Use Face ID"); face(); see("Stop using Face ID", 20); shot("8-lock"); print("SEEN Face ID is on")
         XCUIDevice.shared.press(.home); sleep(2); app.terminate(); app.launch(); sleep(1); shot("9-locked")
         _ = find("Write", 40); print("SEEN Face ID opened the app"); shot("10-open")
     }

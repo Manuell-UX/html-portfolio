@@ -33,7 +33,10 @@ class Guard: CAPPlugin, CAPBridgedPlugin {
     @objc func scan(_ call: CAPPluginCall) {
         let context = LAContext()
         context.localizedFallbackTitle = "" // the app has its own code
-        context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: call.getString("reason") ?? "Dear Father") { ok, _ in
+        context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: call.getString("reason") ?? "Dear Father") { ok, error in
+            #if DEBUG
+            NSLog("GUARD scan ok=%d reason=%@", ok ? 1 : 0, error.map { "\($0)" } ?? "none")
+            #endif
             call.resolve(["ok": ok])
         }
     }
