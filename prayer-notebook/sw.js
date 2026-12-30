@@ -1,5 +1,5 @@
 // Lets the notebook open without internet: use the network when there is one, the saved copy when not.
-const CACHE = 'prayer-notebook-v4';
+const CACHE = 'prayer-notebook-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'manifest.fr.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
