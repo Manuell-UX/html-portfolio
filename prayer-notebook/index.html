@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>My Prayer Pages</title>
-<meta name="claude:search" content="My Prayer Pages, a prayer notebook app for Christian believers, shown on a phone. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, group people into categories such as family or pastors, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
+<meta name="claude:search" content="My Prayer Pages, a prayer notebook app for Christian believers, shown on a phone and drawn like an old printed Bible, with black and white woodcut pictures. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, group people into categories such as family or pastors, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <!-- app-only -->
@@ -40,68 +40,98 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 /* app shell */
 #app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;background:var(--page);position:relative;overflow:hidden}
 main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;border-top:1px solid var(--line);background:var(--page);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;border-top:2px solid var(--ink);background:var(--page);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
 nav a{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);padding:4px 0;min-height:48px;border-radius:10px;white-space:nowrap}
 nav a[aria-current]{color:var(--link);font-weight:700}
 nav .write{color:var(--ink)}
-nav .write span{background:var(--acc);color:var(--onacc);width:54px;height:30px;border-radius:15px;display:grid;place-items:center;margin:-3px 0}
+nav .write span{background:var(--acc);color:var(--onacc);width:54px;height:30px;border-radius:3px;display:grid;place-items:center;margin:-3px 0}
 
 .top{background:var(--head);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 20px}
 .top h1{font-size:32px}
 .top p{color:var(--headsoft);margin-top:6px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--head);color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;position:sticky;top:0;z-index:3}
 .bar button,.bar a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border-radius:10px}
-.bar .save{background:var(--save);color:var(--onsave);font-weight:700;padding:0 20px;border-radius:22px}
+.bar .save{background:var(--save);color:var(--onsave);font-weight:700;padding:0 20px;border-radius:3px}
 .bar h1{font-size:20px}
 .pad{padding:20px 20px 32px}
-h2{font-size:22px;margin:30px 0 10px}
+h2{font-size:22px;margin:32px 0 12px}
+.pad>h2{border-top:4px solid var(--ink);padding-top:12px}.pad>h2:first-child{border:0;padding:0}
+
+/* woodcuts */
+svg.art,svg.scene,svg.branch{fill:currentColor;display:block}
+.k{fill:var(--k)}.w{fill:none;stroke:currentColor;stroke-linecap:round}.c{fill:none;stroke:var(--k)}
+.top,.bar{--k:#000}
+.stamp{display:grid;place-items:center;aspect-ratio:1;width:100%;background:var(--cover);color:var(--on);--k:var(--cover);border-radius:3px;box-shadow:inset 0 0 0 4px var(--cover),inset 0 0 0 5px var(--on)}
+.stamp .art{width:74%;height:74%}
+.cap{font:400 54px/1 "Young Serif",Georgia,serif;padding-bottom:.08em}
+.scene{position:absolute;left:0;bottom:0;width:100%;height:210px;z-index:0;overflow:visible}
+.branch{width:calc(100% + 40px);margin:2px -20px -12px}
+.pic{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px;align-items:end}
+.pic h1{overflow-wrap:anywhere}.pic .stamp{box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 4px #000,inset 0 0 0 5px #fff;background:#000;color:#fff;--k:#000}
+.helper .pic{grid-template-columns:minmax(0,1fr) 128px;gap:8px}.helper .pic .art{margin-right:-14px}.helper .pic p{font-size:15px;line-height:1.4}
+
+/* a book for each year */
+.top.shelved{padding-bottom:0}
+.shelf{display:flex;align-items:flex-end;gap:3px;margin:10px -20px 0;padding:14px 20px 0;overflow-x:auto;scrollbar-width:none;border-bottom:7px solid #fff}
+.shelf::-webkit-scrollbar{display:none}
+.shelf button{flex:none;color:#fff;background:#000;border:2px solid #fff;border-bottom:0;border-radius:3px 3px 0 0;display:grid;place-items:center;position:relative;transition:translate .18s}
+.shelf button::before,.shelf button::after{content:"";position:absolute;left:0;right:0;height:5px;border-block:2px solid currentColor}
+.shelf button::before{top:9px}.shelf button::after{bottom:9px}
+.shelf button:nth-child(odd){background:#fff;color:#111}
+.shelf span{writing-mode:vertical-rl;rotate:180deg;font:400 17px/1 "Young Serif",Georgia,serif;white-space:nowrap}
+.shelf button[aria-pressed=true]{background:var(--y);color:#111;border-color:var(--y)}
+@media(prefers-reduced-motion:reduce){.shelf button{transition:none}}
 
 /* categories */
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cats a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:92px;padding:12px 14px;border-radius:4px 14px 14px 4px;background:var(--tint);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
-.cats b{font:400 28px/1 "Young Serif",Georgia,serif;color:var(--link)}
-.cats button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;min-height:92px;padding:12px 14px;border-radius:4px 14px 14px 4px;border:1.5px dashed var(--edge);color:var(--link);font-weight:700;line-height:1.25;text-align:left}
-.addrow{display:flex;gap:8px}.addrow button{flex:none;min-height:48px;padding:0 20px;border-radius:24px;background:var(--cover);color:var(--on);font-weight:700}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.cats a,.cats button{display:grid;align-content:start;position:relative;text-align:left;font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.cats .stamp{margin-bottom:7px}
+.cats b{position:absolute;top:-6px;right:-6px;min-width:28px;height:28px;padding:0 6px;display:grid;place-items:center;background:var(--page);color:var(--ink);border:2px solid var(--ink);border-radius:3px;font:400 16px/1 "Young Serif",Georgia,serif}
+.cats b.none{display:none}
+.cats button .stamp{background:none;color:var(--ink);box-shadow:none;border:2px dashed var(--edge)}
+.cats button svg{width:34px;height:34px}
+.addrow{display:flex;gap:8px}.addrow button{flex:none;min-height:48px;padding:0 20px;border-radius:3px;background:var(--cover);color:var(--on);font-weight:700}
 .rows .cl{display:block;font-size:14px;line-height:1.3;color:var(--soft)}.nocl .cl{display:none}
 
 /* language menu */
 .tools{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:-6px -8px 8px 0}
 .tools label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}
-.tools select{width:auto;min-height:44px;padding:0 10px;border:1.5px solid #ffffff88;border-radius:22px;background:var(--head);color:#fff;font-size:16px}
+.tools select{width:auto;min-height:44px;padding:0 10px;border:1.5px solid #ffffff88;border-radius:3px;background:var(--head);color:#fff;font-size:16px}
 .tools option{background:var(--page);color:var(--ink)}
 .tools a{width:44px;height:44px;display:grid;place-items:center}
 
 /* bible helper */
 .helper{min-height:100%;display:flex;flex-direction:column}
 .talk{flex:1;padding:18px 20px 8px;display:flex;flex-direction:column;gap:14px}
-.me{align-self:flex-end;max-width:88%;background:var(--cover);color:var(--on);border-radius:18px 18px 4px 18px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;max-width:88%;background:var(--cover);color:var(--on);border-radius:3px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ai p{margin:0 0 10px;overflow-wrap:anywhere;font-size:17px}
-.vs{margin:0 0 12px;background:var(--tint);border-radius:4px 14px 14px 4px;padding:14px 16px 6px}
+.vs{margin:0 0 12px;background:var(--tint);border-radius:3px;padding:14px 16px 6px}
 .vs b{color:var(--link)}.vs p{margin:4px 0 0}
 .starts{display:grid;gap:8px;margin-top:6px}
-.starts button{text-align:left;background:var(--tint);border-radius:14px;padding:12px 16px;min-height:48px;font-weight:700}
+.starts button{text-align:left;background:var(--tint);border-radius:3px;padding:12px 16px;min-height:48px;font-weight:700}
 .send{position:sticky;bottom:0;background:var(--page);border-top:1px solid var(--line);padding:10px 14px 12px}
 .send div{display:flex;gap:8px;align-items:flex-end}
-.send textarea{min-height:50px;max-height:150px;resize:none;border-radius:22px;padding:11px 16px;line-height:1.5}
+.send textarea{min-height:50px;max-height:150px;resize:none;border-radius:3px;padding:11px 16px;line-height:1.5}
 #ask-b{flex:none}
-.send button{min-height:50px;border-radius:25px;padding:0 20px;background:var(--acc);color:var(--onacc);font-weight:700}
+.send button{min-height:50px;border-radius:3px;padding:0 20px;background:var(--acc);color:var(--onacc);font-weight:700}
 .send p{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.35}
 
 /* the page tucked in the cover */
-.cover{padding-bottom:74px}
-.leaf{display:block;margin:-54px 16px 0;background:var(--page);border-radius:4px 14px 14px 4px;padding:20px 20px 18px;position:relative;box-shadow:0 1px 0 var(--line),0 14px 30px -14px #0005,0 0 0 1px var(--line)}
+.cover{position:relative;overflow:hidden;padding-bottom:182px}.cover>*{position:relative;z-index:1}.cover>.scene{position:absolute;z-index:0}
+.cover h1{text-shadow:0 0 5px #000,3px 0 #000,-3px 0 #000,0 3px #000,0 -3px #000,2px 2px #000,-2px 2px #000,2px -2px #000,-2px -2px #000}
+.leaf{display:block;margin:-54px 24px 0 16px;background:var(--page);border-radius:2px;padding:20px 20px 18px;position:relative;z-index:1;border:2px solid var(--ink);box-shadow:3px 3px 0 -1px var(--page),4px 4px 0 var(--ink),7px 7px 0 -1px var(--page),8px 8px 0 var(--ink)}
 .leaf h2{margin:0 44px 12px 0;font-size:24px}
 .ruled{font-size:17px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
 .clip{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.rib{position:absolute;top:-6px;right:20px;width:20px;height:54px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.rib{position:absolute;top:-2px;right:20px;width:20px;height:54px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
 .leaf .meta{margin-top:14px}
 .meta{color:var(--soft);font-size:15px}
 .ok{display:inline-flex;gap:5px;align-items:center;font-weight:700;color:var(--link)}
 .ok svg{width:18px;height:18px;stroke-width:2.6}
 
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
-.quick a{background:var(--tint);border-radius:14px;padding:14px 6px 12px;display:grid;justify-items:center;gap:6px;font-weight:700;font-size:15px;text-align:center}
-.quick svg{color:var(--link);width:28px;height:28px}
+.quick{margin-top:34px;gap:12px}
+.quick a{display:grid;gap:8px;font-weight:700;font-size:15px;text-align:center;line-height:1.25;align-content:start}
 
 /* lists */
 ul{list-style:none;margin:0;padding:0}
@@ -112,12 +142,12 @@ ul{list-style:none;margin:0;padding:0}
 .rows .snip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .rows .meta{font-size:14px;margin-top:3px}
 .rows i.r{width:12px;height:26px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);margin-top:-13px}
-.ava{width:46px;height:46px;border-radius:50%;background:var(--cover);color:var(--on);display:grid;place-items:center;font:400 20px "Young Serif",Georgia,serif}
-.ava.project{border-radius:12px;background:var(--tint);color:var(--link)}
-.month{position:sticky;top:0;background:var(--page);padding:12px 0 6px;margin:12px 0 0;font-size:20px;z-index:1}
+.ava{width:46px;height:46px;border-radius:3px;background:var(--cover);color:var(--on);box-shadow:inset 0 0 0 3px var(--cover),inset 0 0 0 4px var(--on);display:grid;place-items:center;font:400 20px "Young Serif",Georgia,serif}
+.ava.project{background:none;color:var(--link);box-shadow:inset 0 0 0 2px var(--ink)}
+.month{position:sticky;top:0;background:var(--page);padding:12px 0 6px;border-bottom:4px solid var(--ink);margin:12px 0 0;font-size:20px;z-index:1}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 20px;margin:0 -20px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--tint);font-size:15px}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:3px;background:var(--tint);font-size:15px}
 .chips button[aria-pressed=true]{background:var(--cover);color:var(--on);font-weight:700}
 .empty{text-align:center;padding:36px 12px;color:var(--soft)}
 .empty h2{color:var(--ink);margin:0 0 8px}
@@ -127,36 +157,40 @@ ul{list-style:none;margin:0;padding:0}
 .facts{color:var(--soft);margin:0 0 10px}
 .facts a{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .ref{font-weight:700;color:var(--link);margin-top:6px}
-.markers{display:flex;align-items:center;gap:6px;margin:18px 0 0;padding:6px 8px 6px 14px;background:var(--tint);border-radius:28px}
+.markers{display:flex;align-items:center;gap:6px;margin:18px 0 0;padding:6px 8px 6px 14px;background:var(--tint);border-radius:3px}
 .markers span{flex:1;font-weight:700;font-size:15px}
 .markers button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 .markers button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0003}
 .markers button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--link)}
 .hint{font-size:15px;color:var(--soft);padding:8px 14px 0}
 #words{--lh:calc(var(--size)*1.8);font-size:var(--size);line-height:var(--lh);background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px) var(--lh));margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+#words{display:flow-root;min-height:calc(var(--lh)*2)}
+#words::first-letter{float:left;font:400 calc(var(--lh)*1.35)/calc(var(--lh)*2 - 9px) "Young Serif",Georgia,serif;background:var(--cover);color:var(--on);padding:0 .2em;margin:4px 12px 0 0;border-radius:3px}
 .y,.p,.b{color:#24101a;padding:.12em 0}.y{background:var(--y)}.p{background:var(--p)}.b{background:var(--b)}
 #words.on{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
-.answer{margin-top:24px;padding:16px 18px;border-radius:14px;background:var(--tint)}
+.answer{margin-top:24px;padding:16px 18px;border-radius:3px;background:var(--tint)}
+.done{background:none;border:2px solid var(--ink);box-shadow:inset 0 0 0 3px var(--page),inset 0 0 0 4px var(--ink);padding:18px 20px 12px;--k:var(--page)}.done .art{float:right;width:64px;height:64px;margin:-2px -6px 4px 8px}
 .answer h3{font-size:20px;margin-bottom:6px}
 .answer p{white-space:pre-wrap;overflow-wrap:anywhere}
-.btn{display:flex;width:100%;min-height:50px;align-items:center;justify-content:center;gap:8px;border-radius:25px;background:var(--cover);color:var(--on);font-weight:700;padding:8px 20px;margin-top:16px;text-align:center}
+.btn{display:flex;width:100%;min-height:50px;align-items:center;justify-content:center;gap:8px;border-radius:3px;background:var(--cover);color:var(--on);font-weight:700;padding:8px 20px;margin-top:16px;text-align:center;overflow-wrap:anywhere}
 .btn.line{background:none;color:var(--link);box-shadow:inset 0 0 0 1.5px currentColor}
 .txt{min-height:44px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* forms */
 label,.lab{display:block;font-weight:700;margin:18px 0 6px}
-input:not([type=file]),textarea,select{width:100%;min-height:48px;border:1.5px solid var(--edge);border-radius:12px;background:var(--page);padding:10px 14px;font-size:16px}
+input:not([type=file]),textarea,select{width:100%;min-height:48px;border:1.5px solid var(--edge);border-radius:3px;background:var(--page);padding:10px 14px;font-size:16px}
 textarea{resize:vertical;line-height:1.6}
-#f-text{min-height:210px;font-size:18px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--tint);border-radius:14px;padding:4px;gap:4px}
-.seg button{min-height:46px;border-radius:11px;font-size:15px}
+#f-text{min-height:226px;font-size:18px;line-height:36px;padding:4px 14px;border:2px solid var(--ink);background:repeating-linear-gradient(var(--page) 0 35px,var(--line) 35px 36px) 0 4px local var(--page)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--tint);border-radius:3px;padding:4px;gap:4px}
+.seg button{min-height:46px;border-radius:2px;font-size:15px}
+.kinds button{display:grid;justify-items:center;gap:6px;padding:10px 4px;line-height:1.2;--k:var(--tint)}.kinds .art{width:44px;height:44px}.kinds button[aria-pressed=true]{--k:var(--cover)}
 .seg button[aria-pressed=true]{background:var(--cover);color:var(--on);font-weight:700}
 .err{color:light-dark(#b3001e,#ff9aa8);font-weight:700;margin-top:8px}
 .search{position:relative;margin-bottom:10px}
 .search svg{position:absolute;left:13px;top:12px;color:var(--soft)}
 .search input{padding-left:46px}
 
-#toast{position:absolute;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--page);border-radius:14px;padding:6px 8px 6px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;z-index:9}
+#toast{position:absolute;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--page);border-radius:3px;padding:6px 8px 6px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;z-index:9}
 #toast button{min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline}
 
 /* preview: a phone beside a short guide */
@@ -169,7 +203,7 @@ textarea{resize:vertical;line-height:1.6}
 .preview #guide ol{padding-left:1.2em;margin:18px 0 0}
 .preview #guide li{margin:10px 0;padding-left:4px}
 .preview #guide small{display:block;margin-top:20px;font-size:14px}
-.preview #app{width:378px;height:min(800px,calc(100vh - 40px));border:9px solid #1a0a11;border-radius:46px;box-shadow:0 0 0 1.5px #6d5560,0 34px 60px -22px #2b0413aa;margin:0}
+.preview #app{width:378px;height:min(800px,calc(100vh - 40px));border:9px solid #111;border-radius:46px;box-shadow:0 0 0 1.5px #777,0 34px 60px -22px #000a;margin:0}
 .preview #app .top{padding-top:30px}
 .preview #app .bar{padding-top:14px}
 .preview nav{padding-bottom:14px}
@@ -199,7 +233,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
- guide:['Tap Praying for to see your categories.','Choose English or Français at the top of the Home screen.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: the picture on Home changes from morning to night.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','Choose English or Français at the top of the Home screen.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
  type:{prayer:'Prayer',verse:'Verse',word:'God shared'},
@@ -217,6 +251,7 @@ en:{
  nothingYet:'Nothing written yet',nAnswered:n=>`${n} answered`,people:'People',projects:'Projects',noOne:'No one here yet',noOneHint:'When you write a prayer, choose who or what it is for. Their name will appear here.',newPrayer:'Write a new prayer',
  categories:'Categories',category:'Category',catNames:{family:'Family',friends:'Friends',pastors:'Pastors',group:'Small group',partners:'Ministry partners'},noCat:'No category',addCat:'Add a category',catName:'Name of the category',add:'Add',
  catEmpty:'No one here yet',catHint:'Add someone below, or choose this category when you write a prayer for someone new.',addTo:'Add someone here',saveCat:'Save name',delCat:'Delete this category',catGone:'Category deleted. The people and prayers are still in your notebook.',pages:'Pages',
+ branch:'Your olive branch grows a leaf for each person, and an olive when a prayer is answered.',lamp:'“Thy word is a lamp unto my feet, and a light unto my path.” Psalm 119:105',
  back:'Back',inSince:d=>`In your notebook since ${d}.`,prayFor:n=>'Pray for '+n,name:'Name',saveName:'Save name',unlist:'Remove from list',
  mark:'Mark as important',edit:'Edit',del:'Delete',markers:'Markers',markWords:'Mark words',pens:{y:'Yellow marker',p:'Pink marker',b:'Blue marker'},
  penHint:'Slide across the words to mark them. Tap a marked word to clear it. Tap the colour again when you finish.',
@@ -244,7 +279,7 @@ en:{
 },
 fr:{
  app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Touchez Prier pour, et voyez vos catégories.','Choisissez English ou Français en haut de l’accueil.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : l’image de l’accueil change du matin à la nuit.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Choisissez English ou Français en haut de l’accueil.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
  type:{prayer:'Prière',verse:'Verset',word:'Parole reçue'},
@@ -262,6 +297,7 @@ fr:{
  nothingYet:'Rien d’écrit pour l’instant',nAnswered:n=>`${n} exaucée${n>1?'s':''}`,people:'Personnes',projects:'Projets',noOne:'Personne ici pour l’instant',noOneHint:'En écrivant une prière, choisissez pour qui ou pour quoi vous priez. Le nom apparaîtra ici.',newPrayer:'Écrire une nouvelle prière',
  categories:'Catégories',category:'Catégorie',catNames:{family:'Famille',friends:'Amis',pastors:'Pasteurs',group:'Groupe de maison',partners:'Partenaires de mission'},noCat:'Sans catégorie',addCat:'Ajouter une catégorie',catName:'Nom de la catégorie',add:'Ajouter',
  catEmpty:'Personne ici pour l’instant',catHint:'Ajoutez quelqu’un ci-dessous, ou choisissez cette catégorie en écrivant une prière pour une nouvelle personne.',addTo:'Ajouter quelqu’un ici',saveCat:'Enregistrer le nom',delCat:'Supprimer cette catégorie',catGone:'Catégorie supprimée. Les personnes et les prières restent dans votre carnet.',pages:'Pages',
+ branch:'Votre rameau d’olivier gagne une feuille pour chaque personne, et une olive quand une prière est exaucée.',lamp:'« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. » Psaume 119:105',
  back:'Retour',inSince:d=>`Dans votre carnet depuis le ${d}.`,prayFor:n=>'Prier pour '+n,name:'Nom',saveName:'Enregistrer le nom',unlist:'Retirer de la liste',
  mark:'Marquer comme important',edit:'Modifier',del:'Supprimer',markers:'Surligneurs',markWords:'Surligner',pens:{y:'Surligneur jaune',p:'Surligneur rose',b:'Surligneur bleu'},
  penHint:'Glissez sur les mots pour les surligner. Touchez un mot surligné pour l’effacer. Touchez de nouveau la couleur quand vous avez fini.',
@@ -445,6 +481,55 @@ const metaLine=e=>[T.type[e.type],e.type==='verse'&&e.title&&e.ref?esc(e.ref):''
 const row=(e,year)=>`<li><a href="#entry-${e.id}"><span class="day"><b>${+e.date.slice(8)}</b>${esc(fmt(e.date,year?{month:'short',year:'numeric'}:{weekday:'short'}))}</span>
 <span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}<span class="snip">${esc(e.text)}</span><span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}${T.answered}</span>`:''}</span></span>${e.star?'<i class="r" role="img" aria-label="${T.important}"></i>':'<span></span>'}</a></li>`;
 
+/* ---------- woodcuts: drawn for this app. .k cuts into the ink, .w is a line of ink, .c a cut line ---------- */
+const leafAt=(x,y,a,l=30,o=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})"><path d="M0 0C${l*.25} ${-l*.3} ${l*.7} ${-l*.28} ${l} 0 ${l*.7} ${l*.28} ${l*.25} ${l*.3} 0 0z" ${o?'class="w" stroke-width="1.8"':''}/>${o?'':`<path class="c" stroke-width="1.500" d="M${l*.18} 0H${l*.86}M${l*.36} 0l${l*.12} ${-l*.12}M${l*.36} 0l${l*.12} ${l*.12}M${l*.58} 0l${l*.1} ${-l*.1}M${l*.58} 0l${l*.1} ${l*.1}"/>`}</g>`;
+const rays=(x,y,a,b,n,from=0,to=360,w=2.2)=>Array.from({length:n},(_,i)=>{const t=(from+(to-from)*(i+.5)/n)*Math.PI/180,r=i%2?a+(b-a)*.62:b,p=(d,s)=>`${(x+Math.cos(t)*d-Math.sin(t)*s).toFixed(1)} ${(y+Math.sin(t)*d+Math.cos(t)*s).toFixed(1)}`;return`<path d="M${p(a,w)}L${p(r,.4)}L${p(r,-.4)}L${p(a,-w)}z"/>`}).join('');
+const ART={
+family:()=>`<path d="M44 13h6v11h-6z"/><path d="M32 9 5 32l4 5 23-19 23 19 4-5z"/><path d="M13 38l19-16 19 16v17H13z"/><path class="k" d="M27 55V44a5 5 0 0 1 10 0v11zM17 40h6v6h-6zM41 40h6v6h-6z"/><path class="c" stroke-width="1.500" d="M20 40v6M17 43h6M44 40v6M41 43h6"/><path d="M4 57h56v2.500H4zM12 61.500h40V63H12z"/>`,
+friends:()=>{const b=`<path d="M4 40c1-3 5-4 8-6 1-9 5-15 11-15 4 0 6 2 7 5l4 2-4 2c1 9-5 16-14 16-4 0-6-1-7-3z"/><circle class="k" cx="24.500" cy="24" r="1.500"/><path class="c" stroke-width="1.700" d="M12 37c5 0 9-2 11-7M13 40.500c5 0 9-2 12-7"/><path class="w" stroke-width="2" d="M17 43v5M21 43v5"/>`;return b+`<g transform="matrix(-1 0 0 1 66 0)">${b}</g><path d="M2 48h60l-1 3H3z"/>`+leafAt(14,51,60,12)+leafAt(48,51,125,12)+leafAt(33,51,95,11)},
+pastors:()=>`<path class="w" stroke-width="4" d="M51 60V17a7.500 7.500 0 0 0-15 0v3"/><path d="M8 38c-3-5 1-10 6-9 2-5 9-6 12-2 5-3 11 0 11 5 5 1 6 7 3 10 1 5-4 8-8 6-3 4-10 4-12 0-6 2-12-3-10-7-1 0-2-1-2-3z"/><path class="w" stroke-width="3" d="M17 49v10M22 50v9M32 49v10M36 47v12"/><path class="k" d="M3 33c4-3 10-2 12 1-1 6-4 10-7 10-4 0-6-6-5-11z"/><path class="w" stroke-width="1.800" d="M4 34c3-2 8-1 10 1-1 5-3 8-6 8s-5-5-4-9z"/><path class="c" stroke-width="1.700" d="M20 34c2-2 4-1 5 1M27 38c2-2 4-1 5 1M20 43c2-2 4-1 5 1M31 32c1-1 3-1 4 1"/><path d="M4 60h56v2.500H4z"/>`,
+group:()=>`<path d="M4 47c0-10 8-17 18-17s18 7 18 17c0 2-1 3-3 3H7c-2 0-3-1-3-3z"/><path class="c" stroke-width="2.600" d="M13 35l5 9M21 33l5 9M29 35l5 9"/><path d="M42 20h18c1 9-2 15-7 16v9l5 5H44l5-5v-9c-5-1-8-7-7-16z"/><path class="c" stroke-width="1.800" d="M44.500 25h13"/><path d="M2 52h60v4H2zM8 58h48v2H8z"/>`+rays(22,26,5,13,7,200,340,1.3),
+partners:()=>`<path d="M31 6v36H11C20 33 28 21 31 6z"/><path d="M35 12c9 6 16 17 18 30H35z"/><path class="c" stroke-width="1.600" d="M18 38c6-6 9-12 11-19M24 39c3-3 4-6 5-9M39 38c0-6-1-11-2-16M45 38c-1-6-2-9-4-13"/><path d="M8 45h50c-2 6-6 9-11 9H19c-6 0-10-4-11-9z"/><path class="c" stroke-width="1.600" d="M14 49h38"/><path class="w" stroke-width="2.400" d="M2 57c5 0 5 3 10 3s5-3 10-3 5 3 10 3 5-3 10-3 5 3 10 3 5-3 10-3"/>`,
+prayer:()=>`<path d="M32 58C15 46 9 38 9 29c0-7 5-12 11.500-12 5 0 9 3 11.500 7 2.500-4 6.500-7 11.500-7C50 17 55 22 55 29c0 9-6 17-23 29z"/><path class="c" stroke-width="2" d="M32 53C20 44 14 37 14 30M32 47C24 41 19.500 36 19.500 30.500M32 41c-4-3-7-6-7-10"/>`+rays(32,24,13,23,7,215,325,1.8),
+verse:()=>`<path d="M32 26C25 21 15 20 4 21v31c11-1 21 0 28 5 7-5 17-6 28-5V21c-11-1-21 0-28 5z"/><path class="c" stroke-width="2" d="M32 27v28M10 28c6 0 12 1 17 3M10 34c6 0 12 1 17 3M10 40c6 0 12 1 17 3M10 46c6 0 12 1 17 3M54 28c-6 0-12 1-17 3M54 34c-6 0-12 1-17 3M54 40c-6 0-12 1-17 3M54 46c-6 0-12 1-17 3"/>`+rays(32,21,3,18,9,190,350,1.6),
+word:()=>`<g transform="translate(-1 3) scale(.92)"><path d="M4 41c7 1 13-1 17-6C15 27 14 17 17 6c9 4 16 11 19 20 3-3 6-4 10-4 4 0 6 2 7 4l7 2-7 3c-1 13-11 21-24 21-10 0-17-4-20-9z"/><circle class="k" cx="48" cy="26.500" r="1.700"/><path class="c" stroke-width="1.800" d="M21 13c1 9 5 16 12 21M26 16c1 6 4 11 9 14M12 43c6 1 11 0 15-3M17 47c5 1 10 0 14-3"/><path class="w" stroke-width="1.700" d="M60 28c3 4 4 8 3 13"/>`+leafAt(62,33,130,10)+leafAt(63,38,60,10)+`</g>`,
+sprig:()=>`<path class="w" stroke-width="2.200" d="M32 60C31 44 33 24 38 6"/>`+[[31.6,50,-150,-28],[32,41,-148,-30],[33.300,31,-142,-34],[35,20,-138,-38]].map(([x,y,a,b],i)=>leafAt(x,y,a,22-i*2)+leafAt(x,y,b,22-i*2)).join('')+leafAt(38,8,-75,10),
+lamp:()=>`<path d="M18 66c10-9 34-13 54-10 9-9 22-8 25 1 3 10-6 19-17 18-7 9-17 13-28 13H44c-11 0-19-9-34-12-4-1-3-5 0-6z"/><path class="k" d="M83 60c5-3 9-1 9 3 0 5-4 8-9 7 1-3 1-7 0-10z"/><ellipse class="k" cx="50" cy="60" rx="12" ry="2.600"/><path class="c" stroke-width="2" d="M26 72c12 6 34 8 50 2M34 78c10 4 24 5 34 1"/><path d="M34 88h32l5 7H29z"/><path d="M10 68C0 56 6 47 13 36c2 9 10 14 8 24-1 5-5 8-11 8z"/><path class="k" d="M12 64c-4-5-2-9 1-14 1 5 4 7 3 10-1 2-2 3-4 4z"/>`,
+};
+const art=(n,x='')=>`<svg class="art" viewBox="${n==='lamp'?'-30 0 130 100':'0 0 64 64'}" aria-hidden="true" ${x}>${n==='lamp'?rays(12,52,20,44,16,100,420,1.5):''}${ART[n]()}</svg>`;
+
+/* the home picture follows the hour */
+const hourNow=()=>{const h=new Date().getHours();return h<5||h>=21?'night':h<11?'morning':h<17?'day':'evening'};
+function scene(w=hourNow()){
+  const sky={
+    morning:`${rays(272,104,42,100,30,180,360,3)}<circle cx="272" cy="104" r="34"/>`,
+    day:`${rays(292,48,30,58,20,0,360,2.4)}<circle cx="292" cy="48" r="23"/><path class="w" stroke-width="2.200" d="M176 50c5-6 10-6 13 0 4-6 9-6 13 0M212 72c4-5 8-5 10 0 3-5 7-5 10 0M150 78c3-4 6-4 8 0 2-4 6-4 8 0"/>`,
+    evening:`<circle cx="270" cy="92" r="46"/><path class="c" stroke-width="3" d="M220 74h100M220 84h100"/><path class="c" stroke-width="5" d="M220 95h100M220 107h100"/><path class="w" stroke-width="2" d="M130 62h70M150 70h34M330 58h60M344 66h46M196 100h22M322 92h68"/>`,
+    night:`<path d="M262 18a30 30 0 1 0 22 50 26 26 0 0 1-22-50z"/>${[[160,40,7],[204,58,5],[352,30,6],[318,26,4],[368,76,4],[186,88,4],[128,70,4]].map(([x,y,r])=>`<path d="M${x} ${y-r}l${r*.28} ${r*.72} ${r*.72} ${r*.28} ${-r*.72} ${r*.28} ${-r*.28} ${r*.72} ${-r*.28} ${-r*.72} ${-r*.72} ${-r*.28} ${r*.72} ${-r*.28}z"/>`).join('')}`}[w];
+  const far=Array.from({length:9},(_,i)=>`M${150+i*6} ${128+i*8}Q${262+i*3} ${84+i*12} 392 ${112+i*9}`).join('');
+  const rows=Array.from({length:13},(_,i)=>{const x=-60+i*36;return`M${(x+150)*.62+4} ${124+Math.abs(i-4)*1.6+i*1.4}Q${x+70} 160 ${x-10+i*3} 212`}).join('');
+  const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0c2-12-3-18-8-24l4-2 7 9 2-16h4l1 16 8-9 3 3C11-16 5-12 6 0z"/><path d="M-27-30c-7-3-6-13 2-14-2-9 9-14 15-9 4-9 19-9 22 0 8-4 17 2 14 10 8 2 8 12 0 14-5 6-14 5-17 0-5 5-14 5-18 0-5 4-14 4-18-1z"/><path class="c" stroke-width="2" d="M-20-34l6-6M-14-31l7-8M-10-45l6-6M-2-34l6-8M2-46l5-6M10-34l6-7M14-43l5-5M20-34l4-5M-22-42l3-3M-4-55l4-3"/></g>`;
+  const win=w==='night'||w==='evening';
+  return`<svg class="scene" viewBox="0 0 390 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${sky}
+<path class="k" d="M130 140Q262 78 392 108V200H130z"/><path class="w" stroke-width="2.200" d="${far}"/>
+<g transform="translate(318 92)"><path class="k" d="M-22 14h44V-8L0-24-22-8z"/><path d="M-24-5 0-24 24-5l-3 4L0-18-21-1z"/>${win?`<path class="w" stroke-width="2" d="M-16 14V0L0-12 16 0v14"/><path d="M-3.500 14V5h7v9zM-12 3h5v5h-5zM7 3h5v5H7z"/>`:`<path d="M-17 14V0L0-13 17 0v14z"/><path class="k" d="M-4 14V5h8v9zM-13 3h5v5h-5zM8 3h5v5H8z"/>`}</g>
+<path d="M-2 122C70 106 150 118 226 146C286 166 336 176 392 176V200H-2z"/><clipPath id="hill"><path d="M-2 127C70 111 150 123 226 151C286 171 336 181 392 181V200H-2z"/></clipPath><path class="c" clip-path="url(#hill)" stroke-width="2.600" d="${rows}"/>${tree(66,120,1.25)}${tree(136,126,.8)}</svg>`;
+}
+/* a leaf for each person or project; an olive beside it for each answered prayer (three at most are drawn) */
+function branch(){
+  const n=Math.min(60,db.subjects.length),L=Math.min(330,Math.max(130,100+n*36)),l=Math.max(13,48-n);
+  const at=t=>[14+L*t,100-62*t+34*t*t*t],dir=t=>Math.atan2(-62+102*t*t,L)*180/Math.PI;
+  let o=`<path class="w" stroke-width="3.400" d="M-2 112L${Array.from({length:11},(_,i)=>at(i/10).map(v=>v.toFixed(1)).join(' ')).join('L')}"/>`;
+  db.subjects.slice(0,n).forEach((s,i)=>{
+    const t=Math.min(1,(i+1)/(n+.1)),[x,y]=at(t),up=i%2?1:-1,mine=db.entries.filter(e=>e.subject===s.id);
+    o+=leafAt(x,y,dir(t)+(i===n-1?0:up*50),l,!mine.length);
+    const d=i===n-1?1:-up,z=Math.max(.55,Math.min(1,l/40));mine.filter(e=>e.answered).slice(0,3).forEach((_,k)=>{const X=x-8*z-k*15*z,Y=at((X-14)/L)[1];o+=`<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${z})"><path class="w" stroke-width="1.800" d="M0 0v${10*d}"/><ellipse cx="0" cy="${17*d}" rx="6.500" ry="8.500"/><path class="c" stroke-width="1.800" d="M-2.500 ${17*d-3}v5"/></g>`})});
+  if(!n)o+=leafAt(...at(1),dir(1)+20,30,1)+leafAt(...at(.6),dir(.6)-50,24,1);
+  return`<svg class="branch" viewBox="0 0 390 134" aria-hidden="true">${o}</svg>`;
+}
+/* a category someone made themselves gets its first letter, like the opening letter of a chapter */
+const stamp=c=>`<span class="stamp">${c.name||!ART[c.id]?`<span class="cap" aria-hidden="true">${esc([...catName(c)][0].toUpperCase())}</span>`:art(c.id)}</span>`;
+
 /* ---------- screens ---------- */
 const V={};
 function lookBack(){
@@ -456,11 +541,11 @@ V.home=()=>{
   const open=db.subjects.map(s=>({s,l:db.entries.filter(x=>x.subject===s.id&&x.type==='prayer'&&!x.answered)})).filter(x=>x.l.length)
     .map(x=>({...x,first:x.l.reduce((a,b)=>a.date<b.date?a:b)})).sort((a,b)=>a.first.date.localeCompare(b.first.date));
   const a=e&&ago(e.date);
-  return`<header class="top cover"><div class="tools"><label for="lang">${ic('globe')}<select id="lang" aria-label="${T.language}"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="fr" ${lang==='fr'?'selected':''}>Français</option></select></label><a href="#more" aria-label="${T.settings}">${ic('gear')}</a></div><h1>${esc(cap(fmt(today(),{weekday:'long',day:'numeric',month:'long'})))}</h1></header>
+  return`<header class="top cover"><div class="tools"><label for="lang">${ic('globe')}<select id="lang" aria-label="${T.language}"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="fr" ${lang==='fr'?'selected':''}>Français</option></select></label><a href="#more" aria-label="${T.settings}">${ic('gear')}</a></div><h1>${esc(cap(fmt(today(),{weekday:'long'})))}<br>${esc(fmt(today(),{day:'numeric',month:'long'}))}</h1>${scene()}</header>
 ${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(cap(a))}, ${esc(T.you(e.type,s?.name))}</h2><div class="ruled"><div class="clip">${wordsHTML(e)}</div></div><p class="meta">${e.answered?`<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>`:esc(long(e.date))}</p></a>`
 :db.entries.length?`<a class="leaf" href="#write"><h2>${T.heart}</h2><p class="meta">${T.later}</p></a>`
 :`<a class="leaf" href="#write"><i class="rib"></i><h2>${T.first}</h2><div class="ruled">${T.vision}</div><p class="meta">${T.visionRef}</p><span class="btn">${T.firstBtn}</span></a>`}
-<div class="pad" style="padding-top:0"><div class="quick">${Object.keys(TYPE).map(t=>`<a href="#write" data-type="${t}">${ic(t)}${T.type[t]}</a>`).join('')}</div>
+<div class="pad" style="padding-top:0"><div class="quick">${Object.keys(TYPE).map(t=>`<a href="#write" data-type="${t}"><span class="stamp">${art(t)}</span>${T.type[t]}</a>`).join('')}</div>
 ${open.length?`<h2>${T.still}</h2><ul class="rows">${open.map(({s,first})=>`<li><a href="#for-${s.id}">${ava(s)}<span>${catLine(s)}<strong>${esc(s.name)}</strong><span class="meta">${esc(T.since(long(first.date)))}</span></span><span class="meta">${span(first.date)}</span></a></li>`).join('')}</ul>`:''}</div>`;
 };
 const ava=s=>`<span class="ava ${s.kind}">${s.kind==='project'?ic('project'):esc([...s.name][0].toUpperCase())}</span>`;
@@ -468,9 +553,8 @@ const ava=s=>`<span class="ava ${s.kind}">${s.kind==='project'?ic('project'):esc
 const F={q:'',show:'all',year:'all'};
 V.journal=()=>{
   const years=[...new Set(db.entries.map(e=>e.date.slice(0,4)))].sort().reverse();if(F.year!=='all'&&!years.includes(F.year))F.year='all';
-  return`<header class="top"><h1>${T.tabs.journal}</h1></header><div class="pad"><div class="search">${ic('search')}<input id="q" type="search" placeholder="${T.searchHint}" aria-label="${T.search}" value="${esc(F.q)}"></div>
-<div class="chips" role="group" aria-label="${T.year}">${['all',...years].map(y=>`<button type="button" data-year="${y}" aria-pressed="${F.year===y}">${y==='all'?T.everyYear:y}</button>`).join('')}</div>
-<div class="chips" role="group" aria-label="${T.kindOf}" style="margin-top:4px">${Object.entries(T.show).map(([k,v])=>`<button type="button" data-show="${k}" aria-pressed="${F.show===k}">${v}</button>`).join('')}</div>
+  return`<header class="top shelved"><h1>${T.tabs.journal}</h1><div class="shelf" role="group" aria-label="${T.year}">${['all',...years].map(y=>{const n=y==='all'?0:db.entries.filter(e=>e.date.startsWith(y)).length;return`<button type="button" data-year="${y}" ${y==='all'?`aria-label="${T.everyYear}"`:''} aria-pressed="${F.year===y}" style="width:${y==='all'?46:Math.min(72,38+n*5)}px;height:${y==='all'?128:92+(+y*7)%5*7}px"><span>${y==='all'?T.show.all:y}</span></button>`}).join('')}</div></header><div class="pad"><div class="search">${ic('search')}<input id="q" type="search" placeholder="${T.searchHint}" aria-label="${T.search}" value="${esc(F.q)}"></div>
+<div class="chips" role="group" aria-label="${T.kindOf}">${Object.entries(T.show).map(([k,v])=>`<button type="button" data-show="${k}" aria-pressed="${F.show===k}">${v}</button>`).join('')}</div>
 <div id="list">${list()}</div></div>`;
 };
 function list(){
@@ -488,14 +572,14 @@ const subjRow=s=>{const l=db.entries.filter(e=>e.subject===s.id),a=l.filter(e=>e
 let adding=false;
 V.people=()=>{
   const g=k=>db.subjects.filter(s=>s.kind===k).map(subjRow).join(''),p=g('person'),j=g('project');
-  return`<header class="top"><h1>${T.tabs.people}</h1></header><div class="pad"><h2 style="margin-top:0">${T.categories}</h2><div class="cats">${db.cats.map(c=>`<a href="#cat-${c.id}"><span>${esc(catName(c))}</span><b>${db.subjects.filter(s=>s.cat===c.id).length}</b></a>`).join('')}<button type="button" data-act="opencat" aria-expanded="${adding}">${ic('plus')}${T.addCat}</button></div>
+  return`<header class="top"><h1>${T.tabs.people}</h1><p>${T.branch}</p>${branch()}</header><div class="pad"><h2 style="margin-top:0">${T.categories}</h2><div class="cats">${db.cats.map(c=>{const n=db.subjects.filter(s=>s.cat===c.id).length;return`<a href="#cat-${c.id}">${stamp(c)}<span>${esc(catName(c))}</span><b ${n?'':'class="none"'}>${n}</b></a>`}).join('')}<button type="button" data-act="opencat" aria-expanded="${adding}"><span class="stamp">${ic('plus')}</span><span>${T.addCat}</span></button></div>
 ${adding?`<label for="c-new">${T.catName}</label><div class="addrow"><input id="c-new" maxlength="40" autocomplete="off"><button type="button" data-act="addcat">${T.add}</button></div>`:''}
 ${p?`<h2>${T.people}</h2><ul class="rows">${p}</ul>`:''}${j?`<h2>${T.projects}</h2><ul class="rows">${j}</ul>`:''}
 ${p||j?'':`<div class="empty"><h2>${T.noOne}</h2><p>${T.noOneHint}</p></div>`}<a class="btn line" href="#write">${T.newPrayer}</a></div>`;
 };
 V.cat=id=>{
   const c=cat(id);if(!c)return V.people();const who=db.subjects.filter(s=>s.cat===id),l=newest(db.entries.filter(e=>who.some(s=>s.id===e.subject)));
-  return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${esc(catName(c))}</h1></header>
+  return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top pic" style="padding-top:4px"><h1>${esc(catName(c))}</h1>${stamp(c)}</header>
 <div class="pad">${who.length?`<ul class="rows nocl" style="margin-top:-13px">${who.map(subjRow).join('')}</ul>`:`<div class="empty" style="padding:12px 12px 4px"><h2>${T.catEmpty}</h2><p>${T.catHint}</p></div>`}
 <label for="c-who">${T.addTo}</label><div class="addrow"><input id="c-who" maxlength="80" autocomplete="off" placeholder="${T.name}"><button type="button" data-act="addwho" data-id="${id}">${T.add}</button></div>
 ${l.length?`<h2>${T.pages}</h2><ul class="rows">${l.map(e=>row(e,1)).join('')}</ul>`:''}
@@ -504,7 +588,7 @@ ${l.length?`<h2>${T.pages}</h2><ul class="rows">${l.map(e=>row(e,1)).join('')}</
 V.for=id=>{
   const s=subj(id);if(!s)return V.people();
   const l=newest(db.entries.filter(e=>e.subject===id)),f=l.at(-1);
-  return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${esc(s.name)}</h1>${f?`<p>${esc(T.inSince(long(f.date)))}</p>`:''}</header>
+  return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top pic" style="padding-top:4px"><div><h1>${esc(s.name)}</h1>${f?`<p>${esc(T.inSince(long(f.date)))}</p>`:''}</div><span class="stamp"><span class="cap" aria-hidden="true">${esc([...s.name][0].toUpperCase())}</span></span></header>
 <div class="pad"><a class="btn" href="#write" data-for="${id}" style="margin-top:0">${esc(T.prayFor(s.name))}</a><ul class="rows" style="margin-top:14px">${l.map(e=>row(e,1)).join('')}</ul>
 <label for="p-cat">${T.category}</label><select id="p-cat" data-id="${id}">${catOptions(s.cat)}</select>
 <label for="rename">${T.name}</label><input id="rename" value="${esc(s.name)}" autocomplete="off"><div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><button class="txt" type="button" data-act="rename" data-id="${id}">${T.saveName}</button><button class="txt" type="button" data-act="unlist" data-id="${id}">${T.unlist}</button></div></div>`;
@@ -519,7 +603,7 @@ ${headline(e)?`<h1>${esc(headline(e))}</h1>`:''}${e.type==='verse'&&e.title&&e.r
 <div class="markers" role="group" aria-label="${T.markers}"><span>${T.markWords}</span>${Object.entries(T.pens).map(([c,n])=>`<button type="button" data-pen="${c}" style="--c:var(--${c})" aria-label="${n}" aria-pressed="${pen===c}"></button>`).join('')}</div>
 <p class="hint" ${pen?'':'hidden'}>${T.penHint}</p>
 <div id="words" class="${pen?'on':''}">${wordsHTML(e,!!pen)}</div>
-${e.answered?`<section class="answer"><h3>${esc(T.answeredOn(long(e.answered.date)))}</h3>${e.answered.note?`<p>${esc(e.answered.note)}</p>`:''}<button class="txt" type="button" data-act="answering">${T.change}</button> &nbsp; <button class="txt" type="button" data-act="unanswer">${T.notYet}</button></section>`:''}
+${e.answered?`<section class="answer done">${art('sprig')}<h3>${esc(T.answeredOn(long(e.answered.date)))}</h3>${e.answered.note?`<p>${esc(e.answered.note)}</p>`:''}<button class="txt" type="button" data-act="answering">${T.change}</button> &nbsp; <button class="txt" type="button" data-act="unanswer">${T.notYet}</button></section>`:''}
 ${answering?`<section class="answer"><h3>${T.how}</h3><label for="a-date">${T.date}</label><input id="a-date" type="date" value="${e.answered?.date||today()}"><label for="a-note">${T.what}</label><textarea id="a-note" rows="4">${esc(e.answered?.note)}</textarea><p class="err" id="err" role="alert"></p><button class="btn" type="button" data-act="answer">${T.saveAnswer}</button></section>`
 :e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}${T.wasAnswered}</button>`:''}<button class="btn line" type="button" data-act="find">${ic('ask')}${T.findVerses}</button></article>`;
 };
@@ -532,7 +616,7 @@ const keep=()=>{if(D)put(DRAFT,JSON.stringify(D))};
 let preset=null;
 function form(){
   return`<div class="bar"><button type="button" data-act="cancel">${T.close}</button><h1>${D.id?T.editPage:T.newPage}</h1><button type="button" class="save" data-act="save">${T.save}</button></div>
-<div class="pad" style="padding-top:16px"><div class="seg" role="group" aria-label="${T.kindPage}">${Object.entries(T.type).map(([k,v])=>`<button type="button" data-kind="${k}" aria-pressed="${D.type===k}">${v}</button>`).join('')}</div>
+<div class="pad" style="padding-top:16px"><div class="seg kinds" role="group" aria-label="${T.kindPage}">${Object.entries(T.type).map(([k,v])=>`<button type="button" data-kind="${k}" aria-pressed="${D.type===k}">${art(k)}${v}</button>`).join('')}</div>
 ${D.type==='verse'?`<label for="f-ref">${T.ref}</label><input id="f-ref" data-f="ref" value="${esc(D.ref)}" placeholder="${T.refHint}" autocomplete="off">`:''}
 <label for="f-text">${T.body[D.type]}</label><textarea id="f-text" data-f="text">${esc(D.text)}</textarea><p class="err" id="err" role="alert"></p>
 <label for="f-subject">${T.who}</label><select id="f-subject" data-f="subject"><option value="">${T.noOneIn}</option>${['person','project'].map(k=>{const o=db.subjects.filter(s=>s.kind===k);return o.length?`<optgroup label="${k==='person'?T.people:T.projects}">${o.map(s=>`<option value="${s.id}" ${D.subject===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:''}).join('')}<option value="+" ${D.subject==='+'?'selected':''}>${T.addNew}</option></select>
@@ -594,7 +678,7 @@ ${chat.turns.map(t=>t.role==='user'?`<div class="me">${esc(t.content)}</div>`:`<
 ${chat.busy?`<div class="ai" id="live">${chat.live?answerHTML(chat.live,true):`<p class="meta">${T.thinking}</p>`}</div>`:''}${chat.err?`<p class="err" role="alert">${T.askErr[chat.err]}</p>`:''}
 ${chat.turns.length&&!chat.busy?`<button class="txt" type="button" data-act="newtalk" style="align-self:flex-start">${T.newTalk}</button>`:''}`;
 const sendHTML=()=>chat.busy?`<button type="button" data-act="stop">${T.stop}</button>`:`<button type="button" data-act="send">${T.send}</button>`;
-V.ask=()=>`<div class="helper"><header class="top"><h1>${T.helper}</h1></header><div class="talk" id="talk">${talkHTML()}</div>
+V.ask=()=>`<div class="helper"><header class="top pic"><div><h1>${T.helper}</h1><p>${T.lamp}</p></div>${art('lamp')}</header><div class="talk" id="talk">${talkHTML()}</div>
 <div class="send"><div><textarea id="ask-q" rows="1" maxlength="3000" aria-label="${T.askHint}" placeholder="${T.askHint}">${esc(chat.draft)}</textarea><span id="ask-b">${sendHTML()}</span></div><p>${T.askNote}</p></div></div>`;
 const grow=()=>{const q=$('#ask-q');if(q){q.style.height='auto';q.style.height=Math.min(150,q.scrollHeight+3)+'px'}};
 function drawTalk(){if(!$('#talk'))return;$('#talk').innerHTML=talkHTML();$('#ask-b').innerHTML=sendHTML();const q=$('#ask-q');if(q.value!==chat.draft)q.value=chat.draft;grow()}
