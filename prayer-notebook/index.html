@@ -258,7 +258,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
- guide:['New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
  type:{prayer:'Prayer',verse:'Verse',word:'God shared'},
@@ -327,7 +327,7 @@ en:{
 },
 fr:{
  app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
  type:{prayer:'Prière',verse:'Verset',word:'Parole reçue'},
@@ -393,6 +393,75 @@ fr:{
  askPrivacy:'Votre question passe par internet jusqu’à Anthropic, l’entreprise qui fabrique l’IA, qui peut la garder environ 30 jours. N’écrivez pas de noms complets ni de détails privés.',
  keepVerse:'Garder dans mon carnet',
  askErr:{off:'L’aide biblique n’est pas encore activée.',denied:'L’aide a besoin de votre accord pour répondre. Rechargez la page pour choisir de nouveau.',busy:'Trop de questions en ce moment. Réessayez un peu plus tard.',refused:'L’aide ne peut pas répondre à cela. Essayez de poser la question autrement.',offline:'Il faut internet pour poser une question. Votre carnet marche sans connexion.',failed:'La réponse n’est pas arrivée. Veuillez réessayer.'}
+},
+ht:{
+ app:'Paj lapriyè mwen yo',main:'Navigasyon',language:'Lang',settings:'Reglaj',
+ guide:['Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Priye pou, pou wè branch oliv ou ak kategori ou yo.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
+ guideNote:'Sa a se yon apèsi. Moun yo ak lapriyè yo envante. Vèsè yo soti nan Bib La (1985).',
+ tabs:{home:'Akèy',journal:'Jounal',write:'Ekri',people:'Priye pou',ask:'Kesyon'},
+ type:{prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di'},
+ unit:(n,u)=>`${n} ${{year:'an',month:'mwa',day:'jou',page:'paj'}[u]}`,
+ today:'jodi a',on:d=>'le '+d,ago:(p,same)=>`sa fè ${p}${same?' jodi a':''}`,
+ saveFail:'Telefòn sa a pa rive anrejistre kaye a. Libere yon ti espas, epi eseye ankò.',undo:'Defè',
+ forWho:n=>'pou '+n,answered:'Reponn',important:'Enpòtan',
+ you:(t,n)=>({prayer:n?`ou te priye pou ${n}`:'ou te priye konsa',verse:'ou te kenbe vèsè sa a',word:'ou te ekri sa Bondye te di ou'}[t]),
+ answeredOn:d=>'Bondye reponn le '+d,heart:'Kisa ki sou kè ou jodi a?',later:'Lè kèk mwa fin pase, ansyen lapriyè ou yo ap parèt isit la.',
+ first:'Premye paj ou',vision:'Ekri sa mwen pral fè ou wè a. Grave l’ byen grave sou wòch plat pou moun ka li l’ fasil.',visionRef:'Abakik 2:2 (Bib La)',firstBtn:'Ekri premye lapriyè ou',
+ still:'M ap kontinye priye pou',since:d=>'Depi '+d,
+ show:{all:'Tout',prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di',star:'Enpòtan',answered:'Reponn'},
+ everyYear:'Tout ane yo',year:'Ane',kindOf:'Kalite',search:'Chèche',searchHint:'Chèche yon mo oswa yon non',
+ none:'Nou pa jwenn anyen',noneHint:'Eseye yon lòt ane oswa yon mo ki pi kout.',noPages:'Poko gen paj',noPagesHint:'Sa ou ekri ap rete isit la, mwa pa mwa, ane pa ane.',
+ nothingYet:'Poko gen anyen ki ekri',nAnswered:n=>`${n} reponn`,people:'Moun',projects:'Pwojè',noOne:'Poko gen moun isit la',noOneHint:'Lè w ap ekri yon lapriyè, chwazi pou kiyès oswa pou kisa li ye. Non an ap parèt isit la.',newPrayer:'Ekri yon nouvo lapriyè',
+ categories:'Kategori',category:'Kategori',catNames:{family:'Fanmi',friends:'Zanmi',pastors:'Pastè',group:'Gwoup lapriyè',partners:'Patnè nan ministè'},noCat:'San kategori',addCat:'Ajoute yon kategori',catName:'Non kategori a',add:'Ajoute',
+ catEmpty:'Poko gen moun isit la',catHint:'Ajoute yon moun anba a, oswa chwazi kategori sa a lè w ap ekri yon lapriyè pou yon nouvo moun.',addTo:'Ajoute yon moun isit la',saveCat:'Anrejistre non an',delCat:'Efase kategori sa a',catGone:'Kategori a efase. Moun yo ak lapriyè yo toujou nan kaye ou.',pages:'Paj',
+ branch:'Branch oliv ou a pouse yon fèy pou chak moun, ak yon oliv lè Bondye reponn yon lapriyè.',lamp:'“Pawòl ou se yon chandèl ki fè m’ wè kote m’ap mete pye m’, se yon limyè k’ap klere chemen mwen.” Sòm 119:105',
+ back:'Tounen',inSince:d=>`Nan kaye ou depi ${d}.`,prayFor:n=>'Priye pou '+n,name:'Non',saveName:'Anrejistre non an',unlist:'Retire nan lis la',
+ mark:'Make kòm enpòtan',edit:'Modifye',del:'Efase',markers:'Makè',markWords:'Make mo yo',pens:{y:'Makè jòn',p:'Makè wòz',b:'Makè ble'},
+ penHint:'Glise dwèt ou sou mo yo pou make yo. Touche yon mo ki make pou retire koulè a. Touche koulè a ankò lè ou fini.',
+ change:'Chanje',notYet:'Poko gen repons',how:'Kijan Bondye te reponn?',date:'Dat',what:'Sa ki pase',saveAnswer:'Anrejistre repons lan',wasAnswered:'Bondye reponn lapriyè sa a',
+ findVerses:'Mande vèsè sou sa',findQ:t=>`Ki vèsè nan Bib la ki ka ede m ak sa?\n\n“${t}”`,
+ close:'Fèmen',editPage:'Modifye paj la',newPage:'Nouvo paj',save:'Sere',kindPage:'Kalite paj',ref:'Referans nan Bib la',refHint:'Sòm 34:5',
+ body:{prayer:'Lapriyè ou',verse:'Vèsè a, ak sa li vle di pou ou',word:'Sa Bondye te di ou'},
+ who:'Pou kiyès oswa pou kisa?',noOneIn:'Pèsonn an patikilye',addNew:'Ajoute yon moun oswa yon pwojè',person:'Moun',project:'Pwojè',
+ paper:'W ap kopye yon kaye papye? Chwazi jou ou te ekri l la.',title:'Tit (si ou vle)',discard:'Jete bouyon sa a',
+ empty:'Ekri yon bagay anvan, epi sere l.',saved:'Li anrejistre nan kaye ou',
+ greet:['Bonjou','Bonswa','Bonswa'],sampleName:'Estè',addName:'Ajoute non ou',yourName:'Non ou',nameNote:'Akèy la salye ou ak non ou. Li rete sou telefòn sa a. Kite l vid si ou pa vle mete non.',
+ acc:{title:'Kont ou',short:'Anrejistre paj ou yo sou entènèt, pou ou ka jwenn yo ankò si ou pèdi telefòn ou oswa si ou chanje l.',open:'Kreye yon kont oswa konekte',manage:'Ouvri kont ou',
+  why:'Pa janm pèdi lapriyè ou yo',whyText:'Ak yon kont, paj ou yo anrejistre sou entènèt ansanm ak sou telefòn sa a. Si ou pèdi telefòn ou, konekte sou nouvo a epi y ap tounen. Pa gen modpas: n ap voye yon kòd ba ou pa imèl.',
+  email:'Imèl ou',agree:'Mwen gen 16 an oswa plis, epi mwen dakò pou Paj lapriyè mwen yo anrejistre paj mwen yo sou entènèt, ansanm ak sa yo di sou lafwa mwen.',privacy:'Sa nou kenbe, ak kiyès ki ka wè l',send:'Voye yon kòd ban mwen',wait:'Tann yon ti moman…',demo0:'Sa a se yon apèsi sèlman. Anyen pa voye ni anrejistre sou entènèt. Ou ka ekri nenpòt imèl.',demo:'Apèsi: nou pa voye imèl. Ekri 123456.',
+  adds:n=>`Gen ${n} sou telefòn sa a. Tout ap ajoute nan kont ou.`,adds0:'Ou gen yon kont deja? Sèvi ak menm imèl la epi paj ou yo ap tounen.',
+  badEmail:'Verifye adrès imèl ou.',mustAgree:'Tanpri koche ti bwat la anvan pou di ou dakò.',soon:n=>`Tann ${n} segonn anvan ou mande yon lòt kòd.`,sent:'Nou voye yon nouvo kòd',
+  codeTitle:'Gade imèl ou',codeText:e=>`Nou voye yon kòd bay ${e}. Sa ka pran yon minit. Gade nan katab spam lan tou.`,code:'Kòd ou',signIn:'Konekte',resend:'Voye yon nouvo kòd',other:'Sèvi ak yon lòt imèl',badCode:'Kòd sa a pa mache. Verifye l, oswa mande yon nouvo.',
+  welcome:'Ou konekte',on:'Paj ou yo anrejistre sou entènèt',as:'Kont:',count:n=>`${n} nan kaye ou.`,savedAt:d=>`Tout bagay anrejistre sou entènèt. Dènye verifikasyon: ${d}.`,saving:'N ap anrejistre sou entènèt…',notYet:'Gen chanjman ki poko anrejistre sou entènèt. Yo an sekirite sou telefòn sa a.',
+  offline:'Pa gen entènèt. Paj ou yo an sekirite sou telefòn sa a, epi y ap anrejistre sou entènèt pita.',busy:'Ou eseye twòp fwa. Tann kèk minit, epi eseye ankò.',failed:'Sa pa mache. Paj ou yo an sekirite sou telefòn sa a. Eseye ankò talè.',again:'Tanpri konekte ankò pou kontinye anrejistre sou entènèt. Paj ou yo toujou sou telefòn sa a.',
+  now:'Anrejistre kounye a',newPhone:'Nouvo telefòn? Ouvri aplikasyon an sou li, ale nan Reglaj, epi konekte ak imèl sa a.',more:'Chwa ou yo',out:'Dekonekte',del:'Efase kont mwen',cancel:'Anile',
+  outText:'Paj ou yo ap rete sou entènèt. Èske ou vle yo rete sou telefòn sa a tou?',outWaiting:'Gen chanjman ki poko anrejistre sou entènèt, kidonk paj ou yo ap rete sou telefòn sa a.',outKeep:'Dekonekte, kite paj yo isit la',outWipe:'Dekonekte, retire paj yo sou telefòn sa a',
+  delText:'Sa ap efase kont ou ak tout paj ki sou entènèt, pou tout tan. Paj ki sou telefòn sa a ap rete. Si gen lòt telefòn ki sèvi ak kont sa a, paj yo ap rete sou yo tou.',delYes:'Efase kont mwen pou tout tan',gone:'Kont ou efase',
+  safeText:'Paj ou yo anrejistre sou entènèt nan kont ou. Ou ka sere yon kopi tou, yon kote ou fè konfyans.'},
+ priv:{title:'Vi prive ou',date:'Dènye chanjman: 30 desanm 2026.',parts:o=>[
+  ['San kont',['Paj ou yo rete sou telefòn ou. Nou pa janm resevwa yo epi nou pa ka wè yo.']],
+  ['Ak yon kont, nou kenbe',['Adrès imèl ou, paj ou yo (lapriyè, vèsè, dat, mo ki make), non moun, pwojè ak kategori ou ajoute, ak dat ou te di ou dakò.','Non ou, lang ou ak bouyon ou poko fini rete sou telefòn ou.']],
+  ['Poukisa',['Se sèlman pou anrejistre kaye ou epi remèt ou li. Nou pa vann li, nou pa mete piblisite, epi nou pa sèvi ak li pou okenn lòt bagay.','Paj ou yo ka montre lafwa ou, e pafwa sante yon moun. Lalwa bay enfòmasyon sa yo yon pwoteksyon espesyal, kidonk n ap anrejistre yo sou entènèt sèlman si ou dakò.']],
+  ['Kiyès ki ka wè paj ou yo',['Nan aplikasyon an, se ou menm sèlman, apre ou konekte ak yon kòd nou voye nan imèl ou. Yon moun ki ka ouvri imèl ou ta ka konekte tou, kidonk pwoteje l byen.',`Moun ki okipe aplikasyon an${o.name?` (${esc(o.name)})`:''} pa li paj ou yo. Men, teknikman, li ta ka ouvri kote paj yo sere a, pa egzanp pou ranje yon pwoblèm.`]],
+  ['Konpayi ki ede nou',['Supabase kenbe kont yo ak paj yo Ozetazini, menm si w ap viv nan yon lòt peyi. Resend voye imèl ki gen kòd ou a. GitHub mete aplikasyon an sou entènèt.','Si ou poze asistan Bib la yon kesyon, kesyon sa a ale jwenn Anthropic, yon konpayi IA. Kaye ou pa ale.']],
+  ['Priye pou lòt moun',['Ekri sou lòt moun ak respè. Souvan, premye non an sifi.']],
+  ['Konbyen tan',['Nou kenbe paj ou yo jiskaske ou efase yo, oswa ou efase kont ou. Kopi sekirite yo ka kenbe yo kèk jou anplis, epi yo efase tou.']],
+  ['Dwa ou',['Ou ka li epi korije paj ou yo nan aplikasyon an, pran yo ak ou nan yon kopi, epi sispann nenpòt lè si ou efase kont ou, nan Reglaj.',`Kesyon oswa demann: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(imèl kontak la ap vini)'}. Ou ka pote plent tou nan biwo ki pwoteje vi prive kote w ap viv la, si gen youn: pa egzanp Commissariat à la protection de la vie privée nan Kanada, oswa Commission d’accès à l’information nan Kebèk.`]]]},
+ look:'Klè oswa fonse',looks:{light:'Klè',dark:'Fonse',auto:'Otomatik'},lookNote:'Otomatik fè menm jan ak telefòn ou.',
+ size:'Gwosè lèt yo',sizes:{small:'Piti',medium:'Mwayen',large:'Gwo'},
+ about:'Sou apèsi sa a',aboutText:'Moun yo ak lapriyè yo envante pou ou ka wè yon kaye k ap sèvi. Tanpri pa mete vrè lapriyè nan apèsi sa a. Yo rete sèlman nan navigatè sa a epi yo ka pèdi.',
+ wipe:'Eseye ak yon kaye vid',wipeSure:'Touche ankò pou efase tout paj yo',samples:'Remete paj egzanp yo',
+ safe:'Pwoteje kaye ou',safeText:'Paj ou yo rete sèlman sou telefòn sa a. Si ou pèdi telefòn nan, ou pèdi paj yo. Sere yon kopi souvan, yon kote ou fè konfyans.',backup:'Sere yon kopi',restore:'Ouvri yon kopi',
+ homeScreen:'Mete l sou ekran telefòn ou',ios:'iPhone: ouvri paj sa a nan Safari, touche Share (Partager), epi Add to Home Screen (Sur l’écran d’accueil).',android:'Android: ouvri l nan Chrome, touche twa ti pwen yo, epi Install app (Installer l’application) oswa Add to Home screen (Ajouter à l’écran d’accueil).',
+ deleted:'Paj la efase',pickDate:'Chwazi dat Bondye te reponn lan.',backStill:'Li tounen nan lapriyè k ap kontinye yo',draftKept:'Nou kenbe bouyon an. Touche Ekri pou fini l.',draftGone:'Bouyon an jete',unlisted:'Li retire. Paj yo toujou nan jounal ou.',
+ added:n=>`${n} ajoute apati kopi a`,same:'Tout sa ki nan kopi sa a isit la deja',badFile:'Fichye sa a se pa yon kopi Paj lapriyè mwen yo.',
+ helper:'Asistan Bib la',helperIntro:'Mande yon vèsè, sans yon pasaj, oswa èd pou jwenn mo pou priye.',
+ starts:['Ki vèsè ki ka ede m lè mwen pè?','Kisa Bib la di sou padon?','Eksplike Sòm 23 ak mo senp','Ede m priye pou yon moun ki malad'],
+ askHint:'Poze kesyon ou',send:'Voye',stop:'Kanpe',thinking:'M ap chèche yon repons…',newTalk:'Nouvo konvèsasyon',
+ askNote:'Repons yo soti nan yon IA, se pa yon pastè, epi li ka fè erè. Verifye vèsè yo nan Bib ou. Se sèlman sa ou voye isit la ki ale jwenn IA a, pa kaye ou.',
+ askPrivacy:'Kesyon ou pase sou entènèt pou l ale jwenn Anthropic, konpayi ki fè IA a, ki ka kenbe l anviwon 30 jou. Tanpri pa ekri non konplè ni detay prive.',
+ keepVerse:'Sere nan kaye mwen',
+ askErr:{off:'Asistan Bib la poko aktive.',denied:'Asistan an bezwen pèmisyon ou pou reponn. Rechaje paj la pou chwazi ankò.',busy:'Gen twòp kesyon kounye a. Eseye ankò yon ti moman pita.',refused:'Asistan an pa ka reponn sa. Eseye poze kesyon an yon lòt jan.',offline:'Ou bezwen entènèt pou poze yon kesyon. Kaye ou mache san entènèt.',failed:'Repons lan pa rive. Tanpri eseye ankò.'}
 }};
 // French puts a space that never breaks before : ; ? ! and inside quotation marks
 const nb=v=>typeof v==='string'?v.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):typeof v==='function'?(...a)=>nb(v(...a)):Array.isArray(v)?v.map(nb):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,nb(x)]));
@@ -426,7 +495,10 @@ const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>iso(new Date());
 const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const locale=()=>(navigator.languages||[]).find(l=>l.startsWith(lang))||(lang==='fr'?'fr-FR':'en-US');
-const fmt=(s,o)=>{const x=dt(s).toLocaleDateString(locale(),o);return lang==='fr'&&o.day&&o.month?x.replace(/(^|\s)1 /,'$11er '):x};
+// phones do not know the Creole names of days and months
+const JOU=['dimanch','lendi','madi','mèkredi','jedi','vandredi','samdi'],MWA=['janvye','fevriye','mas','avril','me','jen','jiyè','out','septanm','oktòb','novanm','desanm'];
+const fmtHt=(d,o)=>[o.weekday&&(o.weekday==='short'?JOU[d.getDay()].slice(0,3):JOU[d.getDay()]),o.day&&(d.getDate()===1&&o.month?'1ye':d.getDate()),o.month&&(o.month==='short'?['jan','fev','mas','avr','me','jen','jiy','out','sep','okt','nov','des'][d.getMonth()]:MWA[d.getMonth()]),o.year&&d.getFullYear()].filter(Boolean).join(' ');
+const fmt=(s,o)=>{if(lang==='ht')return fmtHt(dt(s),o);const x=dt(s).toLocaleDateString(locale(),o);return lang==='fr'&&o.day&&o.month?x.replace(/(^|\s)1 /,'$11er '):x};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const long=s=>fmt(s,{day:'numeric',month:'long',year:'numeric'});
 function span(s){ // whole years, else months, else days
@@ -501,7 +573,18 @@ fr:nb({who:['Grâce','Daniel','Cuisine solidaire','Maman'],pages:[
  ['Du travail pour Daniel','Seigneur, Daniel est sans travail depuis le printemps. Pourvois aux besoins de ses enfants. Rappelle-lui que sa valeur ne dépend pas d’un métier.','',''],
  ['Les bénévoles','Merci pour six nouveaux bénévoles ce mois-ci. Garde-nous bienveillants les uns envers les autres quand nous sommes fatigués.','',''],
  ['','J’ai cherché l’Éternel, et il m’a répondu ; Il m’a délivré de toutes mes frayeurs.','Psaume 34:5','et il m’a répondu'],
- ['L’entretien de Daniel','Il a un deuxième entretien lundi. Donne-lui des paroles calmes et la faveur des personnes qu’il va rencontrer.','','Donne-lui des paroles calmes']]})};
+ ['L’entretien de Daniel','Il a un deuxième entretien lundi. Donne-lui des paroles calmes et la faveur des personnes qu’il va rencontrer.','','Donne-lui des paroles calmes']]}),
+ht:{who:['Gras','Danyèl','Kizin kominotè','Manman'],pages:[
+ ['Lapè pou Gras','Seyè, m ap mete Gras nan men ou jodi a. L ap tann rezilta egzamen li yo epi li pè. Ba li yon lapè ki pa depann de nouvèl la. Mete bon doktè bò kote l, epi fè l dòmi byen aswè a.','','Ba li yon lapè ki pa depann de nouvèl la.','Gras te rele maten an. Rezilta yo bon. Nou te kriye epi nou te di Bondye mèsi ansanm.'],
+ ['','Pa bay kò nou traka pou anyen. Men, nan tout sikonstans mande Bondye tou sa nou bezwen nan lapriyè. Toujou chonje di l’ mèsi tou lè n’ap lapriyè.','Filipyen 4:6','nan tout sikonstans mande Bondye tou sa nou bezwen'],
+ ['Pa prese','Maten an, mo “tann” rete nan tèt mwen. Mwen t ap eseye ouvri tout pòt yo poukont mwen. Mwen kwè Bondye ap mande m pou m rete trankil epi kite l pase devan.','','rete trankil epi kite l pase devan.'],
+ ['Operasyon jenou Manman','Papa, rete ak Manman nan sal operasyon an. Gide men chirijyen an, epi ba li fòs pou l mache ankò.','','','Li mache al legliz poukont li.'],
+ ['Pou kizin nan','Men repons Seyè a ban mwen. Li di m’ konsa: Ekri sa mwen pral fè ou wè a. Grave l’ byen grave sou wòch plat pou moun ka li l’ fasil.','Abakik 2:2','Grave l’ byen grave sou wòch plat'],
+ ['Yon kote pou kwit manje','Bondye, ou wè fanmi ki nan lari nou an. Nou bezwen yon sal, yon recho ak moun k ap sèvi ak kè kontan. Montre nou pòt ou louvri deja a.','','Montre nou pòt ou louvri deja a.'],
+ ['Travay pou Danyèl','Seyè, Danyèl pa gen travay depi prentan. Bay pitit li yo sa yo bezwen. Fè l sonje valè li pa nan yon tit travay.','',''],
+ ['Volontè yo','Mèsi pou sis nouvo moun ki vin ede mwa sa a. Fè nou rete janti youn ak lòt lè nou fatige.','',''],
+ ['','Mwen te kriye nan pye Seyè a, li te reponn mwen. Li delivre m’ anba tout sa ki t’ap fè m’ pè yo.','Sòm 34:5','li te reponn mwen.'],
+ ['Entèvyou Danyèl la','Li gen yon dezyèm entèvyou lendi. Ba li pawòl kalm, epi fè l jwenn favè devan moun l ap rankontre yo.','','Ba li pawòl kalm']]}};
 const SAMPLE_CAT={s0:'friends',s1:'group',s2:'partners',s3:'family'};
 function sample(){
   const back=(y,days=0)=>{const n=new Date();return iso(new Date(n.getFullYear()-y,n.getMonth(),n.getDate()-days))};
@@ -514,7 +597,7 @@ function sample(){
 function setLang(l){
   const old=lang;lang=STR[l]?l:'en';T=STR[lang];document.documentElement.lang=lang;if(!PREVIEW){ // the name under the icon follows the language chosen before installing
     document.title=T.app;$('meta[name=apple-mobile-web-app-title]').content=T.app;
-    const m=$('link[rel=manifest]'),h=lang==='fr'?'manifest.fr.webmanifest':'manifest.webmanifest';if(m.getAttribute('href')!==h)m.setAttribute('href',h);
+    const m=$('link[rel=manifest]'),h=lang==='en'?'manifest.webmanifest':`manifest.${lang}.webmanifest`;if(m.getAttribute('href')!==h)m.setAttribute('href',h);
   }
   if(PREVIEW){
     $('#guide').innerHTML=`<h1>${T.app}</h1><ol>${T.guide.map(x=>`<li>${x}</li>`).join('')}</ol><small>${T.guideNote}</small>`;
@@ -744,7 +827,7 @@ const setPref=(k,v)=>put(PREF,JSON.stringify({...pref(),[k]:v}));
 let sure=false;
 V.more=()=>{if(!pref().seen)setPref('seen',1);return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${T.settings}</h1></header><div class="pad"><h2 style="margin-top:0"><label for="my-name" style="all:unset">${T.yourName}</label></h2><input id="my-name" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" value="${esc(myName())}"><p class="meta" style="margin-top:8px">${T.nameNote}</p>
 ${CLOUD?`<h2>${T.acc.title}</h2>${signedIn()?`<p>${T.acc.as} <b style="overflow-wrap:anywhere">${esc(me.email)}</b></p><p id="acc-line" class="${sv.err?'err':'meta'}">${esc(saveLine())}</p>`:`<p>${me?T.acc.again:T.acc.short}</p>`}<a class="btn ${signedIn()?'line':''}" href="#account">${signedIn()?T.acc.manage:T.acc.open}</a>`:''}
-<h2>${T.language}</h2><div class="seg" role="group" aria-label="${T.language}">${[['en','English'],['fr','Français']].map(([k,v])=>`<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${lang===k}">${v}</button>`).join('')}</div>
+<h2>${T.language}</h2><div class="seg" role="group" aria-label="${T.language}">${[['en','English'],['fr','Français'],['ht','Kreyòl']].map(([k,v])=>`<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${lang===k}">${v}</button>`).join('')}</div>
 <h2>${T.look}</h2><div class="seg looks" role="group" aria-label="${T.look}">${[['light','sun'],['dark','moon'],['auto','phone']].map(([k,i])=>`<button type="button" data-mode="${k}" aria-pressed="${(pref().mode||'auto')===k}">${ic(i)}${T.looks[k]}</button>`).join('')}</div><p class="meta" style="margin-top:8px">${T.lookNote}</p>
 <h2>${T.size}</h2><div class="seg" role="group" aria-label="${T.size}">${Object.keys(SIZES).map(k=>`<button type="button" data-size="${k}" aria-pressed="${(pref().size||'medium')===k}">${T.sizes[k]}</button>`).join('')}</div>
 ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type="button" data-act="wipe">${sure?T.wipeSure:T.wipe}</button>${db.entries.some(e=>e.id==='e0')?'':`<button class="btn line" type="button" data-act="samples">${T.samples}</button>`}`
@@ -862,8 +945,9 @@ const typing=()=>D||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tag
 const waiting=()=>{const st=jread(SYNC);return st&&me&&st.id===me.id?changes(st).length:1};
 
 const errText=x=>({offline:T.acc.offline,busy:T.acc.busy,signin:T.acc.again,full:T.saveFail})[x]||T.acc.failed;
+const when=d=>lang==='ht'?`${fmtHt(d,{day:1,month:'long'})} a ${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`:d.toLocaleString(lang==='fr'?'fr-FR':'en-US',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const saveLine=()=>{const st=jread(SYNC),at=st&&me&&st.id===me.id&&st.at;
-  return sv.busy?T.acc.saving:sv.err?errText(sv.err):at&&!waiting()?T.acc.savedAt(new Date(at).toLocaleString(lang==='fr'?'fr-FR':'en-US',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})):T.acc.notYet};
+  return sv.busy?T.acc.saving:sv.err?errText(sv.err):at&&!waiting()?T.acc.savedAt(when(new Date(at))):T.acc.notYet};
 function drawAccount(){const n=$('#acc-line');if(n){n.textContent=saveLine();n.className=sv.err?'err':'meta'}}
 const bar=()=>`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div>`;
 V.account=()=>{
@@ -1030,7 +1114,7 @@ const A={back,
   wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();save();put(DRAFT,null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
-    const name=`${lang==='fr'?'mes-pages-de-priere':'my-prayer-pages'}-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
+    const name=`${{fr:'mes-pages-de-priere',ht:'paj-lapriye-mwen-yo'}[lang]||'my-prayer-pages'}-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
   },
@@ -1100,7 +1184,7 @@ addEventListener('online',()=>later(500));
 addEventListener('storage',ev=>{if(ev.key===SIGNED&&CLOUD){me=jread(SIGNED);if(at==='account'||at==='more')render()}
   if(ev.key===KEY&&!D){load();render()}});
 
-const first=STR[pref().lang]?pref().lang:(navigator.language||'').startsWith('fr')?'fr':'en';
+const first=STR[pref().lang]?pref().lang:['fr','ht'].find(l=>(navigator.language||'').startsWith(l))||'en';
 lang=first;load();setLang(first);setSize();setMode();render();later(400);
 if(!PREVIEW&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

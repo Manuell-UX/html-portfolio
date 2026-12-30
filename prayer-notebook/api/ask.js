@@ -24,7 +24,7 @@ function tooMany(ip) {
 
 function valid(body) {
   const m = body?.messages;
-  return ['en', 'fr'].includes(body?.lang) && Array.isArray(m) && m.length > 0 && m.length <= MAX_TURNS &&
+  return ['en', 'fr', 'ht'].includes(body?.lang) && Array.isArray(m) && m.length > 0 && m.length <= MAX_TURNS &&
     m[0]?.role === 'user' && m.at(-1)?.role === 'user' &&
     m.every(t => ['user', 'assistant'].includes(t?.role) && typeof t.content === 'string' && t.content.trim() &&
       t.content.length <= (t.role === 'user' ? 3000 : 12000));
