@@ -10,6 +10,7 @@ class Guard: CAPPlugin, CAPBridgedPlugin {
     let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "can", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "scan", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "langs", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cover", returnType: CAPPluginReturnPromise)
     ]
     private var covering = UserDefaults.standard.bool(forKey: "guard-cover")
@@ -23,6 +24,10 @@ class Guard: CAPPlugin, CAPBridgedPlugin {
 
     @objc func can(_ call: CAPPluginCall) {
         call.resolve(["ok": LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)])
+    }
+
+    @objc func langs(_ call: CAPPluginCall) {
+        call.resolve(["list": Locale.preferredLanguages])
     }
 
     @objc func scan(_ call: CAPPluginCall) {

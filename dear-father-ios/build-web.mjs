@@ -14,7 +14,7 @@ let css = '';
 for (const set of Object.keys(RANGE)) for (const w of [400, 600]) {
   const f = `inter-${set}-${w}-normal.woff2`;
   cpSync(new URL('@fontsource/inter/files/' + f, lib), new URL('fonts/' + f, to));
-  css += `@font-face{font-family:Inter;font-style:normal;font-weight:${w};font-display:block;src:url(${f}) format("woff2");unicode-range:${RANGE[set]}}\n`;
+  css += `@font-face{font-family:Inter;font-style:normal;font-weight:${w};font-display:swap;src:url(${f}) format("woff2");unicode-range:${RANGE[set]}}\n`;
 }
 writeFileSync(new URL('fonts/inter.css', to), css);
 for (const f of ['icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'manifest.fr.webmanifest', 'manifest.ht.webmanifest']) cpSync(new URL(f, from), new URL(f, to));

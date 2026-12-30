@@ -39,6 +39,7 @@
       return job;
     },
     onRing(open) { Bells.addListener('localNotificationActionPerformed', a => { const id = a.notification?.extra?.entry; if (id) open(id); }); },
+    langs: async () => { try { return (await Guard.langs()).list; } catch { return []; } },
     canScan: async () => { try { return (await Guard.can()).ok; } catch { return false; } },
     scan: async reason => { try { return (await Guard.scan({ reason })).ok; } catch { return false; } },
     cover(on) { Guard.cover({ on }).catch(() => {}); },
