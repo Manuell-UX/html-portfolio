@@ -20,10 +20,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap">
 <style>
 :root{color-scheme:light dark;
---cover:#6e1235;--cover2:#560c28;--yellow:#ffdf4d;
+/* head: top of the screen. cover: buttons. acc: Write, Send and ribbons on the page. save: the same on the head. */
+--head:#6e1235;--headsoft:#f6d5df;--cover:#6e1235;--on:#fff;--acc:#ffdf4d;--onacc:#6e1235;--save:#ffdf4d;--onsave:#6e1235;--edge:light-dark(#a88b96,#7d5f6b);
 --page:light-dark(#ffffff,#1d1116);--ink:light-dark(#24101a,#f8ecf0);--soft:light-dark(#705a63,#c3a9b3);
 --line:light-dark(#ecdfe4,#3c2730);--tint:light-dark(#f9eef1,#2b1a21);--link:light-dark(#6e1235,#ffb3c8);--ground:light-dark(#f0cbd5,#30101d);
 --y:#ffe566;--p:#ffb0cb;--b:#a5dcff;--size:18px}
+:root[data-look=red]{--head:light-dark(#c4161c,#a01217);--headsoft:#ffe3e3;--cover:#c4161c;--acc:#c4161c;--onacc:#fff;--save:#fff;--onsave:#b01016;--edge:light-dark(#a98c8c,#806262);
+--page:light-dark(#fff,#181212);--ink:light-dark(#1f1414,#faf0f0);--soft:light-dark(#6b5a5a,#c6adad);--line:light-dark(#eedddd,#3d2a2a);--tint:light-dark(#fcf0f0,#2a1c1c);--link:light-dark(#b01016,#ffa8a8);--ground:light-dark(#f7d3d3,#2d0e0e)}
+:root[data-look=black]{--head:#000;--headsoft:#d2d2d2;--cover:light-dark(#111,#fff);--on:light-dark(#fff,#111);--acc:light-dark(#111,#fff);--onacc:light-dark(#fff,#111);--save:#fff;--onsave:#111;--edge:light-dark(#8c8c8c,#767676);
+--page:light-dark(#fff,#141414);--ink:light-dark(#111,#f5f5f5);--soft:light-dark(#5c5c5c,#b8b8b8);--line:light-dark(#e1e1e1,#343434);--tint:light-dark(#f2f2f2,#262626);--link:light-dark(#111,#fff);--ground:light-dark(#dadada,#2a2a2a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -44,14 +49,14 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start
 nav a{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);padding:4px 0;min-height:48px;border-radius:10px;white-space:nowrap}
 nav a[aria-current]{color:var(--link);font-weight:700}
 nav .write{color:var(--ink)}
-nav .write span{background:var(--yellow);color:var(--cover);width:54px;height:30px;border-radius:15px;display:grid;place-items:center;margin:-3px 0}
+nav .write span{background:var(--acc);color:var(--onacc);width:54px;height:30px;border-radius:15px;display:grid;place-items:center;margin:-3px 0}
 
-.top{background:var(--cover);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 20px}
+.top{background:var(--head);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 20px}
 .top h1{font-size:32px}
-.top p{color:#f6d5df;margin-top:6px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--cover);color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;position:sticky;top:0;z-index:3}
+.top p{color:var(--headsoft);margin-top:6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--head);color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;position:sticky;top:0;z-index:3}
 .bar button,.bar a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border-radius:10px}
-.bar .save{background:var(--yellow);color:var(--cover);font-weight:700;padding:0 20px;border-radius:22px}
+.bar .save{background:var(--save);color:var(--onsave);font-weight:700;padding:0 20px;border-radius:22px}
 .bar h1{font-size:20px}
 .pad{padding:20px 20px 32px}
 h2{font-size:22px;margin:30px 0 10px}
@@ -60,21 +65,21 @@ h2{font-size:22px;margin:30px 0 10px}
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cats a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:92px;padding:12px 14px;border-radius:4px 14px 14px 4px;background:var(--tint);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .cats b{font:400 28px/1 "Young Serif",Georgia,serif;color:var(--link)}
-.cats button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;min-height:92px;padding:12px 14px;border-radius:4px 14px 14px 4px;border:1.5px dashed light-dark(#a88b96,#7d5f6b);color:var(--link);font-weight:700;line-height:1.25;text-align:left}
-.addrow{display:flex;gap:8px}.addrow button{flex:none;min-height:48px;padding:0 20px;border-radius:24px;background:var(--cover);color:#fff;font-weight:700}
+.cats button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;min-height:92px;padding:12px 14px;border-radius:4px 14px 14px 4px;border:1.5px dashed var(--edge);color:var(--link);font-weight:700;line-height:1.25;text-align:left}
+.addrow{display:flex;gap:8px}.addrow button{flex:none;min-height:48px;padding:0 20px;border-radius:24px;background:var(--cover);color:var(--on);font-weight:700}
 .rows .cl{display:block;font-size:14px;line-height:1.3;color:var(--soft)}.nocl .cl{display:none}
 
 /* language menu */
 .tools{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:-6px -8px 8px 0}
 .tools label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}
-.tools select{width:auto;min-height:44px;padding:0 10px;border:1.5px solid #ffffff88;border-radius:22px;background:var(--cover);color:#fff;font-size:16px}
+.tools select{width:auto;min-height:44px;padding:0 10px;border:1.5px solid #ffffff88;border-radius:22px;background:var(--head);color:#fff;font-size:16px}
 .tools option{background:var(--page);color:var(--ink)}
 .tools a{width:44px;height:44px;display:grid;place-items:center}
 
 /* bible helper */
 .helper{min-height:100%;display:flex;flex-direction:column}
 .talk{flex:1;padding:18px 20px 8px;display:flex;flex-direction:column;gap:14px}
-.me{align-self:flex-end;max-width:88%;background:var(--cover);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;max-width:88%;background:var(--cover);color:var(--on);border-radius:18px 18px 4px 18px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ai p{margin:0 0 10px;overflow-wrap:anywhere;font-size:17px}
 .vs{margin:0 0 12px;background:var(--tint);border-radius:4px 14px 14px 4px;padding:14px 16px 6px}
 .vs b{color:var(--link)}.vs p{margin:4px 0 0}
@@ -84,16 +89,16 @@ h2{font-size:22px;margin:30px 0 10px}
 .send div{display:flex;gap:8px;align-items:flex-end}
 .send textarea{min-height:50px;max-height:150px;resize:none;border-radius:22px;padding:11px 16px;line-height:1.5}
 #ask-b{flex:none}
-.send button{min-height:50px;border-radius:25px;padding:0 20px;background:var(--yellow);color:var(--cover);font-weight:700}
+.send button{min-height:50px;border-radius:25px;padding:0 20px;background:var(--acc);color:var(--onacc);font-weight:700}
 .send p{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.35}
 
 /* the page tucked in the cover */
 .cover{padding-bottom:74px}
-.leaf{display:block;margin:-54px 16px 0;background:var(--page);border-radius:4px 14px 14px 4px;padding:20px 20px 18px;position:relative;box-shadow:0 1px 0 var(--line),0 14px 30px -14px #3a061a88,0 0 0 1px var(--line)}
+.leaf{display:block;margin:-54px 16px 0;background:var(--page);border-radius:4px 14px 14px 4px;padding:20px 20px 18px;position:relative;box-shadow:0 1px 0 var(--line),0 14px 30px -14px #0005,0 0 0 1px var(--line)}
 .leaf h2{margin:0 44px 12px 0;font-size:24px}
 .ruled{font-size:17px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
 .clip{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.rib{position:absolute;top:-6px;right:20px;width:20px;height:54px;background:var(--yellow);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.rib{position:absolute;top:-6px;right:20px;width:20px;height:54px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
 .leaf .meta{margin-top:14px}
 .meta{color:var(--soft);font-size:15px}
 .ok{display:inline-flex;gap:5px;align-items:center;font-weight:700;color:var(--link)}
@@ -111,14 +116,14 @@ ul{list-style:none;margin:0;padding:0}
 .rows strong{display:block;line-height:1.3;overflow-wrap:anywhere}
 .rows .snip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .rows .meta{font-size:14px;margin-top:3px}
-.rows i.r{width:12px;height:26px;background:var(--yellow);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);margin-top:-13px}
-.ava{width:46px;height:46px;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center;font:400 20px "Young Serif",Georgia,serif}
+.rows i.r{width:12px;height:26px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);margin-top:-13px}
+.ava{width:46px;height:46px;border-radius:50%;background:var(--cover);color:var(--on);display:grid;place-items:center;font:400 20px "Young Serif",Georgia,serif}
 .ava.project{border-radius:12px;background:var(--tint);color:var(--link)}
 .month{position:sticky;top:0;background:var(--page);padding:12px 0 6px;margin:12px 0 0;font-size:20px;z-index:1}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 20px;margin:0 -20px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--tint);font-size:15px}
-.chips button[aria-pressed=true]{background:var(--cover);color:#fff;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--cover);color:var(--on);font-weight:700}
 .empty{text-align:center;padding:36px 12px;color:var(--soft)}
 .empty h2{color:var(--ink);margin:0 0 8px}
 
@@ -139,18 +144,18 @@ ul{list-style:none;margin:0;padding:0}
 .answer{margin-top:24px;padding:16px 18px;border-radius:14px;background:var(--tint)}
 .answer h3{font-size:20px;margin-bottom:6px}
 .answer p{white-space:pre-wrap;overflow-wrap:anywhere}
-.btn{display:flex;width:100%;min-height:50px;align-items:center;justify-content:center;gap:8px;border-radius:25px;background:var(--cover);color:#fff;font-weight:700;padding:8px 20px;margin-top:16px;text-align:center}
+.btn{display:flex;width:100%;min-height:50px;align-items:center;justify-content:center;gap:8px;border-radius:25px;background:var(--cover);color:var(--on);font-weight:700;padding:8px 20px;margin-top:16px;text-align:center}
 .btn.line{background:none;color:var(--link);box-shadow:inset 0 0 0 1.5px currentColor}
 .txt{min-height:44px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* forms */
 label,.lab{display:block;font-weight:700;margin:18px 0 6px}
-input:not([type=file]),textarea,select{width:100%;min-height:48px;border:1.5px solid light-dark(#a88b96,#7d5f6b);border-radius:12px;background:var(--page);padding:10px 14px;font-size:16px}
+input:not([type=file]),textarea,select{width:100%;min-height:48px;border:1.5px solid var(--edge);border-radius:12px;background:var(--page);padding:10px 14px;font-size:16px}
 textarea{resize:vertical;line-height:1.6}
 #f-text{min-height:210px;font-size:18px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--tint);border-radius:14px;padding:4px;gap:4px}
 .seg button{min-height:46px;border-radius:11px;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--cover);color:#fff;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--cover);color:var(--on);font-weight:700}
 .err{color:light-dark(#b3001e,#ff9aa8);font-weight:700;margin-top:8px}
 .search{position:relative;margin-bottom:10px}
 .search svg{position:absolute;left:13px;top:12px;color:var(--soft)}
@@ -175,6 +180,12 @@ textarea{resize:vertical;line-height:1.6}
 .preview nav{padding-bottom:14px}
 }
 #stage{height:100%}
+/* preview: try a colour */
+#looks{display:none}
+.preview #looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px 8px;border-top:1px solid var(--line);background:var(--tint)}
+#looks button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border-radius:12px;font-size:13px;line-height:1.15;text-align:left}
+#looks button[aria-pressed=true]{background:var(--page);font-weight:700;box-shadow:0 0 0 1.5px var(--ink)}
+#looks i{flex:none;width:16px;height:16px;border-radius:50%;border:1px solid #8888}
 </style>
 </head>
 <body>
@@ -183,6 +194,7 @@ textarea{resize:vertical;line-height:1.6}
 <div id="app">
 <main id="main" tabindex="-1"></main>
 <div id="toast" role="status" hidden></div>
+<div id="looks" role="group"></div>
 <nav id="nav"></nav>
 </div>
 </div>
@@ -199,7 +211,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
- guide:['New: tap Praying for to see your categories.','Choose English or Français at the top of the Home screen.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: tap a colour above the menu to try it.','Tap Praying for to see your categories.','Choose English or Français at the top of the Home screen.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
  type:{prayer:'Prayer',verse:'Verse',word:'God shared'},
@@ -244,7 +256,7 @@ en:{
 },
 fr:{
  app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Nouveau : touchez Prier pour, et voyez vos catégories.','Choisissez English ou Français en haut de l’accueil.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : touchez une couleur au-dessus du menu pour l’essayer.','Touchez Prier pour, et voyez vos catégories.','Choisissez English ou Français en haut de l’accueil.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
  type:{prayer:'Prière',verse:'Verset',word:'Parole reçue'},
@@ -402,6 +414,7 @@ function setLang(l){
     const m=$('link[rel=manifest]'),h=lang==='fr'?'manifest.fr.webmanifest':'manifest.webmanifest';if(m.getAttribute('href')!==h)m.setAttribute('href',h);
   }
   if(PREVIEW){
+    showLooks();
     $('#guide').innerHTML=`<h1>${T.app}</h1><ol>${T.guide.map(x=>`<li>${x}</li>`).join('')}</ol><small>${T.guideNote}</small>`;
     if(old!==lang&&db.entries.length){ // untouched example pages follow the language
       const n=sample();db.entries=db.entries.map(e=>e.updated===0&&n.entries.find(x=>x.id===e.id)||e);
@@ -513,7 +526,7 @@ V.for=id=>{
 let pen='',answering=false;
 V.entry=id=>{
   const e=entry(id);if(!e)return V.journal();const s=subj(e.subject);
-  return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button><span style="display:flex"><button type="button" data-act="star" aria-pressed="${e.star}" aria-label="${T.mark}">${ic('ribbon',e.star?'style="fill:var(--yellow);stroke:var(--yellow)"':'')}</button><a href="#edit-${id}" aria-label="${T.edit}">${ic('write')}</a><button type="button" data-act="del" aria-label="${T.del}">${ic('trash')}</button></span></div>
+  return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button><span style="display:flex"><button type="button" data-act="star" aria-pressed="${e.star}" aria-label="${T.mark}">${ic('ribbon',e.star?'style="fill:var(--save);stroke:var(--save)"':'')}</button><a href="#edit-${id}" aria-label="${T.edit}">${ic('write')}</a><button type="button" data-act="del" aria-label="${T.del}">${ic('trash')}</button></span></div>
 <article class="pad entry"><p class="facts">${esc(cap(fmt(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})))}<br>${T.type[e.type]}${s?` ${T.forWho('')}<a href="#for-${s.id}">${esc(s.name)}</a>`:''}, ${esc(ago(e.date))}</p>
 ${headline(e)?`<h1>${esc(headline(e))}</h1>`:''}${e.type==='verse'&&e.title&&e.ref?`<p class="ref">${esc(e.ref)}</p>`:''}
 <div class="markers" role="group" aria-label="${T.markers}"><span>${T.markWords}</span>${Object.entries(T.pens).map(([c,n])=>`<button type="button" data-pen="${c}" style="--c:var(--${c})" aria-label="${n}" aria-pressed="${pen===c}"></button>`).join('')}</div>
@@ -566,6 +579,13 @@ function commit(){
   toast(T.saved);location.replace('#entry-'+e.id);
 }
 
+// Preview only: colour sets to choose between. They are not offered in the real app.
+function showLooks(){
+  const names=lang==='fr'?['Actuel','Blanc / rouge','Noir / blanc']:['Now','White / red','Black / white'],now=pref().look||'';
+  document.documentElement.dataset.look=now;$('#looks').setAttribute('aria-label',lang==='fr'?'Essayer une couleur':'Try a colour');
+  $('#looks').innerHTML=[['','#6e1235 50%,#ffdf4d 50%'],['red','#fff 50%,#c4161c 50%'],['black','#000 50%,#fff 50%']].map(([k,g],i)=>`<button type="button" data-look="${k}" aria-pressed="${now===k}"><i style="background:linear-gradient(90deg,${g})"></i>${names[i]}</button>`).join('');
+}
+if(PREVIEW)$('#looks').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;setPref('look',b.dataset.look);showLooks();$(`#looks [data-look="${b.dataset.look}"]`).focus()});
 const pref=()=>{try{return JSON.parse(read(PREF))||{}}catch{return{}}};
 const SIZES={small:16,medium:18,large:23};
 const setSize=()=>document.documentElement.style.setProperty('--size',(SIZES[pref().size]||18)+'px');
