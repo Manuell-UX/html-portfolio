@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>My Prayer Pages</title>
-<meta name="claude:search" content="My Prayer Pages, a prayer notebook app for Christian believers, shown on a phone. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
+<meta name="claude:search" content="My Prayer Pages, a prayer notebook app for Christian believers, shown on a phone. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, group people into categories such as family or pastors, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6e1235">
 <!-- app-only -->
@@ -55,6 +55,14 @@ nav .write span{background:var(--yellow);color:var(--cover);width:54px;height:30
 .bar h1{font-size:20px}
 .pad{padding:20px 20px 32px}
 h2{font-size:22px;margin:30px 0 10px}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cats a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:92px;padding:12px 14px;border-radius:4px 14px 14px 4px;background:var(--tint);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.cats b{font:400 28px/1 "Young Serif",Georgia,serif;color:var(--link)}
+.cats button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;min-height:92px;padding:12px 14px;border-radius:4px 14px 14px 4px;border:1.5px dashed light-dark(#a88b96,#7d5f6b);color:var(--link);font-weight:700;line-height:1.25;text-align:left}
+.addrow{display:flex;gap:8px}.addrow button{flex:none;min-height:48px;padding:0 20px;border-radius:24px;background:var(--cover);color:#fff;font-weight:700}
+.rows .cl{display:block;font-size:14px;line-height:1.3;color:var(--soft)}.nocl .cl{display:none}
 
 /* language menu */
 .tools{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:-6px -8px 8px 0}
@@ -191,7 +199,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
- guide:['Choose English or Français at the top of the Home screen.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: tap Praying for to see your categories.','Choose English or Français at the top of the Home screen.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
  type:{prayer:'Prayer',verse:'Verse',word:'God shared'},
@@ -207,6 +215,8 @@ en:{
  everyYear:'Every year',year:'Year',kindOf:'Kind',search:'Search',searchHint:'Search words, names or verses',
  none:'Nothing found',noneHint:'Try another year or a shorter word.',noPages:'No pages yet',noPagesHint:'What you write will be kept here by month and year.',
  nothingYet:'Nothing written yet',nAnswered:n=>`${n} answered`,people:'People',projects:'Projects',noOne:'No one here yet',noOneHint:'When you write a prayer, choose who or what it is for. Their name will appear here.',newPrayer:'Write a new prayer',
+ categories:'Categories',category:'Category',catNames:{family:'Family',friends:'Friends',pastors:'Pastors',group:'Small group',partners:'Ministry partners'},noCat:'No category',addCat:'Add a category',catName:'Name of the category',add:'Add',
+ catEmpty:'No one here yet',catHint:'Add someone below, or choose this category when you write a prayer for someone new.',addTo:'Add someone here',saveCat:'Save name',delCat:'Delete this category',catGone:'Category deleted. The people and prayers are still in your notebook.',pages:'Pages',
  back:'Back',inSince:d=>`In your notebook since ${d}.`,prayFor:n=>'Pray for '+n,name:'Name',saveName:'Save name',unlist:'Remove from list',
  mark:'Mark as important',edit:'Edit',del:'Delete',markers:'Markers',markWords:'Mark words',pens:{y:'Yellow marker',p:'Pink marker',b:'Blue marker'},
  penHint:'Slide across the words to mark them. Tap a marked word to clear it. Tap the colour again when you finish.',
@@ -234,7 +244,7 @@ en:{
 },
 fr:{
  app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Choisissez English ou Français en haut de l’accueil.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : touchez Prier pour, et voyez vos catégories.','Choisissez English ou Français en haut de l’accueil.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
  type:{prayer:'Prière',verse:'Verset',word:'Parole reçue'},
@@ -250,6 +260,8 @@ fr:{
  everyYear:'Toutes les années',year:'Année',kindOf:'Type',search:'Rechercher',searchHint:'Chercher un mot, un nom, un verset',
  none:'Aucun résultat',noneHint:'Essayez une autre année ou un mot plus court.',noPages:'Pas encore de page',noPagesHint:'Ce que vous écrivez sera gardé ici par mois et par année.',
  nothingYet:'Rien d’écrit pour l’instant',nAnswered:n=>`${n} exaucée${n>1?'s':''}`,people:'Personnes',projects:'Projets',noOne:'Personne ici pour l’instant',noOneHint:'En écrivant une prière, choisissez pour qui ou pour quoi vous priez. Le nom apparaîtra ici.',newPrayer:'Écrire une nouvelle prière',
+ categories:'Catégories',category:'Catégorie',catNames:{family:'Famille',friends:'Amis',pastors:'Pasteurs',group:'Groupe de maison',partners:'Partenaires de mission'},noCat:'Sans catégorie',addCat:'Ajouter une catégorie',catName:'Nom de la catégorie',add:'Ajouter',
+ catEmpty:'Personne ici pour l’instant',catHint:'Ajoutez quelqu’un ci-dessous, ou choisissez cette catégorie en écrivant une prière pour une nouvelle personne.',addTo:'Ajouter quelqu’un ici',saveCat:'Enregistrer le nom',delCat:'Supprimer cette catégorie',catGone:'Catégorie supprimée. Les personnes et les prières restent dans votre carnet.',pages:'Pages',
  back:'Retour',inSince:d=>`Dans votre carnet depuis le ${d}.`,prayFor:n=>'Prier pour '+n,name:'Nom',saveName:'Enregistrer le nom',unlist:'Retirer de la liste',
  mark:'Marquer comme important',edit:'Modifier',del:'Supprimer',markers:'Surligneurs',markWords:'Surligner',pens:{y:'Surligneur jaune',p:'Surligneur rose',b:'Surligneur bleu'},
  penHint:'Glissez sur les mots pour les surligner. Touchez un mot surligné pour l’effacer. Touchez de nouveau la couleur quand vous avez fini.',
@@ -289,6 +301,7 @@ const P={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
 journal:'<path d="M12 6c-2-1.600-5-2-8-2v14c3 0 6 .4 8 2 2-1.600 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
 write:'<path d="m4 20 1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/>',
 people:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
 gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>',
 ask:'<path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M9.800 9a2.200 2.200 0 1 1 2.900 2.100c-.5.2-.7.500-.7 1M12 13.900v.1"/>',globe:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>',
 prayer:'<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.700C20 15 12 20 12 20z"/>',
@@ -320,24 +333,30 @@ function ago(s){
 }
 
 /* ---------- storage ---------- */
-let db={v:1,subjects:[],entries:[]},broken=false;
+// The five starting categories have no name of their own, so they follow the language until someone renames them.
+const START=['family','friends','pastors','group','partners'];
+const fresh=()=>({v:1,cats:START.map(id=>({id,name:''})),subjects:[],entries:[]});
+let db=fresh(),broken=false;
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
 function clean(o){ // accept only well-formed records, from storage or a backup file
   if(!o||!Array.isArray(o.entries)||!Array.isArray(o.subjects))throw Error('not a notebook');
   const okId=x=>typeof x==='string'&&/^[a-z0-9]+$/i.test(x);
-  const subjects=o.subjects.filter(s=>s&&okId(s.id)&&s.name).map(s=>({id:s.id,name:String(s.name),kind:s.kind==='project'?'project':'person'}));
+  const cats=Array.isArray(o.cats)?o.cats.filter(c=>c&&okId(c.id)&&(c.name||START.includes(c.id))).map(c=>({id:c.id,name:String(c.name||'')})):fresh().cats;
+  const subjects=o.subjects.filter(s=>s&&okId(s.id)&&s.name).map(s=>({id:s.id,name:String(s.name),kind:s.kind==='project'?'project':'person',cat:cats.some(c=>c.id===s.cat)?s.cat:''}));
   const entries=o.entries.filter(e=>e&&okId(e.id)&&isDate(e.date)&&TYPE[e.type]).map(e=>({id:e.id,type:e.type,date:e.date,title:String(e.title||''),text:String(e.text||''),ref:String(e.ref||''),
     subject:subjects.some(s=>s.id===e.subject)?e.subject:'',star:!!e.star,
     marks:Object.fromEntries(Object.entries(e.marks||{}).filter(([k,c])=>/^\d+$/.test(k)&&['y','p','b'].includes(c))),
     answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}));
-  return{v:1,subjects,entries};
+  return{v:1,cats,subjects,entries};
 }
 function load(){
   const raw=read(KEY);
-  if(raw){try{db=clean(JSON.parse(raw));return}catch{put(KEY+'-damaged-'+Date.now(),raw)}}
-  db=PREVIEW?sample():{v:1,subjects:[],entries:[]};
+  if(raw){try{const o=JSON.parse(raw);db=clean(o);
+    if(PREVIEW&&!o.cats)db.subjects.forEach(s=>{const i=SAMPLE_CAT[s.id];if(i)s.cat=i}); // example people saved before categories existed
+    return}catch{put(KEY+'-damaged-'+Date.now(),raw)}}
+  db=PREVIEW?sample():fresh();
 }
 function save(){
   const ok=put(KEY,JSON.stringify(db));broken=!ok;
@@ -368,10 +387,11 @@ fr:nb({who:['Grâce','Daniel','Cuisine solidaire','Maman'],pages:[
  ['Les bénévoles','Merci pour six nouveaux bénévoles ce mois-ci. Garde-nous bienveillants les uns envers les autres quand nous sommes fatigués.','',''],
  ['','J’ai cherché l’Éternel, et il m’a répondu ; Il m’a délivré de toutes mes frayeurs.','Psaume 34:5','et il m’a répondu'],
  ['L’entretien de Daniel','Il a un deuxième entretien lundi. Donne-lui des paroles calmes et la faveur des personnes qu’il va rencontrer.','','Donne-lui des paroles calmes']]})};
+const SAMPLE_CAT={s0:'friends',s1:'group',s2:'partners',s3:'family'};
 function sample(){
   const back=(y,days=0)=>{const n=new Date();return iso(new Date(n.getFullYear()-y,n.getMonth(),n.getDate()-days))};
   const {who,pages}=SAMPLE[lang],E=[['prayer',back(5),0,1,'y',back(5,-24)],['verse',back(5,-3),0,0,'b'],['word',back(4,70),-1,1,'p'],['prayer',back(3,40),3,0,'',back(3,-60)],['verse',back(2,95),2,1,'y'],['prayer',back(2,90),2,0,'y'],['prayer',back(0,210),1,0,''],['prayer',back(0,34),2,0,''],['verse',back(0,12),-1,0,'p'],['prayer',back(0,3),1,1,'b']];
-  return{v:1,subjects:who.map((name,i)=>({id:'s'+i,name,kind:i===2?'project':'person'})),entries:E.map(([type,date,who,star,pen,done],i)=>{
+  return{v:1,cats:fresh().cats,subjects:who.map((name,i)=>({id:'s'+i,name,kind:i===2?'project':'person',cat:SAMPLE_CAT['s'+i]})),entries:E.map(([type,date,who,star,pen,done],i)=>{
     const [title,text,ref,bit,note]=pages[i],marks={};
     if(bit){const a=text.slice(0,text.indexOf(bit)).split(/\s+/).filter(Boolean).length;bit.split(/\s+/).forEach((_,k)=>marks[a+k]=pen)}
     return{id:'e'+i,type,date,title,text,ref,subject:who<0?'':'s'+who,star:!!star,marks,answered:done?{date:done,note}:null,updated:0}})};
@@ -391,7 +411,10 @@ function setLang(l){
 }
 
 /* ---------- small helpers ---------- */
-const entry=id=>db.entries.find(e=>e.id===id),subj=id=>db.subjects.find(s=>s.id===id);
+const entry=id=>db.entries.find(e=>e.id===id),subj=id=>db.subjects.find(s=>s.id===id),cat=id=>db.cats.find(c=>c.id===id);
+const catName=c=>c.name||T.catNames[c.id];
+const catLine=s=>cat(s.cat)?`<span class="cl">${esc(catName(cat(s.cat)))}</span>`:'';
+const catOptions=sel=>`<option value="">${T.noCat}</option>${db.cats.map(c=>`<option value="${c.id}" ${sel===c.id?'selected':''}>${esc(catName(c))}</option>`).join('')}`;
 const newest=l=>[...l].sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated);
 const headline=e=>e.title||(e.type==='verse'&&e.ref)||'';
 let toastT;
@@ -438,7 +461,7 @@ ${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2
 :db.entries.length?`<a class="leaf" href="#write"><h2>${T.heart}</h2><p class="meta">${T.later}</p></a>`
 :`<a class="leaf" href="#write"><i class="rib"></i><h2>${T.first}</h2><div class="ruled">${T.vision}</div><p class="meta">${T.visionRef}</p><span class="btn">${T.firstBtn}</span></a>`}
 <div class="pad" style="padding-top:0"><div class="quick">${Object.keys(TYPE).map(t=>`<a href="#write" data-type="${t}">${ic(t)}${T.type[t]}</a>`).join('')}</div>
-${open.length?`<h2>${T.still}</h2><ul class="rows">${open.map(({s,first})=>`<li><a href="#for-${s.id}">${ava(s)}<span><strong>${esc(s.name)}</strong><span class="meta">${esc(T.since(long(first.date)))}</span></span><span class="meta">${span(first.date)}</span></a></li>`).join('')}</ul>`:''}</div>`;
+${open.length?`<h2>${T.still}</h2><ul class="rows">${open.map(({s,first})=>`<li><a href="#for-${s.id}">${ava(s)}<span>${catLine(s)}<strong>${esc(s.name)}</strong><span class="meta">${esc(T.since(long(first.date)))}</span></span><span class="meta">${span(first.date)}</span></a></li>`).join('')}</ul>`:''}</div>`;
 };
 const ava=s=>`<span class="ava ${s.kind}">${s.kind==='project'?ic('project'):esc([...s.name][0].toUpperCase())}</span>`;
 
@@ -460,18 +483,30 @@ function list(){
   return out+'</ul>';
 }
 
+const subjRow=s=>{const l=db.entries.filter(e=>e.subject===s.id),a=l.filter(e=>e.answered).length,f=l.map(e=>e.date).sort()[0];
+  return`<li><a href="#for-${s.id}">${ava(s)}<span>${catLine(s)}<strong>${esc(s.name)}</strong><span class="meta">${f?esc(T.since(long(f))):T.nothingYet}${a?` · ${T.nAnswered(a)}`:''}</span></span><span class="meta">${T.unit(l.length,'page')}</span></a></li>`};
+let adding=false;
 V.people=()=>{
-  const g=k=>db.subjects.filter(s=>s.kind===k).map(s=>{const l=db.entries.filter(e=>e.subject===s.id),a=l.filter(e=>e.answered).length,f=l.map(e=>e.date).sort()[0];
-    return`<li><a href="#for-${s.id}">${ava(s)}<span><strong>${esc(s.name)}</strong><span class="meta">${f?esc(T.since(long(f))):T.nothingYet}${a?` · ${T.nAnswered(a)}`:''}</span></span><span class="meta">${T.unit(l.length,'page')}</span></a></li>`}).join('');
-  const p=g('person'),j=g('project');
-  return`<header class="top"><h1>${T.tabs.people}</h1></header><div class="pad">${p?`<h2 style="margin-top:0">${T.people}</h2><ul class="rows">${p}</ul>`:''}${j?`<h2>${T.projects}</h2><ul class="rows">${j}</ul>`:''}
+  const g=k=>db.subjects.filter(s=>s.kind===k).map(subjRow).join(''),p=g('person'),j=g('project');
+  return`<header class="top"><h1>${T.tabs.people}</h1></header><div class="pad"><h2 style="margin-top:0">${T.categories}</h2><div class="cats">${db.cats.map(c=>`<a href="#cat-${c.id}"><span>${esc(catName(c))}</span><b>${db.subjects.filter(s=>s.cat===c.id).length}</b></a>`).join('')}<button type="button" data-act="opencat" aria-expanded="${adding}">${ic('plus')}${T.addCat}</button></div>
+${adding?`<label for="c-new">${T.catName}</label><div class="addrow"><input id="c-new" maxlength="40" autocomplete="off"><button type="button" data-act="addcat">${T.add}</button></div>`:''}
+${p?`<h2>${T.people}</h2><ul class="rows">${p}</ul>`:''}${j?`<h2>${T.projects}</h2><ul class="rows">${j}</ul>`:''}
 ${p||j?'':`<div class="empty"><h2>${T.noOne}</h2><p>${T.noOneHint}</p></div>`}<a class="btn line" href="#write">${T.newPrayer}</a></div>`;
+};
+V.cat=id=>{
+  const c=cat(id);if(!c)return V.people();const who=db.subjects.filter(s=>s.cat===id),l=newest(db.entries.filter(e=>who.some(s=>s.id===e.subject)));
+  return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${esc(catName(c))}</h1></header>
+<div class="pad">${who.length?`<ul class="rows nocl" style="margin-top:-13px">${who.map(subjRow).join('')}</ul>`:`<div class="empty" style="padding:12px 12px 4px"><h2>${T.catEmpty}</h2><p>${T.catHint}</p></div>`}
+<label for="c-who">${T.addTo}</label><div class="addrow"><input id="c-who" maxlength="80" autocomplete="off" placeholder="${T.name}"><button type="button" data-act="addwho" data-id="${id}">${T.add}</button></div>
+${l.length?`<h2>${T.pages}</h2><ul class="rows">${l.map(e=>row(e,1)).join('')}</ul>`:''}
+<h2>${T.category}</h2><label for="c-name" style="margin-top:0">${T.name}</label><input id="c-name" maxlength="40" value="${esc(catName(c))}" autocomplete="off"><div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><button class="txt" type="button" data-act="renamecat" data-id="${id}">${T.saveCat}</button><button class="txt" type="button" data-act="delcat" data-id="${id}">${T.delCat}</button></div></div>`;
 };
 V.for=id=>{
   const s=subj(id);if(!s)return V.people();
   const l=newest(db.entries.filter(e=>e.subject===id)),f=l.at(-1);
   return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${esc(s.name)}</h1>${f?`<p>${esc(T.inSince(long(f.date)))}</p>`:''}</header>
 <div class="pad"><a class="btn" href="#write" data-for="${id}" style="margin-top:0">${esc(T.prayFor(s.name))}</a><ul class="rows" style="margin-top:14px">${l.map(e=>row(e,1)).join('')}</ul>
+<label for="p-cat">${T.category}</label><select id="p-cat" data-id="${id}">${catOptions(s.cat)}</select>
 <label for="rename">${T.name}</label><input id="rename" value="${esc(s.name)}" autocomplete="off"><div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><button class="txt" type="button" data-act="rename" data-id="${id}">${T.saveName}</button><button class="txt" type="button" data-act="unlist" data-id="${id}">${T.unlist}</button></div></div>`;
 };
 
@@ -491,7 +526,7 @@ ${answering?`<section class="answer"><h3>${T.how}</h3><label for="a-date">${T.da
 
 /* writing */
 let D=null; // the page being written
-const blank=()=>({id:'',type:'prayer',title:'',text:'',ref:'',subject:'',name:'',kind:'person',date:'',star:false});
+const blank=()=>({id:'',type:'prayer',title:'',text:'',ref:'',subject:'',name:'',kind:'person',cat:'',date:'',star:false});
 const stored=()=>{try{return JSON.parse(read(DRAFT))}catch{return null}};
 const keep=()=>{if(D)put(DRAFT,JSON.stringify(D))};
 let preset=null;
@@ -501,7 +536,7 @@ function form(){
 ${D.type==='verse'?`<label for="f-ref">${T.ref}</label><input id="f-ref" data-f="ref" value="${esc(D.ref)}" placeholder="${T.refHint}" autocomplete="off">`:''}
 <label for="f-text">${T.body[D.type]}</label><textarea id="f-text" data-f="text">${esc(D.text)}</textarea><p class="err" id="err" role="alert"></p>
 <label for="f-subject">${T.who}</label><select id="f-subject" data-f="subject"><option value="">${T.noOneIn}</option>${['person','project'].map(k=>{const o=db.subjects.filter(s=>s.kind===k);return o.length?`<optgroup label="${k==='person'?T.people:T.projects}">${o.map(s=>`<option value="${s.id}" ${D.subject===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:''}).join('')}<option value="+" ${D.subject==='+'?'selected':''}>${T.addNew}</option></select>
-${D.subject==='+'?`<label for="f-name">${T.name}</label><input id="f-name" data-f="name" value="${esc(D.name)}" autocomplete="off"><div class="seg" role="group" aria-label="${T.addNew}" style="margin-top:10px">${[['person',T.person],['project',T.project]].map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${D.kind===k}">${v}</button>`).join('')}</div>`:''}
+${D.subject==='+'?`<label for="f-name">${T.name}</label><input id="f-name" data-f="name" value="${esc(D.name)}" autocomplete="off"><div class="seg" role="group" aria-label="${T.addNew}" style="margin-top:10px">${[['person',T.person],['project',T.project]].map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${D.kind===k}">${v}</button>`).join('')}</div><label for="f-cat">${T.category}</label><select id="f-cat" data-f="cat">${catOptions(D.cat)}</select>`:''}
 <label for="f-date">${T.date}</label><input id="f-date" data-f="date" type="date" value="${esc(D.date||today())}"><p class="meta" style="margin-top:6px">${T.paper}</p>
 <label for="f-title">${T.title}</label><input id="f-title" data-f="title" value="${esc(D.title)}" autocomplete="off">
 ${!D.id&&D.text.trim()?`<button class="txt" type="button" data-act="discard" style="margin-top:14px">${T.discard}</button>`:''}</div>`;
@@ -521,7 +556,7 @@ function commit(){
   const before=JSON.stringify(db);let subject=D.subject;
   if(subject==='+'){
     const name=D.name.trim(),same=db.subjects.find(s=>s.name.toLowerCase()===name.toLowerCase()&&s.kind===D.kind);
-    if(!name)subject='';else if(same)subject=same.id;else{subject=uid();db.subjects.push({id:subject,name,kind:D.kind})}
+    if(!name)subject='';else if(same)subject=same.id;else{subject=uid();db.subjects.push({id:subject,name,kind:D.kind,cat:cat(D.cat)?D.cat:''})}
   }
   const old=D.id&&entry(D.id),text=D.text.replace(/\s+$/,'');
   const e={...(old||{id:uid(),star:false,marks:{},answered:null}),type:D.type,title:D.title.trim(),text,ref:D.ref.trim(),subject,date:isDate(D.date)?D.date:(old?old.date:today()),updated:Date.now()};
@@ -604,10 +639,10 @@ const TABS=['home','journal','write','people','ask'];
 let at='';
 function render(){
   const h=location.hash.slice(1)||'home',[v,id]=h.split(/-(.*)/s),name=V[v]?v:'home',y=main.scrollTop;
-  if(at!==h){pen='';answering=false;sure=false}
+  if(at!==h){pen='';answering=false;sure=false;adding=false}
   if(name!=='write'&&name!=='edit')D=null;
   main.innerHTML=V[name](id);main.scrollTop=at===h?y:0;
-  const tab={entry:'journal',for:'people',edit:'journal',more:'home'}[name]||name;
+  const tab={entry:'journal',for:'people',cat:'people',edit:'journal',more:'home'}[name]||name;
   nav.hidden=name==='write'||name==='edit';
   nav.setAttribute('aria-label',T.main);nav.innerHTML=TABS.map(k=>`<a href="#${k}" class="${k}" ${tab===k?'aria-current="page"':''}><span>${ic(k)}</span>${T.tabs[k]}</a>`).join('');
   if(name==='ask'){grow();if(at!==h)toEnd()}
@@ -634,6 +669,17 @@ const A={back,
   cancel(){const had=!D.id&&D.text.trim();if(!had)put(DRAFT,null);D=null;back();if(had)toast(T.draftKept)},
   discard(){const old={...D};put(DRAFT,null);D=null;render();toast(T.draftGone,()=>{put(DRAFT,JSON.stringify(old));go('write')})},
   rename(b){const n=$('#rename').value.trim();if(n)change(()=>{subj(b.dataset.id).name=n})},
+  opencat(){adding=!adding;render();if(adding)$('#c-new').focus()},
+  addcat(){const n=$('#c-new').value.trim();if(!n)return $('#c-new').focus();
+    const same=db.cats.find(c=>catName(c).toLowerCase()===n.toLowerCase());adding=false;
+    if(same)return go('cat-'+same.id);change(()=>db.cats.push({id:uid(),name:n}))},
+  renamecat(b){const n=$('#c-name').value.trim(),c=cat(b.dataset.id);if(n&&n!==catName(c))change(()=>{c.name=n});toast(T.saved)},
+  delcat(b){const c=cat(b.dataset.id),i=db.cats.indexOf(c),l=db.subjects.filter(s=>s.cat===c.id);
+    db.cats.splice(i,1);l.forEach(s=>s.cat='');save();location.replace('#people');
+    toast(T.catGone,()=>{db.cats.splice(i,0,c);l.forEach(s=>s.cat=c.id);save();render()})},
+  addwho(b){const n=$('#c-who').value.trim(),id=b.dataset.id;if(!n)return $('#c-who').focus();
+    const same=db.subjects.find(s=>s.name.toLowerCase()===n.toLowerCase());
+    change(()=>{if(same)same.cat=id;else db.subjects.push({id:uid(),name:n,kind:'person',cat:id})})},
   unlist(b){const s=subj(b.dataset.id),l=db.entries.filter(e=>e.subject===s.id);
     db.subjects=db.subjects.filter(x=>x!==s);l.forEach(e=>e.subject='');save();location.replace('#people');
     toast(T.unlisted,()=>{db.subjects.push(s);l.forEach(e=>e.subject=s.id);save();render()})},
@@ -644,7 +690,7 @@ const A={back,
   keepverse(b){const e={id:uid(),type:'verse',date:today(),title:'',text:b.dataset.text,ref:b.dataset.ref,subject:'',star:false,marks:{},answered:null,updated:Date.now()};
     db.entries.push(e);if(!save()){db.entries.pop();return}
     b.disabled=true;b.textContent=T.saved;toast(T.saved,()=>{db.entries=db.entries.filter(x=>x!==e);save();b.disabled=false;b.textContent=T.keepVerse})},
-  wipe(){if(!sure){sure=true;return render()}sure=false;db={v:1,subjects:[],entries:[]};save();put(DRAFT,null);go('home')},
+  wipe(){if(!sure){sure=true;return render()}sure=false;db=fresh();save();put(DRAFT,null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
     const name=`${lang==='fr'?'mes-pages-de-priere':'my-prayer-pages'}-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
@@ -675,11 +721,12 @@ main.addEventListener('input',ev=>{
   if(f==='subject'){render2();if(D.subject==='+')$('#f-name').focus();else $('#f-subject').focus()}
 });
 main.addEventListener('change',async ev=>{
+  if(ev.target.id==='p-cat'){const s=subj(ev.target.dataset.id),v=ev.target.value;change(()=>{s.cat=v});$('#p-cat').focus();toast(T.saved);return}
   if(ev.target.id==='lang'){setPref('lang',ev.target.value);setLang(ev.target.value);render();$('#lang').focus();return}
   if(ev.target.id!=='file'||!ev.target.files[0])return;
   try{const n=clean(JSON.parse(await ev.target.files[0].text()));let c=0;
     const b=JSON.stringify(db);
-    for(const s of n.subjects)if(!subj(s.id))db.subjects.push(s);
+    for(const s of n.subjects)if(!subj(s.id)){const k=n.cats.find(x=>x.id===s.cat);if(k&&!cat(k.id))db.cats.push(k);db.subjects.push(s)}
     for(const e of n.entries){const o=entry(e.id);if(!o){db.entries.push(e);c++}else if(e.updated>o.updated){db.entries[db.entries.indexOf(o)]=e;c++}}
     if(!save()){db=JSON.parse(b);return}
     toast(c?T.added(T.unit(c,'page')):T.same);
@@ -701,6 +748,7 @@ function lift(ok){if(!M)return;const m=M;M=null;if(ok){m.e.updated=Date.now();if
 addEventListener('pointerup',ev=>{if(M&&ev.pointerId===M.id)lift(true)});
 addEventListener('pointercancel',()=>lift(false));
 main.addEventListener('keydown',ev=>{
+  const add={'c-new':'addcat','c-who':'addwho'}[ev.target.id];if(add&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$(`[data-act=${add}]`).click();return}
   if(ev.target.id==='ask-q'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&matchMedia('(pointer:fine)').matches){ev.preventDefault();ask();return}
   const w=pen&&ev.target.closest('#words [data-w]');if(!w||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();
   const e=current(),i=+w.dataset.w;M={e,from:i,base:e.marks,erase:e.marks[i]===pen};stroke(i);lift(true);
