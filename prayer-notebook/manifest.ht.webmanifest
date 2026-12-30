@@ -1,7 +1,7 @@
 {
   "name": "Paj lapriyè mwen yo",
   "short_name": "Lapriyè mwen",
-  "description": "Yon kaye pou lapriyè ou, vèsè ou ak sa Bondye di ou.",
+  "description": "Yon espas sakre pou lapriyè ou, lafwa ou ak chemen ou ak Bondye.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

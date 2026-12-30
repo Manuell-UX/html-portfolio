@@ -124,7 +124,7 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 .para{margin:0 0 10px}.para a{text-decoration:underline}
 
 /* handwriting */
-.way{margin-top:14px}.way button{display:flex;align-items:center;justify-content:center;gap:7px}.way svg.i{width:20px;height:20px}
+.way{margin-top:14px}.way button{display:grid;justify-items:center;align-content:center;gap:4px;padding:8px 2px;line-height:1.2}.way svg.i{width:22px;height:22px}
 .sheet,#paper{display:block;--ln:40px;background:repeating-linear-gradient(#0000 0 calc(var(--ln) - 1px),var(--line) calc(var(--ln) - 1px) var(--ln)) var(--page);border:1px solid var(--edge);border-radius:10px;overflow:hidden}
 .sheet{margin-top:18px;border-color:var(--thin)}.sheet canvas,#paper canvas{display:block}
 .sheet.small{height:64px;margin:4px 0;border:0;border-radius:6px}.leaf .sheet.small{height:150px}.sheet.gone{height:auto;padding:10px 14px;font-size:15px;color:var(--soft)}
@@ -134,6 +134,23 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 .inkbar .dot::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0003}.inkbar .hi::before{border-radius:4px;height:14px;width:26px}
 .inkbar button[aria-pressed=true]{background:var(--page);box-shadow:inset 0 0 0 2px var(--link)}.inkbar button:disabled{opacity:.35}
 .fing{margin-top:10px}.fing small{display:block;font-size:14px;color:var(--soft)}
+
+.voice{display:flex;align-items:center;gap:12px;margin-top:18px;padding:8px 16px 8px 8px;background:var(--tint);border:1px solid var(--thin);border-radius:10px}.voice.gone{padding:10px 14px;font-size:15px;color:var(--soft)}
+.voice button{width:48px;height:48px;border-radius:50%;background:var(--cover);color:var(--on);display:grid;place-items:center;flex:none}.voice button:disabled{opacity:.5}
+.track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--cover)}
+.recbox{display:grid;justify-items:center;gap:10px;text-align:center;padding:26px 18px;border:1px solid var(--edge);border-radius:10px;background:var(--page)}.voice+.recbox{margin-top:10px}
+.recb{width:84px;height:84px;border-radius:50%;background:var(--cover);color:var(--on);display:grid;place-items:center}.recb svg.i{width:38px;height:38px}.recbox.on .recb{background:#b3001b;color:#fff}
+.live{display:inline-block;width:12px;height:12px;border-radius:50%;background:#d9092a;margin-right:8px;animation:live 1.2s infinite}@keyframes live{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live{animation:none}}
+.vo{display:flex!important;align-items:center;gap:6px}.vo svg.i{width:20px;height:20px}
+.due li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.rows.due a{display:block;border:0}.due button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:10px;background:var(--cover);color:var(--on);font-weight:600;font-size:15px}.due svg.i{width:20px;height:20px}
+.bell{display:flex;align-items:center;gap:8px}.vh{margin:26px 0 10px}.entry .vs .txt{font-size:15px}.entry .vs p{overflow-wrap:anywhere}
+.tag{font-size:16px;color:var(--soft);margin:0 0 10px}.foot{text-align:center;margin:36px auto 0;max-width:26em}
+.when{margin:18px 0 12px;border:0!important;padding:0!important;font-size:24px!important}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--thin);border-radius:10px;background:var(--tint)}.tally div{display:flex;flex-direction:column-reverse;justify-content:flex-end;text-align:center;padding:12px 4px}.tally div+div{border-left:1px solid var(--thin)}.tally dt{font-size:14px;color:var(--soft)}.tally dd{margin:0;font-size:28px;font-weight:600;line-height:1.2;color:var(--link)}
+.then{display:grid;gap:6px;padding:14px 16px;border:1px solid var(--thin);border-radius:10px;background:var(--page);margin-bottom:10px;overflow-wrap:anywhere}.then .snip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:16px}.then .ok{font-size:15px}.then .note{border-left:3px solid var(--cg);padding-left:12px}
+#lock{position:absolute;inset:0;z-index:20;background:light-dark(#6e1235,#4a0c24);color:#fff;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px 24px;display:grid;align-items:center}#lock .lockin{width:100%;max-width:360px;margin:0 auto;text-align:center}#lock h1{font-size:30px}#lock h1+p{color:#f6d5df;margin-top:8px}
+#lock label{margin-top:34px}#lock input{color:light-dark(#24101a,#f8ecf0)}#lock .err{color:#ffd0d8;min-height:1.5em}#lock .btn.line{color:#fff;box-shadow:inset 0 0 0 1px #ffffff80}#lock .txt{color:#fff;margin-top:14px}#lock .small{font-size:15px;margin-top:18px}#lock :focus-visible{outline-color:#8cc8ff}
+[data-tone=sky] #lock{background:var(--wall),light-dark(#83a0be,#141414);color:light-dark(#111,#fff)}[data-tone=sky] #lock :is(h1+p,.txt,.btn.line){color:inherit}[data-tone=sky] #lock .err{color:light-dark(#6a0011,#ff9aa8)}[data-tone=sky] #lock .btn.line{box-shadow:inset 0 0 0 1px currentColor}
 
 /* settings button */
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px}
@@ -171,7 +188,7 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 .ok{display:inline-flex;gap:5px;align-items:center;font-weight:600;color:var(--okay)}
 .ok svg{width:18px;height:18px;stroke-width:2.6}
 
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:26px}
 .quick a{display:grid;justify-items:center;align-content:start;gap:6px;font-size:14px;text-align:center;line-height:1.25}
 .quick .stamp{width:60px}.quick .stamp .art{width:42px;height:42px}
 
@@ -227,8 +244,8 @@ textarea{resize:vertical;line-height:1.6}
 .swatch{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003,0 0 0 2px #fff}
 .looks button{display:grid;justify-items:center;align-content:center;gap:5px;padding:10px 2px}
 .seg button{min-height:46px;border-radius:7px;font-size:15px}
-@media(max-width:359px){.looks button{font-size:13px}.way button{font-size:14px}}
-.kinds button{display:grid;justify-items:center;gap:6px;padding:10px 4px;line-height:1.2;}.kinds .art{width:44px;height:44px}.kinds button[aria-pressed=false]{--cg:#fff;--cr:#fff;--cv:#fff}.seg.kinds button[aria-pressed=true]{background:var(--page);color:var(--ink);box-shadow:inset 0 0 0 1px var(--thin)}
+@media(max-width:359px){.looks button{font-size:13px}.way button{font-size:14px}.seg.kinds button{font-size:12px}.quick a{font-size:13px}}
+.kinds button{display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 0;line-height:1.2;font-size:13px;letter-spacing:-.01em}.seg.kinds{gap:0}.kinds .art{width:44px;height:44px}.kinds button[aria-pressed=false]{--cg:#fff;--cr:#fff;--cv:#fff}.seg.kinds button[aria-pressed=true]{background:var(--page);color:var(--ink);box-shadow:inset 0 0 0 1px var(--thin)}
 .seg button[aria-pressed=true]{background:var(--cover);color:var(--on);font-weight:600}
 .err{color:light-dark(#6a0011,#ff9aa8);font-weight:600;margin-top:8px}
 .search{position:relative;margin-bottom:10px}
@@ -279,6 +296,7 @@ nav{padding-left:max(6px,calc((100cqw - 640px)/2));padding-right:max(6px,calc((1
 <main id="main" tabindex="-1"></main>
 <div id="toast" role="status" hidden></div>
 <nav id="nav"></nav>
+<div id="lock" hidden></div>
 </div>
 </div>
 <script>
@@ -296,23 +314,23 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
- guide:['New: tap Write, then Write by hand, to use a pen, a finger or the mouse.','New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: Home has Gratitude, for the blessings of each day.','New: tap Praying for to see My life: marriage, children, healing and more.','New: open a prayer to add a Bible verse or a reminder.','New: tap Look back at the bottom of Home.','New: in Settings, choose a color, or lock the app with a code.','New: tap Write, then Write by hand, to use a pen, a finger or the mouse.','New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
- type:{prayer:'Prayer',verse:'Verse',word:'God shared'},
+ type:{prayer:'Prayer',verse:'Verse',word:'God shared',thanks:'Gratitude',reflect:'Reflection'},
  unit:(n,u)=>`${n} ${u}${n===1?'':'s'}`,
  today:'today',on:d=>'on '+d,ago:(p,same)=>`${p} ago${same?' today':''}`,
  saveFail:'This phone did not let the notebook save. Free some space, then try again.',undo:'Undo',
  forWho:n=>'for '+n,answered:'Answered',important:'Important',
- you:(t,n)=>({prayer:n?`you prayed for ${n}`:'you prayed this',verse:'you kept this verse',word:'you wrote what God shared'}[t]),
+ you:(t,n)=>({prayer:n?`you prayed for ${n}`:'you prayed this',verse:'you kept this verse',word:'you wrote what God shared',thanks:'you thanked God',reflect:'you looked back'}[t]),
  answeredOn:d=>'Answered '+d,heart:'What is on your heart today?',later:'As months pass, prayers from earlier times will appear here.',
  first:'Your first page',vision:'Write the vision, and make it plain upon tables, that he may run that readeth it.',visionRef:'Habakkuk 2:2 (KJV)',firstBtn:'Write your first prayer',
  still:'Still praying',since:d=>'Since '+d,
- show:{all:'All',prayer:'Prayers',verse:'Verses',word:'God shared',star:'Important',answered:'Answered'},
+ show:{all:'All',prayer:'Prayers',verse:'Verses',word:'God shared',thanks:'Gratitude',star:'Important',answered:'Answered'},
  everyYear:'Every year',year:'Year',kindOf:'Kind',search:'Search',searchHint:'Search words, names or verses',
  none:'Nothing found',noneHint:'Try another year or a shorter word.',noPages:'No pages yet',noPagesHint:'What you write will be kept here by month and year.',
  nothingYet:'Nothing written yet',nAnswered:n=>`${n} answered`,people:'People',projects:'Projects',noOne:'No one here yet',noOneHint:'When you write a prayer, choose who or what it is for. Their name will appear here.',newPrayer:'Write a new prayer',
- categories:'Categories',category:'Category',catNames:{family:'Family',friends:'Friends',pastors:'Pastors',group:'Small group',partners:'Ministry partners'},noCat:'No category',addCat:'Add a category',catName:'Name of the category',add:'Add',
+ categories:'Categories',category:'Category',catNames:{family:'Family',friends:'Friends',pastors:'Pastors',group:'Small group',partners:'Ministry partners',marriage:'Marriage',motherhood:'Motherhood',children:'Children',finances:'Finances',healing:'Healing',career:'Career',growth:'Spiritual growth'},noCat:'No category',addCat:'Add a category',catName:'Name of the category',add:'Add',
  catEmpty:'No one here yet',catHint:'Add someone below, or choose this category when you write a prayer for someone new.',addTo:'Add someone here',saveCat:'Save name',delCat:'Delete this category',catGone:'Category deleted. The people and prayers are still in your notebook.',pages:'Pages',
  branch:'Your olive branch grows a leaf for each person, and an olive when a prayer is answered.',lamp:'“Thy word is a lamp unto my feet, and a light unto my path.” Psalm 119:105',
  back:'Back',inSince:d=>`In your notebook since ${d}.`,prayFor:n=>'Pray for '+n,name:'Name',saveName:'Save name',unlist:'Remove from list',
@@ -321,7 +339,7 @@ en:{
  change:'Change',notYet:'Not answered yet',how:'How did God answer?',date:'Date',what:'What happened',saveAnswer:'Save answer',wasAnswered:'This prayer was answered',
  findVerses:'Ask for verses about this',findQ:t=>`Which Bible verses can help me with this?\n\n“${t}”`,
  close:'Close',editPage:'Edit page',newPage:'New page',save:'Save',kindPage:'Kind of page',ref:'Bible reference',refHint:'Psalm 34:4',
- body:{prayer:'Your prayer',verse:'The verse, and what it means to you',word:'What God shared with you'},
+ body:{prayer:'Your prayer',verse:'The verse, and what it means to you',word:'What God shared with you',thanks:'What do you want to thank God for today?',reflect:'What has changed since then? Where did you see God at work?'},
  who:'Who or what is it for?',noOneIn:'No one in particular',addNew:'Add a new person or project',person:'Person',project:'Project',
  paper:'Copying from a paper notebook? Choose the day you first wrote it.',title:'Title (optional)',discard:'Throw away this draft',
  empty:'Write something first, then save.',saved:'Saved in your notebook',
@@ -340,13 +358,24 @@ en:{
   safeText:'Your pages are saved online in your account. You can also save a backup file, somewhere you trust.'},
  priv:{title:'Your privacy',date:'Last changed December 30, 2026.',parts:o=>[
   ['Without an account',['Your pages stay on your phone. We never receive them and cannot see them.']],
-  ['With an account, we keep',['Your email address, your pages (prayers, verses, dates, marked words, handwriting), the names of the people, projects and categories you add, and the date you agreed to this.','Your first name, your language and unfinished drafts stay on your phone.']],
+  ['With an account, we keep',['Your email address, your pages (prayers, verses, dates, marked words, handwriting, voice recordings, reminders), the names of the people, projects and categories you add, and the date you agreed to this.','Your first name, your language and unfinished drafts stay on your phone.']],
   ['Why',['Only to save your notebook and give it back to you. We do not sell it, show ads, or use it for anything else.','Your pages can show your faith, and sometimes someone’s health. The law gives this special protection, so we save them online only if you agree.']],
   ['Who can see your pages',['In the app, only you, after signing in with a code sent to your email. Anyone who can open your email could also sign in, so protect it well.',`The person who runs the app${o.name?` (${esc(o.name)})`:''} does not read your pages. But they could technically open the place where pages are kept, for example to repair a problem.`]],
   ['Companies that help us',['Supabase keeps the accounts and pages in the United States, even if you live in another country. Resend sends the emails with your code. GitHub puts the app online.','If you ask the Bible helper a question, that question goes to the AI company Anthropic. Your notebook does not.']],
   ['Praying for other people',['Write about others with care. A first name is often enough.']],
   ['How long',['We keep your pages until you delete them or your account. Safety copies can keep them for a few more days, then they are erased too.']],
   ['Your rights',['You can read and correct your pages in the app, take them with you with a backup file, and stop at any time by deleting your account, in Settings.',`Questions or requests: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(contact email to be added)'}. You can also complain to the privacy office where you live, if there is one: for example the Office of the Privacy Commissioner in Canada, or the Commission d’accès à l’information in Quebec.`]]]},
+ tagline:'A sacred space for your prayers, your faith, and your journey with God.',
+ life:'My life',lifeText:'Prayers about your own life, by category.',topic:'Category (optional)',noTopic:'No category',lifeEmpty:'Nothing here yet',lifeHint:'Write a prayer below, or choose this category when you write a page.',
+ remind:{title:'Remind me to pray',every:{day:'Every day',week:'Every week',once:'One time'},how:'How often',time:'Time',day:'Starting on',save:'Save the reminder',del:'Remove the reminder',line:(k,wd,d,t)=>({day:`Every day at ${t}`,week:`Every ${wd} at ${t}`,once:`${d} at ${t}`}[k]),
+  today:'Pray today',did:'I prayed',doneToday:'You prayed for this today.',done:'Marked as prayed today',note:'This prayer will also wait for you on Home.',ring:'To make your phone ring, add it to your calendar. The title of the prayer will show there.',google:'Add to Google Calendar',ics:'Add to iPhone or another calendar',plain:'Time to pray',bad:'Choose a day and a time.',saved:'Reminder saved',gone:'Reminder removed'},
+ verses:{title:'Bible verses',add:'Add a Bible verse',kept:'Choose one you kept',pick:'Choose…',text:'The verse',save:'Add this verse',del:'Remove this verse',need:'Type the reference or the verse first.',gone:'Verse removed',attach:'Add to my prayer',added:'Added to your prayer'},
+ voice:{way:'Voice',page:'Voice recording',start:'Start recording',stop:'Stop',again:'Record again',play:'Play',pause:'Pause',del:'Delete the recording',gone:'Recording deleted',on:'Recording…',hint:'Pray out loud, for up to 5 minutes. The recording is saved with this page.',note:'Recordings cannot be searched. Add a title to find this page easily later.',full:'The recording is full. Save this page, then start a new one.',no:'The app cannot use the microphone. Allow it in your phone’s settings, then try again.',none:'This phone cannot record inside the app.',demo:'The microphone may not work in this preview. It is made for the real app.',missing:'This recording is not on this device yet. Open the app with internet, signed in to your account.',bad:'This phone cannot play the recording.'},
+ lock:{title:'Lock the app',note:'Ask for a code when the app opens, so other people who use your phone cannot open your prayers.',set:'Choose a code',code:'Your code, 4 to 8 numbers',again:'The same code again',save:'Turn on the lock',off:'Turn off the lock',on:'The lock is on. The app asks for your code when you open it, or after one minute away.',offDone:'The lock is off',
+  quick:'Use Face ID or fingerprint',quickOff:'Stop using Face ID or fingerprint',quickOn:'Face ID or fingerprint is on',quickNo:'That did not work. Your code still opens the app.',short:'Use 4 to 8 numbers.',diff:'The two codes are not the same.',enter:'Type your code',open:'Open',bad:'That is not the code.',wait:n=>`Too many tries. Wait ${n} seconds.`,
+  forgot:'I forgot my code',forgotText:'Your prayers are not lost. If you start now, the app will open without a code in 24 hours. If someone types the right code before then, this stops.',start:'Start the 24 hours',until:d=>`The app will open without a code on ${d}.`,stopped:'Someone asked to open the app without your code. That is stopped now.',gone:'24 hours have passed. The lock is off. You can choose a new code in Settings.',
+  limit:'This lock keeps curious eyes away. Your phone’s own lock protects you better, so use both.',demo:'Face ID and fingerprint work only in the real app.'},
+ past:{title:'Look back',intro:'See what you prayed for, and what God has done since.',open:'Look back at your journey',now:'This year',prayed:'Prayers',answered:'Answered',thanks:'Thank-yous',did:'What God did',still:'Still waiting on God',word:'What God shared with you',grateful:'What you were thankful for',verse:'Verses you kept',mine:'How life has changed',mineText:'Think about that time. What is different now?',write:'Write a reflection',name:y=>`Looking back at ${y}`,none:'When you have written a few pages, you will see your journey here.'},
  hand:{way:'How to write',type:'Type',write:'Write by hand',tools:'Pens',inks:{k:'Black pen',u:'Blue pen',r:'Red pen',y:'Yellow marker'},erase:'Eraser',redo:'Redo',page:'Handwritten page',finger:'Write with a finger',fingerNote:'Turn this off to scroll with your fingers and write only with a pen.',note:'Handwriting cannot be searched. Add a title to find this page easily later.',full:'This page is full. Save it, then start a new one.',missing:'This handwriting is not on this device yet. Open the app with internet, signed in to your account.'},
  tone:'Color',tones:{sky:'Sky blue',wine:'Wine red'},look:'Light or dark',looks:{light:'Light',dark:'Dark',auto:'Automatic'},lookNote:'Automatic does the same as your phone.',
  size:'Reading size',sizes:{small:'Small',medium:'Medium',large:'Large'},
@@ -366,23 +395,23 @@ en:{
 },
 fr:{
  app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Nouveau : touchez Écrire, puis À la main, pour écrire au stylet, au doigt ou à la souris.','Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : l’accueil propose Gratitude, pour les bénédictions de chaque jour.','Nouveau : touchez Prier pour, et voyez Ma vie : mariage, enfants, guérison et plus.','Nouveau : ouvrez une prière pour ajouter un verset ou un rappel.','Nouveau : touchez Regarder en arrière en bas de l’accueil.','Nouveau : dans Réglages, choisissez une couleur, ou verrouillez l’application avec un code.','Nouveau : touchez Écrire, puis À la main, pour écrire au stylet, au doigt ou à la souris.','Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
- type:{prayer:'Prière',verse:'Verset',word:'Parole reçue'},
+ type:{prayer:'Prière',verse:'Verset',word:'Parole reçue',thanks:'Gratitude',reflect:'Réflexion'},
  unit:(n,u)=>`${n} ${{year:'an',month:'mois',day:'jour',page:'page'}[u]}${n>1&&u!=='month'?'s':''}`,
  today:'aujourd’hui',on:d=>'le '+d,ago:(p,same)=>`il y a ${p}${same?' jour pour jour':''}`,
  saveFail:'Ce téléphone n’a pas pu enregistrer le carnet. Libérez de l’espace, puis réessayez.',undo:'Annuler',
  forWho:n=>'pour '+n,answered:'Exaucée',important:'Important',
- you:(t,n)=>({prayer:n?`vous avez prié pour ${n}`:'vous avez prié ainsi',verse:'vous avez gardé ce verset',word:'vous avez noté cette parole'}[t]),
+ you:(t,n)=>({prayer:n?`vous avez prié pour ${n}`:'vous avez prié ainsi',verse:'vous avez gardé ce verset',word:'vous avez noté cette parole',thanks:'vous avez remercié Dieu',reflect:'vous avez regardé en arrière'}[t]),
  answeredOn:d=>'Exaucée le '+d,heart:'Qu’avez-vous sur le cœur aujourd’hui ?',later:'Au fil des mois, vos anciennes prières apparaîtront ici.',
  first:'Votre première page',vision:'Écris la prophétie : Grave-la sur des tables, Afin qu’on la lise couramment.',visionRef:'Habacuc 2:2 (LSG 1910)',firstBtn:'Écrire ma première prière',
  still:'Je prie encore pour',since:d=>'Depuis le '+d,
- show:{all:'Tout',prayer:'Prières',verse:'Versets',word:'Paroles reçues',star:'Important',answered:'Exaucées'},
+ show:{all:'Tout',prayer:'Prières',verse:'Versets',word:'Paroles reçues',thanks:'Gratitude',star:'Important',answered:'Exaucées'},
  everyYear:'Toutes les années',year:'Année',kindOf:'Type',search:'Rechercher',searchHint:'Chercher un mot, un nom, un verset',
  none:'Aucun résultat',noneHint:'Essayez une autre année ou un mot plus court.',noPages:'Pas encore de page',noPagesHint:'Ce que vous écrivez sera gardé ici par mois et par année.',
  nothingYet:'Rien d’écrit pour l’instant',nAnswered:n=>`${n} exaucée${n>1?'s':''}`,people:'Personnes',projects:'Projets',noOne:'Personne ici pour l’instant',noOneHint:'En écrivant une prière, choisissez pour qui ou pour quoi vous priez. Le nom apparaîtra ici.',newPrayer:'Écrire une nouvelle prière',
- categories:'Catégories',category:'Catégorie',catNames:{family:'Famille',friends:'Amis',pastors:'Pasteurs',group:'Groupe de maison',partners:'Partenaires de mission'},noCat:'Sans catégorie',addCat:'Ajouter une catégorie',catName:'Nom de la catégorie',add:'Ajouter',
+ categories:'Catégories',category:'Catégorie',catNames:{family:'Famille',friends:'Amis',pastors:'Pasteurs',group:'Groupe de maison',partners:'Partenaires de mission',marriage:'Mariage',motherhood:'Maternité',children:'Enfants',finances:'Finances',healing:'Guérison',career:'Travail',growth:'Vie spirituelle'},noCat:'Sans catégorie',addCat:'Ajouter une catégorie',catName:'Nom de la catégorie',add:'Ajouter',
  catEmpty:'Personne ici pour l’instant',catHint:'Ajoutez quelqu’un ci-dessous, ou choisissez cette catégorie en écrivant une prière pour une nouvelle personne.',addTo:'Ajouter quelqu’un ici',saveCat:'Enregistrer le nom',delCat:'Supprimer cette catégorie',catGone:'Catégorie supprimée. Les personnes et les prières restent dans votre carnet.',pages:'Pages',
  branch:'Votre rameau d’olivier gagne une feuille pour chaque personne, et une olive quand une prière est exaucée.',lamp:'« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. » Psaume 119:105',
  back:'Retour',inSince:d=>`Dans votre carnet depuis le ${d}.`,prayFor:n=>'Prier pour '+n,name:'Nom',saveName:'Enregistrer le nom',unlist:'Retirer de la liste',
@@ -391,7 +420,7 @@ fr:{
  change:'Modifier',notYet:'Pas encore exaucée',how:'Comment Dieu a-t-il répondu ?',date:'Date',what:'Ce qui s’est passé',saveAnswer:'Enregistrer la réponse',wasAnswered:'Cette prière a été exaucée',
  findVerses:'Demander des versets à ce sujet',findQ:t=>`Quels versets de la Bible peuvent m’aider pour ceci ?\n\n« ${t} »`,
  close:'Fermer',editPage:'Modifier la page',newPage:'Nouvelle page',save:'Garder',kindPage:'Type de page',ref:'Référence biblique',refHint:'Psaume 34:5',
- body:{prayer:'Votre prière',verse:'Le verset, et ce qu’il signifie pour vous',word:'Ce que Dieu vous a dit'},
+ body:{prayer:'Votre prière',verse:'Le verset, et ce qu’il signifie pour vous',word:'Ce que Dieu vous a dit',thanks:'Pour quoi voulez-vous remercier Dieu aujourd’hui ?',reflect:'Qu’est-ce qui a changé depuis ? Où avez-vous vu Dieu agir ?'},
  who:'Pour qui ou pour quoi ?',noOneIn:'Personne en particulier',addNew:'Ajouter une personne ou un projet',person:'Personne',project:'Projet',
  paper:'Vous recopiez un carnet papier ? Choisissez le jour où vous l’avez écrit.',title:'Titre (facultatif)',discard:'Jeter ce brouillon',
  empty:'Écrivez d’abord quelque chose, puis enregistrez.',saved:'Enregistré dans votre carnet',
@@ -410,13 +439,24 @@ fr:{
   safeText:'Vos pages sont enregistrées en ligne dans votre compte. Vous pouvez aussi enregistrer une sauvegarde, dans un endroit sûr.'},
  priv:{title:'Votre vie privée',date:'Dernière modification : 30 décembre 2026.',parts:o=>[
   ['Sans compte',['Vos pages restent sur votre téléphone. Nous ne les recevons jamais et ne pouvons pas les voir.']],
-  ['Avec un compte, nous gardons',['Votre adresse e-mail, vos pages (prières, versets, dates, mots surlignés, écriture à la main), les noms des personnes, projets et catégories que vous ajoutez, et la date de votre accord.','Votre prénom, votre langue et vos brouillons restent sur votre téléphone.']],
+  ['Avec un compte, nous gardons',['Votre adresse e-mail, vos pages (prières, versets, dates, mots surlignés, écriture à la main, enregistrements de voix, rappels), les noms des personnes, projets et catégories que vous ajoutez, et la date de votre accord.','Votre prénom, votre langue et vos brouillons restent sur votre téléphone.']],
   ['Pourquoi',['Seulement pour enregistrer votre carnet et vous le rendre. Nous ne le vendons pas, nous n’affichons pas de publicité et nous ne l’utilisons pour rien d’autre.','Vos pages peuvent montrer votre foi, et parfois la santé de quelqu’un. La loi protège spécialement ces informations. Nous les enregistrons donc en ligne seulement si vous êtes d’accord.']],
   ['Qui peut voir vos pages',['Dans l’application, vous seulement, après connexion avec un code envoyé à votre e-mail. Une personne qui peut ouvrir votre e-mail pourrait aussi se connecter, alors protégez-le bien.',`La personne qui gère l’application${o.name?` (${esc(o.name)})`:''} ne lit pas vos pages. Mais elle pourrait techniquement ouvrir l’endroit où elles sont gardées, par exemple pour réparer un problème.`]],
   ['Les entreprises qui nous aident',['Supabase garde les comptes et les pages aux États-Unis, même si vous vivez dans un autre pays. Resend envoie les e-mails avec votre code. GitHub met l’application en ligne.','Si vous posez une question à l’aide biblique, cette question est envoyée à Anthropic, une entreprise d’IA. Votre carnet ne l’est pas.']],
   ['Prier pour les autres',['Écrivez sur les autres avec délicatesse. Un prénom suffit souvent.']],
   ['Combien de temps',['Nous gardons vos pages jusqu’à ce que vous les supprimiez, ou que vous supprimiez votre compte. Des copies de sécurité peuvent les garder quelques jours de plus, puis elles sont effacées aussi.']],
   ['Vos droits',['Vous pouvez lire et corriger vos pages dans l’application, les emporter avec une sauvegarde, et arrêter à tout moment en supprimant votre compte, dans Réglages.',`Questions ou demandes : ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(e-mail de contact à ajouter)'}. Vous pouvez aussi vous plaindre auprès de l’organisme qui protège la vie privée là où vous vivez, s’il y en a un : par exemple le Commissariat à la protection de la vie privée au Canada, ou la Commission d’accès à l’information au Québec.`]]]},
+ tagline:'Un espace sacré pour vos prières, votre foi et votre chemin avec Dieu.',
+ life:'Ma vie',lifeText:'Les prières pour votre propre vie, par catégorie.',topic:'Catégorie (facultatif)',noTopic:'Sans catégorie',lifeEmpty:'Rien ici pour l’instant',lifeHint:'Écrivez une prière ci-dessous, ou choisissez cette catégorie en écrivant une page.',
+ remind:{title:'Me rappeler de prier',every:{day:'Chaque jour',week:'Chaque semaine',once:'Une fois'},how:'Fréquence',time:'Heure',day:'À partir du',save:'Enregistrer le rappel',del:'Retirer le rappel',line:(k,wd,d,t)=>({day:`Chaque jour à ${t}`,week:`Chaque ${wd} à ${t}`,once:`Le ${d} à ${t}`}[k]),
+  today:'À prier aujourd’hui',did:'J’ai prié',doneToday:'Vous avez prié pour cela aujourd’hui.',done:'C’est noté : vous avez prié aujourd’hui',note:'Cette prière vous attendra aussi sur l’accueil.',ring:'Pour que votre téléphone sonne, ajoutez le rappel à votre calendrier. Le titre de la prière y sera visible.',google:'Ajouter à Google Agenda',ics:'Ajouter à l’iPhone ou à un autre calendrier',plain:'Un moment pour prier',bad:'Choisissez un jour et une heure.',saved:'Rappel enregistré',gone:'Rappel retiré'},
+ verses:{title:'Versets de la Bible',add:'Ajouter un verset de la Bible',kept:'Choisir un verset que vous avez gardé',pick:'Choisir…',text:'Le verset',save:'Ajouter ce verset',del:'Retirer ce verset',need:'Écrivez d’abord la référence ou le verset.',gone:'Verset retiré',attach:'Ajouter à ma prière',added:'Ajouté à votre prière'},
+ voice:{way:'Voix',page:'Enregistrement de voix',start:'Commencer l’enregistrement',stop:'Arrêter',again:'Enregistrer de nouveau',play:'Écouter',pause:'Pause',del:'Supprimer l’enregistrement',gone:'Enregistrement supprimé',on:'Enregistrement en cours…',hint:'Priez à voix haute, jusqu’à 5 minutes. L’enregistrement est gardé avec cette page.',note:'La recherche ne lit pas les enregistrements. Ajoutez un titre pour retrouver cette page facilement.',full:'L’enregistrement est plein. Gardez cette page, puis commencez-en une autre.',no:'L’application ne peut pas utiliser le micro. Autorisez-le dans les réglages du téléphone, puis réessayez.',none:'Ce téléphone ne peut pas enregistrer dans l’application.',demo:'Le micro peut ne pas marcher dans cet aperçu. Il est prévu pour la vraie application.',missing:'Cet enregistrement n’est pas encore sur cet appareil. Ouvrez l’application avec internet, connecté à votre compte.',bad:'Ce téléphone ne peut pas lire l’enregistrement.'},
+ lock:{title:'Verrouiller l’application',note:'Un code est demandé à l’ouverture, pour que les autres personnes qui utilisent votre téléphone ne puissent pas ouvrir vos prières.',set:'Choisir un code',code:'Votre code, de 4 à 8 chiffres',again:'Le même code encore une fois',save:'Activer le verrou',off:'Désactiver le verrou',on:'Le verrou est activé. L’application demande votre code à l’ouverture, ou après une minute d’absence.',offDone:'Le verrou est désactivé',
+  quick:'Utiliser Face ID ou l’empreinte',quickOff:'Ne plus utiliser Face ID ou l’empreinte',quickOn:'Face ID ou l’empreinte est activé',quickNo:'Cela n’a pas marché. Votre code ouvre toujours l’application.',short:'Utilisez de 4 à 8 chiffres.',diff:'Les deux codes sont différents.',enter:'Écrivez votre code',open:'Ouvrir',bad:'Ce n’est pas le bon code.',wait:n=>`Trop d’essais. Attendez ${n} secondes.`,
+  forgot:'J’ai oublié mon code',forgotText:'Vos prières ne sont pas perdues. Si vous commencez maintenant, l’application s’ouvrira sans code dans 24 heures. Si quelqu’un écrit le bon code avant, tout s’arrête.',start:'Commencer les 24 heures',until:d=>`L’application s’ouvrira sans code le ${d}.`,stopped:'Quelqu’un a demandé d’ouvrir l’application sans votre code. C’est arrêté maintenant.',gone:'24 heures ont passé. Le verrou est désactivé. Vous pouvez choisir un nouveau code dans Réglages.',
+  limit:'Ce verrou éloigne les regards curieux. Le verrou de votre téléphone vous protège mieux, alors utilisez les deux.',demo:'Face ID et l’empreinte marchent seulement dans la vraie application.'},
+ past:{title:'Regarder en arrière',intro:'Voyez ce que vous avez demandé, et ce que Dieu a fait depuis.',open:'Regarder le chemin parcouru',now:'Cette année',prayed:'Prières',answered:'Exaucées',thanks:'Mercis',did:'Ce que Dieu a fait',still:'Dans l’attente de Dieu',word:'Ce que Dieu vous a dit',grateful:'Vos remerciements',verse:'Versets gardés',mine:'Ce qui a changé dans votre vie',mineText:'Pensez à cette période. Qu’est-ce qui est différent aujourd’hui ?',write:'Écrire une réflexion',name:y=>`Retour sur ${y}`,none:'Quand vous aurez écrit quelques pages, vous verrez votre chemin ici.'},
  hand:{way:'Comment écrire',type:'Clavier',write:'À la main',tools:'Stylos',inks:{k:'Stylo noir',u:'Stylo bleu',r:'Stylo rouge',y:'Surligneur jaune'},erase:'Gomme',redo:'Rétablir',page:'Page écrite à la main',finger:'Écrire avec le doigt',fingerNote:'Décochez pour faire défiler avec les doigts et écrire seulement au stylet.',note:'La recherche ne lit pas l’écriture à la main. Ajoutez un titre pour retrouver cette page facilement.',full:'Cette page est pleine. Gardez-la, puis commencez-en une autre.',missing:'Cette page écrite à la main n’est pas encore sur cet appareil. Ouvrez l’application avec internet, connecté à votre compte.'},
  tone:'Couleur',tones:{sky:'Bleu ciel',wine:'Rouge vin'},look:'Clair ou sombre',looks:{light:'Clair',dark:'Sombre',auto:'Automatique'},lookNote:'Automatique suit le réglage de votre téléphone.',
  size:'Taille du texte',sizes:{small:'Petite',medium:'Moyenne',large:'Grande'},
@@ -436,23 +476,23 @@ fr:{
 },
 ht:{
  app:'Paj lapriyè mwen yo',main:'Navigasyon',language:'Lang',settings:'Reglaj',
- guide:['Nouvo: touche Ekri, epi Ekri alamen, pou ekri ak yon plim, dwèt ou oswa sourit la.','Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Priye pou, pou wè branch oliv ou ak kategori ou yo.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
+ guide:['Nouvo: akèy la gen Rekonesans, pou benediksyon chak jou.','Nouvo: touche Priye pou, pou wè Lavi mwen: maryaj, timoun, gerizon ak lòt ankò.','Nouvo: ouvri yon lapriyè pou ajoute yon vèsè oswa yon rapèl.','Nouvo: touche Gade chemen ou fè a, anba nèt sou akèy la.','Nouvo: nan Reglaj, chwazi yon koulè, oswa mete yon kòd sou aplikasyon an.','Nouvo: touche Ekri, epi Ekri alamen, pou ekri ak yon plim, dwèt ou oswa sourit la.','Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Priye pou, pou wè branch oliv ou ak kategori ou yo.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
  guideNote:'Sa a se yon apèsi. Moun yo ak lapriyè yo envante. Vèsè yo soti nan Bib La (1985).',
  tabs:{home:'Akèy',journal:'Jounal',write:'Ekri',people:'Priye pou',ask:'Kesyon'},
- type:{prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di'},
+ type:{prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di',thanks:'Rekonesans',reflect:'Refleksyon'},
  unit:(n,u)=>`${n} ${{year:'an',month:'mwa',day:'jou',page:'paj'}[u]}`,
  today:'jodi a',on:d=>'le '+d,ago:(p,same)=>`sa fè ${p}${same?' jodi a':''}`,
  saveFail:'Telefòn sa a pa rive anrejistre kaye a. Libere yon ti espas, epi eseye ankò.',undo:'Defè',
  forWho:n=>'pou '+n,answered:'Reponn',important:'Enpòtan',
- you:(t,n)=>({prayer:n?`ou te priye pou ${n}`:'ou te priye konsa',verse:'ou te kenbe vèsè sa a',word:'ou te ekri sa Bondye te di ou'}[t]),
+ you:(t,n)=>({prayer:n?`ou te priye pou ${n}`:'ou te priye konsa',verse:'ou te kenbe vèsè sa a',word:'ou te ekri sa Bondye te di ou',thanks:'ou te di Bondye mèsi',reflect:'ou te gade dèyè'}[t]),
  answeredOn:d=>'Bondye reponn le '+d,heart:'Kisa ki sou kè ou jodi a?',later:'Lè kèk mwa fin pase, ansyen lapriyè ou yo ap parèt isit la.',
  first:'Premye paj ou',vision:'Ekri sa mwen pral fè ou wè a. Grave l’ byen grave sou wòch plat pou moun ka li l’ fasil.',visionRef:'Abakik 2:2 (Bib La)',firstBtn:'Ekri premye lapriyè ou',
  still:'M ap kontinye priye pou',since:d=>'Depi '+d,
- show:{all:'Tout',prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di',star:'Enpòtan',answered:'Reponn'},
+ show:{all:'Tout',prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di',thanks:'Rekonesans',star:'Enpòtan',answered:'Reponn'},
  everyYear:'Tout ane yo',year:'Ane',kindOf:'Kalite',search:'Chèche',searchHint:'Chèche yon mo oswa yon non',
  none:'Nou pa jwenn anyen',noneHint:'Eseye yon lòt ane oswa yon mo ki pi kout.',noPages:'Poko gen paj',noPagesHint:'Sa ou ekri ap rete isit la, mwa pa mwa, ane pa ane.',
  nothingYet:'Poko gen anyen ki ekri',nAnswered:n=>`${n} reponn`,people:'Moun',projects:'Pwojè',noOne:'Poko gen moun isit la',noOneHint:'Lè w ap ekri yon lapriyè, chwazi pou kiyès oswa pou kisa li ye. Non an ap parèt isit la.',newPrayer:'Ekri yon nouvo lapriyè',
- categories:'Kategori',category:'Kategori',catNames:{family:'Fanmi',friends:'Zanmi',pastors:'Pastè',group:'Gwoup lapriyè',partners:'Patnè nan ministè'},noCat:'San kategori',addCat:'Ajoute yon kategori',catName:'Non kategori a',add:'Ajoute',
+ categories:'Kategori',category:'Kategori',catNames:{family:'Fanmi',friends:'Zanmi',pastors:'Pastè',group:'Gwoup lapriyè',partners:'Patnè nan ministè',marriage:'Maryaj',motherhood:'Lavi manman',children:'Timoun',finances:'Lajan',healing:'Gerizon',career:'Travay',growth:'Lavi espirityèl'},noCat:'San kategori',addCat:'Ajoute yon kategori',catName:'Non kategori a',add:'Ajoute',
  catEmpty:'Poko gen moun isit la',catHint:'Ajoute yon moun anba a, oswa chwazi kategori sa a lè w ap ekri yon lapriyè pou yon nouvo moun.',addTo:'Ajoute yon moun isit la',saveCat:'Anrejistre non an',delCat:'Efase kategori sa a',catGone:'Kategori a efase. Moun yo ak lapriyè yo toujou nan kaye ou.',pages:'Paj',
  branch:'Branch oliv ou a pouse yon fèy pou chak moun, ak yon oliv lè Bondye reponn yon lapriyè.',lamp:'“Pawòl ou se yon chandèl ki fè m’ wè kote m’ap mete pye m’, se yon limyè k’ap klere chemen mwen.” Sòm 119:105',
  back:'Tounen',inSince:d=>`Nan kaye ou depi ${d}.`,prayFor:n=>'Priye pou '+n,name:'Non',saveName:'Anrejistre non an',unlist:'Retire nan lis la',
@@ -461,7 +501,7 @@ ht:{
  change:'Chanje',notYet:'Poko gen repons',how:'Kijan Bondye te reponn?',date:'Dat',what:'Sa ki pase',saveAnswer:'Anrejistre repons lan',wasAnswered:'Bondye reponn lapriyè sa a',
  findVerses:'Mande vèsè sou sa',findQ:t=>`Ki vèsè nan Bib la ki ka ede m ak sa?\n\n“${t}”`,
  close:'Fèmen',editPage:'Modifye paj la',newPage:'Nouvo paj',save:'Sere',kindPage:'Kalite paj',ref:'Referans nan Bib la',refHint:'Sòm 34:5',
- body:{prayer:'Lapriyè ou',verse:'Vèsè a, ak sa li vle di pou ou',word:'Sa Bondye te di ou'},
+ body:{prayer:'Lapriyè ou',verse:'Vèsè a, ak sa li vle di pou ou',word:'Sa Bondye te di ou',thanks:'Pou kisa ou vle di Bondye mèsi jodi a?',reflect:'Kisa ki chanje depi lè sa a? Ki kote ou te wè Bondye ap travay?'},
  who:'Pou kiyès oswa pou kisa?',noOneIn:'Pèsonn an patikilye',addNew:'Ajoute yon moun oswa yon pwojè',person:'Moun',project:'Pwojè',
  paper:'W ap kopye yon kaye papye? Chwazi jou ou te ekri l la.',title:'Tit (si ou vle)',discard:'Jete bouyon sa a',
  empty:'Ekri yon bagay anvan, epi sere l.',saved:'Li anrejistre nan kaye ou',
@@ -480,13 +520,24 @@ ht:{
   safeText:'Paj ou yo anrejistre sou entènèt nan kont ou. Ou ka sere yon kopi tou, yon kote ou fè konfyans.'},
  priv:{title:'Vi prive ou',date:'Dènye chanjman: 30 desanm 2026.',parts:o=>[
   ['San kont',['Paj ou yo rete sou telefòn ou. Nou pa janm resevwa yo epi nou pa ka wè yo.']],
-  ['Ak yon kont, nou kenbe',['Adrès imèl ou, paj ou yo (lapriyè, vèsè, dat, mo ki make, sa ou ekri alamen), non moun, pwojè ak kategori ou ajoute, ak dat ou te di ou dakò.','Non ou, lang ou ak bouyon ou poko fini rete sou telefòn ou.']],
+  ['Ak yon kont, nou kenbe',['Adrès imèl ou, paj ou yo (lapriyè, vèsè, dat, mo ki make, sa ou ekri alamen, anrejistreman vwa ou, rapèl), non moun, pwojè ak kategori ou ajoute, ak dat ou te di ou dakò.','Non ou, lang ou ak bouyon ou poko fini rete sou telefòn ou.']],
   ['Poukisa',['Se sèlman pou anrejistre kaye ou epi remèt ou li. Nou pa vann li, nou pa mete piblisite, epi nou pa sèvi ak li pou okenn lòt bagay.','Paj ou yo ka montre lafwa ou, e pafwa sante yon moun. Lalwa bay enfòmasyon sa yo yon pwoteksyon espesyal, kidonk n ap anrejistre yo sou entènèt sèlman si ou dakò.']],
   ['Kiyès ki ka wè paj ou yo',['Nan aplikasyon an, se ou menm sèlman, apre ou konekte ak yon kòd nou voye nan imèl ou. Yon moun ki ka ouvri imèl ou ta ka konekte tou, kidonk pwoteje l byen.',`Moun ki okipe aplikasyon an${o.name?` (${esc(o.name)})`:''} pa li paj ou yo. Men, teknikman, li ta ka ouvri kote paj yo sere a, pa egzanp pou ranje yon pwoblèm.`]],
   ['Konpayi ki ede nou',['Supabase kenbe kont yo ak paj yo Ozetazini, menm si w ap viv nan yon lòt peyi. Resend voye imèl ki gen kòd ou a. GitHub mete aplikasyon an sou entènèt.','Si ou poze asistan Bib la yon kesyon, kesyon sa a ale jwenn Anthropic, yon konpayi IA. Kaye ou pa ale.']],
   ['Priye pou lòt moun',['Ekri sou lòt moun ak respè. Souvan, premye non an sifi.']],
   ['Konbyen tan',['Nou kenbe paj ou yo jiskaske ou efase yo, oswa ou efase kont ou. Kopi sekirite yo ka kenbe yo kèk jou anplis, epi yo efase tou.']],
   ['Dwa ou',['Ou ka li epi korije paj ou yo nan aplikasyon an, pran yo ak ou nan yon kopi, epi sispann nenpòt lè si ou efase kont ou, nan Reglaj.',`Kesyon oswa demann: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(imèl kontak la ap vini)'}. Ou ka pote plent tou nan biwo ki pwoteje vi prive kote w ap viv la, si gen youn: pa egzanp Commissariat à la protection de la vie privée nan Kanada, oswa Commission d’accès à l’information nan Kebèk.`]]]},
+ tagline:'Yon espas sakre pou lapriyè ou, lafwa ou ak chemen ou ak Bondye.',
+ life:'Lavi mwen',lifeText:'Lapriyè sou pwòp lavi ou, pa kategori.',topic:'Kategori (si ou vle)',noTopic:'San kategori',lifeEmpty:'Poko gen anyen isit la',lifeHint:'Ekri yon lapriyè anba a, oswa chwazi kategori sa a lè w ap ekri yon paj.',
+ remind:{title:'Fè m sonje priye',every:{day:'Chak jou',week:'Chak semèn',once:'Yon fwa'},how:'Konbyen fwa',time:'Lè',day:'Apati de',save:'Anrejistre rapèl la',del:'Retire rapèl la',line:(k,wd,d,t)=>({day:`Chak jou a ${t}`,week:`Chak ${wd} a ${t}`,once:`Le ${d} a ${t}`}[k]),
+  today:'Pou priye jodi a',did:'Mwen priye',doneToday:'Ou priye pou sa jodi a.',done:'Nou make ou priye jodi a',note:'Lapriyè sa a ap tann ou sou akèy la tou.',ring:'Pou telefòn ou sonnen, ajoute rapèl la nan kalandriye ou. Tit lapriyè a ap parèt ladan l.',google:'Ajoute nan Google Calendar',ics:'Ajoute nan iPhone oswa yon lòt kalandriye',plain:'Lè pou priye',bad:'Chwazi yon jou ak yon lè.',saved:'Rapèl la anrejistre',gone:'Rapèl la retire'},
+ verses:{title:'Vèsè nan Bib la',add:'Ajoute yon vèsè nan Bib la',kept:'Chwazi yon vèsè ou te sere',pick:'Chwazi…',text:'Vèsè a',save:'Ajoute vèsè sa a',del:'Retire vèsè sa a',need:'Ekri referans lan oswa vèsè a anvan.',gone:'Vèsè a retire',attach:'Ajoute nan lapriyè mwen',added:'Li ajoute nan lapriyè ou'},
+ voice:{way:'Vwa',page:'Anrejistreman vwa',start:'Kòmanse anrejistre',stop:'Kanpe',again:'Anrejistre ankò',play:'Koute',pause:'Poze',del:'Efase anrejistreman an',gone:'Anrejistreman an efase',on:'L ap anrejistre…',hint:'Priye byen fò, jiska 5 minit. Anrejistreman an rete ansanm ak paj sa a.',note:'Rechèch la pa ka li anrejistreman. Mete yon tit pou jwenn paj sa a fasil pita.',full:'Anrejistreman an plen. Sere paj sa a, epi kòmanse yon lòt.',no:'Aplikasyon an pa ka sèvi ak mikwo a. Pèmèt li nan reglaj telefòn ou, epi eseye ankò.',none:'Telefòn sa a pa ka anrejistre nan aplikasyon an.',demo:'Mikwo a ka pa mache nan apèsi sa a. Li fèt pou vrè aplikasyon an.',missing:'Anrejistreman sa a poko sou aparèy sa a. Ouvri aplikasyon an ak entènèt, konekte nan kont ou.',bad:'Telefòn sa a pa ka jwe anrejistreman an.'},
+ lock:{title:'Fèmen aplikasyon an ak yon kòd',note:'Aplikasyon an ap mande yon kòd lè l ouvri, pou lòt moun ki sèvi ak telefòn ou pa ka ouvri lapriyè ou yo.',set:'Chwazi yon kòd',code:'Kòd ou, 4 a 8 chif',again:'Menm kòd la ankò',save:'Mete kòd la',off:'Retire kòd la',on:'Kòd la mete. Aplikasyon an ap mande l lè ou ouvri l, oswa lè ou kite l pandan yon minit.',offDone:'Kòd la retire',
+  quick:'Sèvi ak Face ID oswa anprent dwèt',quickOff:'Pa sèvi ak Face ID oswa anprent dwèt ankò',quickOn:'Face ID oswa anprent dwèt la mete',quickNo:'Sa pa mache. Kòd ou toujou ouvri aplikasyon an.',short:'Mete 4 a 8 chif.',diff:'De kòd yo pa menm.',enter:'Ekri kòd ou',open:'Ouvri',bad:'Se pa kòd la.',wait:n=>`Ou eseye twòp fwa. Tann ${n} segonn.`,
+  forgot:'Mwen bliye kòd mwen',forgotText:'Lapriyè ou yo pa pèdi. Si ou kòmanse kounye a, aplikasyon an ap ouvri san kòd nan 24 è. Si yon moun ekri bon kòd la anvan, sa ap kanpe.',start:'Kòmanse 24 è yo',until:d=>`Aplikasyon an ap ouvri san kòd le ${d}.`,stopped:'Yon moun te mande ouvri aplikasyon an san kòd ou. Sa kanpe kounye a.',gone:'24 è fin pase. Kòd la retire. Ou ka chwazi yon nouvo kòd nan Reglaj.',
+  limit:'Kòd sa a anpeche moun kirye gade. Kòd telefòn nan pwoteje ou pi byen, kidonk sèvi ak tou de.',demo:'Face ID ak anprent dwèt mache sèlman nan vrè aplikasyon an.'},
+ past:{title:'Gade dèyè',intro:'Gade sa ou te mande, ak sa Bondye fè depi lè sa a.',open:'Gade chemen ou fè a',now:'Ane sa a',prayed:'Lapriyè',answered:'Reponn',thanks:'Mèsi',did:'Sa Bondye fè',still:'W ap tann Bondye toujou',word:'Sa Bondye te di ou',grateful:'Sa ou te di mèsi pou li',verse:'Vèsè ou te sere',mine:'Sa ki chanje nan lavi ou',mineText:'Sonje epòk sa a. Kisa ki diferan jodi a?',write:'Ekri yon refleksyon',name:y=>`M ap gade dèyè, ane ${y}`,none:'Lè ou fin ekri kèk paj, w ap wè chemen ou isit la.'},
  hand:{way:'Kijan pou ekri',type:'Klavye',write:'Ekri alamen',tools:'Plim',inks:{k:'Plim nwa',u:'Plim ble',r:'Plim wouj',y:'Makè jòn'},erase:'Gòm',redo:'Refè',page:'Paj ki ekri alamen',finger:'Ekri ak dwèt ou',fingerNote:'Dekoche sa pou desann paj la ak dwèt ou epi ekri ak plim sèlman.',note:'Rechèch la pa ka li sa ki ekri alamen. Mete yon tit pou jwenn paj sa a fasil pita.',full:'Paj sa a plen. Sere l, epi kòmanse yon lòt.',missing:'Paj sa a ki ekri alamen poko sou aparèy sa a. Ouvri aplikasyon an ak entènèt, konekte nan kont ou.'},
  tone:'Koulè',tones:{sky:'Ble syèl',wine:'Wouj diven'},look:'Klè oswa fonse',looks:{light:'Klè',dark:'Fonse',auto:'Otomatik'},lookNote:'Otomatik fè menm jan ak telefòn ou.',
  size:'Gwosè lèt yo',sizes:{small:'Piti',medium:'Mwayen',large:'Gwo'},
@@ -528,7 +579,7 @@ word:'<path d="M4 5h16v11h-9l-5 4v-4H4zM8 9.500h8M8 12.500h5"/>',
 back:'<path d="m14 5-7 7 7 7"/>',check:'<path d="m5 13 4.500 4.500L19 7"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
 ribbon:'<path d="M7 4h10v16l-5-4-5 4z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',project:'<path d="M4 20V9l8-5 8 5v11zM10 20v-6h4v6"/>'};
 const ic=(n,x='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${x}>${P[n]}</svg>`;
-const TYPE={prayer:1,verse:1,word:1};
+const TYPE={prayer:1,verse:1,word:1,thanks:1,reflect:1},KINDS=['prayer','verse','word','thanks']; // a reflection starts from the page that looks back
 
 /* ---------- dates (always the phone's own day) ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -554,27 +605,30 @@ function ago(s){
 }
 
 /* ---------- storage ---------- */
-// The five starting categories have no name of their own, so they follow the language until someone renames them.
+// The starting categories (five for people and projects, seven for one's own life) have no name of their own, so they follow the language until someone renames them.
 const START=['family','friends','pastors','group','partners'];
-const fresh=()=>({v:1,cats:START.map(id=>({id,name:''})),subjects:[],entries:[]});
+const LIFE=['marriage','motherhood','children','finances','healing','career','growth'];
+const lifeCats=()=>LIFE.map(id=>({id,name:'',life:1}));
+const fresh=()=>({v:2,cats:[...START.map(id=>({id,name:''})),...lifeCats()],subjects:[],entries:[]});
 let db=fresh(),broken=false;
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
 const okId=x=>typeof x==='string'&&/^[a-z0-9]+$/i.test(x);
-function tidyCat(c){return c&&okId(c.id)&&(c.name||START.includes(c.id))?{id:c.id,name:String(c.name||'')}:null}
+function tidyCat(c){return c&&okId(c.id)&&(c.name||START.includes(c.id)||LIFE.includes(c.id))?{id:c.id,name:String(c.name||''),...(c.life||LIFE.includes(c.id)?{life:1}:{})}:null}
 function tidySubject(s){return s&&okId(s.id)&&s.name?{id:s.id,name:String(s.name),kind:s.kind==='project'?'project':'person',cat:okId(s.cat)?s.cat:''}:null}
 function tidyEntry(e){return e&&okId(e.id)&&isDate(e.date)&&TYPE[e.type]?{id:e.id,type:e.type,date:e.date,title:String(e.title||''),text:String(e.text||''),ref:String(e.ref||''),
   subject:okId(e.subject)?e.subject:'',star:!!e.star,
   marks:Object.fromEntries(Object.entries(e.marks||{}).filter(([k,c])=>/^\d+$/.test(k)&&['y','p','b'].includes(c))),
-  ink:okId(e.ink)?e.ink:'',answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}:null}
+  ink:okId(e.ink)?e.ink:'',voice:okId(e.voice)?e.voice:'',topic:okId(e.topic)?e.topic:'',verses:tidyVerses(e.verses),remind:tidyRemind(e.remind),season:/^\d{4}$/.test(e.season)?String(e.season):'',answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}:null}
 function clean(o){ // accept only well-formed records, from storage or a backup file
   if(!o||!Array.isArray(o.entries)||!Array.isArray(o.subjects))throw Error('not a notebook');
   const cats=Array.isArray(o.cats)?o.cats.map(tidyCat).filter(Boolean):fresh().cats;
+  if(!(o.v>=2))for(const c of lifeCats())if(!cats.some(x=>x.id===c.id))cats.push(c); // notebooks from before these categories existed
   const subjects=o.subjects.map(tidySubject).filter(Boolean),entries=o.entries.map(tidyEntry).filter(Boolean);
   for(const s of subjects)if(!cats.some(c=>c.id===s.cat))s.cat='';
-  for(const e of entries)if(!subjects.some(s=>s.id===e.subject))e.subject='';
-  return{v:1,cats,subjects,entries};
+  for(const e of entries){if(!subjects.some(s=>s.id===e.subject))e.subject='';if(!cats.some(c=>c.id===e.topic&&c.life))e.topic=''}
+  return{v:2,cats,subjects,entries};
 }
 function load(){
   const raw=read(KEY);
@@ -629,11 +683,11 @@ ht:{who:['Gras','Danyèl','Kizin kominotè','Manman'],pages:[
 const SAMPLE_CAT={s0:'friends',s1:'group',s2:'partners',s3:'family'};
 function sample(){
   const back=(y,days=0)=>{const n=new Date();return iso(new Date(n.getFullYear()-y,n.getMonth(),n.getDate()-days))};
-  const {who,pages}=SAMPLE[lang],E=[['prayer',back(5),0,1,'y',back(5,-24)],['verse',back(5,-3),0,0,'b'],['word',back(4,70),-1,1,'p'],['prayer',back(3,40),3,0,'',back(3,-60)],['verse',back(2,95),2,1,'y'],['prayer',back(2,90),2,0,'y'],['prayer',back(0,210),1,0,''],['prayer',back(0,34),2,0,''],['verse',back(0,12),-1,0,'p'],['prayer',back(0,3),1,1,'b']];
-  return{v:1,cats:fresh().cats,subjects:who.map((name,i)=>({id:'s'+i,name,kind:i===2?'project':'person',cat:SAMPLE_CAT['s'+i]})),entries:E.map(([type,date,who,star,pen,done],i)=>{
+  const {who,pages}=SAMPLE[lang],E=[['prayer',back(5),0,1,'y',back(5,-24)],['verse',back(5,-3),0,0,'b'],['word',back(4,70),-1,1,'p'],['prayer',back(3,40),3,0,'',back(3,-60)],['verse',back(2,95),2,1,'y'],['prayer',back(2,90),2,0,'y'],['prayer',back(0,210),1,0,''],['thanks',back(0,34),2,0,''],['verse',back(0,12),-1,0,'p'],['prayer',back(0,3),1,1,'b']];
+  return{v:2,cats:fresh().cats,subjects:who.map((name,i)=>({id:'s'+i,name,kind:i===2?'project':'person',cat:SAMPLE_CAT['s'+i]})),entries:E.map(([type,date,who,star,pen,done],i)=>{
     const [title,text,ref,bit,note]=pages[i],marks={};
     if(bit){const a=text.slice(0,text.indexOf(bit)).split(/\s+/).filter(Boolean).length;bit.split(/\s+/).forEach((_,k)=>marks[a+k]=pen)}
-    return{id:'e'+i,type,date,title,text,ref,subject:who<0?'':'s'+who,star:!!star,marks,answered:done?{date:done,note}:null,updated:0}})};
+    return{id:'e'+i,type,date,title,text,ref,topic:{0:'healing',3:'healing',6:'career',9:'career'}[i]||'',voice:'',season:'',verses:i?[]:[{ref:pages[1][2],text:pages[1][1]}],remind:i===9?{every:'day',date,time:'07:00',done:''}:null,subject:who<0?'':'s'+who,star:!!star,marks,answered:done?{date:done,note}:null,updated:0}})};
 }
 function setLang(l){
   const old=lang;lang=STR[l]?l:'en';T=STR[lang];document.documentElement.lang=lang;if(!PREVIEW){ // the name under the icon follows the language chosen before installing
@@ -653,7 +707,7 @@ function setLang(l){
 const entry=id=>db.entries.find(e=>e.id===id),subj=id=>db.subjects.find(s=>s.id===id),cat=id=>db.cats.find(c=>c.id===id);
 const catName=c=>c.name||T.catNames[c.id];
 const catLine=s=>cat(s.cat)?`<span class="cl">${esc(catName(cat(s.cat)))}</span>`:'';
-const catOptions=sel=>`<option value="">${T.noCat}</option>${db.cats.map(c=>`<option value="${c.id}" ${sel===c.id?'selected':''}>${esc(catName(c))}</option>`).join('')}`;
+const catOptions=(sel,life)=>`<option value="">${life?T.noTopic:T.noCat}</option>${db.cats.filter(c=>!!c.life===!!life).map(c=>`<option value="${c.id}" ${sel===c.id?'selected':''}>${esc(catName(c))}</option>`).join('')}`;
 const newest=l=>[...l].sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated);
 const headline=e=>e.title||(e.type==='verse'&&e.ref)||'';
 let toastT;
@@ -680,9 +734,9 @@ function moveMarks(oldText,newText,marks){ // keep marks on the same words after
   return out;
 }
 
-const metaLine=e=>[T.type[e.type],e.type==='verse'&&e.title&&e.ref?esc(e.ref):'',subj(e.subject)?esc(T.forWho(subj(e.subject).name)):''].filter(Boolean).join(' · ');
+const metaLine=e=>[T.type[e.type],e.type==='verse'&&e.title&&e.ref?esc(e.ref):'',subj(e.subject)?esc(T.forWho(subj(e.subject).name)):'',cat(e.topic)?esc(catName(cat(e.topic))):''].filter(Boolean).join(' · ');
 const row=(e,year)=>`<li><a href="#entry-${e.id}"><span class="day"><b>${+e.date.slice(8)}</b>${esc(fmt(e.date,year?{month:'short',year:'numeric'}:{weekday:'short'}))}</span>
-<span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}${e.text||!e.ink?`<span class="snip">${esc(e.text)}</span>`:inkHTML(e.ink,1)}<span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}${T.answered}</span>`:''}</span></span>${e.star?'<i class="r" role="img" aria-label="${T.important}"></i>':'<span></span>'}</a></li>`;
+<span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}${e.text||!e.ink&&!e.voice?`<span class="snip">${esc(e.text)}</span>`:e.ink?inkHTML(e.ink,1):`<span class="snip vo">${ic('mic')}${T.voice.page}</span>`}<span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}${T.answered}</span>`:''}</span></span>${e.star?'<i class="r" role="img" aria-label="${T.important}"></i>':'<span></span>'}</a></li>`;
 
 /* ---------- woodcuts: drawn for this app. .k cuts into the ink, .w is a line of ink, .c a cut line ---------- */
 const leafAt=(x,y,a,l=30,o=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" stroke-width="${Math.min(1.5,l*.045).toFixed(2)}"><path d="M0 0C${l*.25} ${-l*.3} ${l*.7} ${-l*.28} ${l} 0 ${l*.7} ${l*.28} ${l*.25} ${l*.3} 0 0z" ${o?'class="w" stroke-width="1.8"':''}/>${o?'':`<path class="c" d="M${l*.18} 0H${l*.86}M${l*.36} 0l${l*.12} ${-l*.12}M${l*.36} 0l${l*.12} ${l*.12}M${l*.58} 0l${l*.1} ${-l*.1}M${l*.58} 0l${l*.1} ${l*.1}"/>`}</g>`;
@@ -696,6 +750,14 @@ partners:()=>`<path d="M31 6v36H11C20 33 28 21 31 6z"/><path class="cr" d="M35 1
 prayer:()=>`<path class="cr" d="M32 58C15 46 9 38 9 29c0-7 5-12 11.500-12 5 0 9 3 11.500 7 2.500-4 6.500-7 11.500-7C50 17 55 22 55 29c0 9-6 17-23 29z"/><path class="c" stroke-width="2" d="M32 53C20 44 14 37 14 30M32 47C24 41 19.500 36 19.500 30.500M32 41c-4-3-7-6-7-10"/>`+`<g class="cg">${rays(32,24,13,23,7,215,325,1.8)}</g>`,
 verse:()=>`<path d="M32 26C25 21 15 20 4 21v31c11-1 21 0 28 5 7-5 17-6 28-5V21c-11-1-21 0-28 5z"/><path class="c" stroke-width="2" d="M32 27v28M10 28c6 0 12 1 17 3M10 34c6 0 12 1 17 3M10 40c6 0 12 1 17 3M10 46c6 0 12 1 17 3M54 28c-6 0-12 1-17 3M54 34c-6 0-12 1-17 3M54 40c-6 0-12 1-17 3M54 46c-6 0-12 1-17 3"/>`+`<g class="cg">${rays(32,21,3,18,9,190,350,1.6)}</g>`,
 word:()=>`<g transform="translate(-1 3) scale(.92)"><path d="M4 41c7 1 13-1 17-6C15 27 14 17 17 6c9 4 16 11 19 20 3-3 6-4 10-4 4 0 6 2 7 4l7 2-7 3c-1 13-11 21-24 21-10 0-17-4-20-9z"/><circle class="k" cx="48" cy="26.500" r="1.700"/><path class="c" stroke-width="1.800" d="M21 13c1 9 5 16 12 21M26 16c1 6 4 11 9 14M12 43c6 1 11 0 15-3M17 47c5 1 10 0 14-3"/><path class="w cv" stroke-width="1.700" d="M60 28c3 4 4 8 3 13"/><g class="cv">`+leafAt(62,33,130,10)+leafAt(63,38,60,10)+`</g></g>`,
+marriage:()=>`<path class="cr" d="M32 20c-6-4.500-8-7.500-8-10.500C24 6.500 26 5 28 5c1.800 0 3.200 1 4 2.600C32.800 6 34.200 5 36 5c2 0 4 1.500 4 4.500 0 3-2 6-8 10.500z"/><circle class="w" cx="23" cy="42" r="14.500" stroke-width="7.500"/><circle class="w cg" cx="23" cy="42" r="14.500" stroke-width="4.500"/><circle class="w" cx="42" cy="42" r="14.500" stroke-width="7.500"/><circle class="w cg" cx="42" cy="42" r="14.500" stroke-width="4.500"/><path class="w" stroke-width="7.500" stroke-linecap="butt" d="M31.500 32a14.500 14.500 0 0 1 5 5"/><path class="w cg" stroke-width="4.500" d="M30.500 31.500a14.500 14.500 0 0 1 6 6.500"/>`,
+motherhood:()=>`<path d="M10 60c-1-14 2-26 12-30h9c10 3 17 12 17 22 0 4-2 8-5 8z"/><circle cx="27" cy="18" r="9.500"/><path class="k" d="M27 6c-8 0-13 6-12 14 0 5-2 7-4 8 5 2 9 0 10-4 0-5 2-8 6-9 4 1 7 2 10 1C37 10 33 6 27 6z"/><path class="cr" d="M21 47c2-7 9-10 17-9 9 1 15 5 15 10 0 6-8 9-17 9-9 0-16-4-15-10z"/><circle cx="46" cy="39" r="6.500"/><path class="c" stroke-width="1.700" d="M26 48c5-4 12-5 18-2M29 53c5-3 11-3 16-1M16 38c-2 6-3 12-3 19"/><path class="c" stroke-width="1.700" d="M24 21c1 1 2.500 1 3.500 0M31 21c1 1 2.500 1 3.500 0M44 40c.8.8 1.800.8 2.600 0"/>`,
+children:()=>`<path class="w" stroke-width="2" d="M28 40c-6 5-2 9-8 12s-4 6-10 8"/><path d="M42 5 56 24 30 41 22 18z"/><path class="cr" d="M42 5 22 18l16 6z"/><path class="cg" d="M56 24 38 24 30 41z"/><path class="c" stroke-width="1.800" d="M42 5 30 41M22 18l34 6"/><path class="cs" d="m24 44 6 5 1-7zM24 44l-7-2 2 7zM15 54l6 4-1-7zM15 54l-7-1 3 6z"/>`,
+finances:()=>{const c=(x,y)=>`<path class="cg" d="M${x-12} ${y}v6c0 3 5 5 12 5s12-2 12-5v-6z"/><ellipse class="cg" cx="${x}" cy="${y}" rx="12" ry="5"/><path class="c" stroke-width="1.600" d="M${x-7} ${y+6.500}v3M${x} ${y+7.500}v3M${x+7} ${y+6.500}v3"/>`;return c(19,48)+c(19,40)+c(45,48)+c(45,40)+c(45,32)+c(45,24)+c(45,16)+`<path class="c" stroke-width="1.800" d="M45 13.500v5M41.500 16h7"/><g class="cv"><path class="w" stroke-width="2" d="M19 38c0-8 0-12 1-18"/>${leafAt(19.5,27,-30,13)+leafAt(19.5,31,-150,13)+leafAt(20,21,-80,11)}</g>`},
+healing:()=>`<path d="M20 22h24v5c8 4 12 10 12 18 0 10-8 16-24 16S8 55 8 45c0-8 4-14 12-18z"/><path class="k" d="M17 16h30v7H17z"/><path class="cr" d="M32 53c-7-5-10-8-10-12 0-3 2-5 5-5 2 0 4 1 5 3 1-2 3-3 5-3 3 0 5 2 5 5 0 4-3 7-10 12z"/><path class="c" stroke-width="1.700" d="M14 42c-1 5 1 9 4 12M50 42c1 5-1 9-4 12M22 27h20"/><g class="cv"><path class="w" stroke-width="2" d="M32 16V9"/>${leafAt(32,11,-25,14)+leafAt(32,11,-155,14)+leafAt(32,10,-90,9)}</g>`,
+career:()=>`<path class="w" stroke-width="4.500" d="M23 19v-5c0-2 1-4 4-4h10c3 0 4 2 4 4v5"/><path d="M7 18h50c2 0 3 1 3 3v33c0 2-1 3-3 3H7c-2 0-3-1-3-3V21c0-2 1-3 3-3z"/><path class="k" d="M4 30c8 5 18 7 28 7s20-2 28-7v5c-8 5-18 7-28 7S12 40 4 35z"/><path class="cg" d="M26 33h12v11H26z"/><path class="c" stroke-width="1.700" d="M32 37v4M9 48h14M41 48h14M9 52h14M41 52h14"/>`,
+growth:()=>`<g class="cg">${rays(32,20,6,17,9,190,350,1.6)}</g><path d="M5 52c8-7 17-9 27-9s19 2 27 9v8H5z"/><path class="c" stroke-width="1.800" d="M12 53c4-3 8-4 12-5M22 56c6-2 14-2 20 0M40 48c4 1 8 2 12 5"/><g class="cv"><path class="w" stroke-width="3" d="M32 46C32 38 31 33 32 24"/>${leafAt(32,32,-28,25)+leafAt(32,35,-152,25)}</g>`,
+thanks:()=>`<g class="cv">${leafAt(24,17,-120,12)+leafAt(43,18,-40,13)}</g><circle class="cr" cx="21" cy="25" r="9.500"/><path class="cg" d="M43 14c5 0 5 5 7 9 3 5 1 12-7 12s-10-7-7-12c2-4 2-9 7-9z"/><circle class="cr" cx="32" cy="28" r="8.500"/><path class="w" stroke-width="2" d="M21 17c0-2 1-4 2-5M43 14c0-2 0-4 1-5"/><path d="M5 32h54l-6 26c-1 2-2 3-4 3H15c-2 0-3-1-4-3z"/><path class="c" stroke-width="1.800" d="M8 40h48M10 47.500h44M12 55h40M17 33l3 27M27 33l1.500 27M37 33l-1.500 27M47 33l-3 27"/>`,
 sprig:()=>`<g class="cv"><path class="w" stroke-width="2.200" d="M32 60C31 44 33 24 38 6"/>`+[[31.6,50,-150,-28],[32,41,-148,-30],[33.300,31,-142,-34],[35,20,-138,-38]].map(([x,y,a,b],i)=>leafAt(x,y,a,22-i*2)+leafAt(x,y,b,22-i*2)).join('')+leafAt(38,8,-75,10)+'</g>',
 lamp:()=>`<path d="M18 66c10-9 34-13 54-10 9-9 22-8 25 1 3 10-6 19-17 18-7 9-17 13-28 13H44c-11 0-19-9-34-12-4-1-3-5 0-6z"/><path class="k" d="M83 60c5-3 9-1 9 3 0 5-4 8-9 7 1-3 1-7 0-10z"/><ellipse class="k" cx="50" cy="60" rx="12" ry="2.600"/><path class="c" stroke-width="2" d="M26 72c12 6 34 8 50 2M34 78c10 4 24 5 34 1"/><path d="M34 88h32l5 7H29z"/><path class="cg" d="M10 68C0 56 6 47 13 36c2 9 10 14 8 24-1 5-5 8-11 8z"/><path class="k" style="fill:light-dark(#fff,#000);stroke:none" d="M12 64c-4-5-2-9 1-14 1 5 4 7 3 10-1 2-2 3-4 4z"/>`,
 };
@@ -745,13 +807,14 @@ V.home=()=>{
   const e=lookBack(),s=e&&subj(e.subject);
   const open=db.subjects.map(s=>({s,l:db.entries.filter(x=>x.subject===s.id&&x.type==='prayer'&&!x.answered)})).filter(x=>x.l.length)
     .map(x=>({...x,first:x.l.reduce((a,b)=>a.date<b.date?a:b)})).sort((a,b)=>a.first.date.localeCompare(b.first.date));
-  const a=e&&ago(e.date),me=myName();
+  const a=e&&ago(e.date),me=myName(),now=db.entries.filter(due).sort((x,y)=>x.remind.time.localeCompare(y.remind.time));
   return`<header class="top cover"><div class="tools"><span>${esc(cap(fmt(today(),{weekday:'long',day:'numeric',month:'long'})))}</span><a href="#more">${ic('gear')}${T.settings}</a></div><h1>${greeting()}${me?`,<span class="me-name">${esc(me)}</span>`:''}</h1>${!me&&!pref().seen?`<a class="txt addname" href="#more">${T.addName}</a>`:''}${scene()}</header>
-${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(cap(a))}, ${esc(T.you(e.type,s?.name))}</h2>${e.text||!e.ink?`<div class="ruled"><div class="clip">${wordsHTML(e)}</div></div>`:inkHTML(e.ink,1)}<p class="meta">${e.answered?`<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>`:esc(long(e.date))}</p></a>`
+${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(cap(a))}, ${esc(T.you(e.type,s?.name))}</h2>${e.text||!e.ink&&!e.voice?`<div class="ruled"><div class="clip">${wordsHTML(e)}</div></div>`:e.ink?inkHTML(e.ink,1):`<p class="vo">${ic('mic')}${T.voice.page}</p>`}<p class="meta">${e.answered?`<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>`:esc(long(e.date))}</p></a>`
 :db.entries.length?`<a class="leaf" href="#write"><h2>${T.heart}</h2><p class="meta">${T.later}</p></a>`
-:`<a class="leaf" href="#write"><i class="rib"></i><h2>${T.first}</h2><div class="ruled">${T.vision}</div><p class="meta">${T.visionRef}</p><span class="btn">${T.firstBtn}</span></a>`}
-<div class="pad" style="padding-top:0"><div class="quick">${Object.keys(TYPE).map(t=>`<a href="#write" data-type="${t}"><span class="stamp">${art(t)}</span>${T.type[t]}</a>`).join('')}</div>
-${open.length?`<h2>${T.still}</h2><ul class="rows">${open.map(({s,first})=>`<li><a href="#for-${s.id}">${ava(s)}<span>${catLine(s)}<strong>${esc(s.name)}</strong><span class="meta">${esc(T.since(long(first.date)))}</span></span><span class="meta">${span(first.date)}</span></a></li>`).join('')}</ul>`:''}</div>`;
+:`<a class="leaf" href="#write"><i class="rib"></i><h2>${T.first}</h2><p class="tag">${T.tagline}</p><div class="ruled">${T.vision}</div><p class="meta">${T.visionRef}</p><span class="btn">${T.firstBtn}</span></a>`}
+<div class="pad" style="padding-top:0"><div class="quick">${KINDS.map(t=>`<a href="#write" data-type="${t}"><span class="stamp">${art(t)}</span>${T.type[t]}</a>`).join('')}</div>
+${now.length?`<h2>${T.remind.today}</h2><ul class="rows due">${now.map(x=>`<li><a href="#entry-${x.id}"><span><strong>${esc(callIt(x))}</strong><span class="meta">${esc(hourOf(x.remind.time))}</span></span></a><button type="button" data-act="prayed" data-id="${x.id}">${ic('check')}${T.remind.did}</button></li>`).join('')}</ul>`:''}
+${open.length?`<h2>${T.still}</h2><ul class="rows">${open.map(({s,first})=>`<li><a href="#for-${s.id}">${ava(s)}<span>${catLine(s)}<strong>${esc(s.name)}</strong><span class="meta">${esc(T.since(long(first.date)))}</span></span><span class="meta">${span(first.date)}</span></a></li>`).join('')}</ul>`:''}${db.entries.length?`<a class="btn line" href="#past">${ic('journal')}${T.past.open}</a>`:''}</div>`;
 };
 const ava=s=>`<span class="ava ${s.kind}">${s.kind==='project'?ic('project'):esc([...s.name][0].toUpperCase())}</span>`;
 
@@ -760,12 +823,12 @@ V.journal=()=>{
   const years=[...new Set(db.entries.map(e=>e.date.slice(0,4)))].sort().reverse();if(F.year!=='all'&&!years.includes(F.year))F.year='all';
   return`<header class="top shelved"><h1>${T.tabs.journal}</h1><div class="shelf" role="group" aria-label="${T.year}">${['all',...years].map(y=>{const n=y==='all'?0:db.entries.filter(e=>e.date.startsWith(y)).length;return`<button type="button" data-year="${y}" ${y==='all'?`aria-label="${T.everyYear}"`:''} aria-pressed="${F.year===y}" style="width:${y==='all'?46:Math.min(72,38+n*5)}px;height:${y==='all'?128:92+(+y*7)%5*7}px"><span>${y==='all'?T.show.all:y}</span></button>`}).join('')}</div></header><div class="pad"><div class="search">${ic('search')}<input id="q" type="search" placeholder="${T.searchHint}" aria-label="${T.search}" value="${esc(F.q)}"></div>
 <div class="chips" role="group" aria-label="${T.kindOf}">${Object.entries(T.show).map(([k,v])=>`<button type="button" data-show="${k}" aria-pressed="${F.show===k}">${v}</button>`).join('')}</div>
-<div id="list">${list()}</div></div>`;
+<div id="list">${list()}</div>${db.entries.length?`<a class="btn line" href="#past">${ic('journal')}${T.past.open}</a>`:''}</div>`;
 };
 function list(){
   const q=F.q.trim().toLowerCase();
   const l=newest(db.entries).filter(e=>(F.year==='all'||e.date.startsWith(F.year))&&(F.show==='all'||e.type===F.show||(F.show==='star'&&e.star)||(F.show==='answered'&&e.answered))
-    &&(!q||[e.title,e.text,e.ref,subj(e.subject)?.name,e.answered?.note,long(e.date)].join(' ').toLowerCase().includes(q)));
+    &&(!q||[e.title,e.text,e.ref,subj(e.subject)?.name,cat(e.topic)&&catName(cat(e.topic)),...(e.verses||[]).flatMap(v=>[v.ref,v.text]),e.answered?.note,long(e.date)].join(' ').toLowerCase().includes(q)));
   if(!l.length)return`<div class="empty"><h2>${db.entries.length?T.none:T.noPages}</h2><p>${db.entries.length?T.noneHint:T.noPagesHint}</p></div>`;
   let m='',out='';
   for(const e of l){const k=e.date.slice(0,7);if(k!==m){out+=`${m?'</ul>':''}<h2 class="month">${esc(cap(fmt(e.date,{month:'long',year:'numeric'})))}</h2><ul class="rows">`;m=k}out+=row(e)}
@@ -774,20 +837,22 @@ function list(){
 
 const subjRow=s=>{const l=db.entries.filter(e=>e.subject===s.id),a=l.filter(e=>e.answered).length,f=l.map(e=>e.date).sort()[0];
   return`<li><a href="#for-${s.id}">${ava(s)}<span>${catLine(s)}<strong>${esc(s.name)}</strong><span class="meta">${f?esc(T.since(long(f))):T.nothingYet}${a?` · ${T.nAnswered(a)}`:''}</span></span><span class="meta">${T.unit(l.length,'page')}</span></a></li>`};
-let adding=false;
+let adding='';
+const cats=life=>`<div class="cats">${db.cats.filter(c=>!!c.life===!!life).map(c=>{const n=life?db.entries.filter(e=>e.topic===c.id).length:db.subjects.filter(s=>s.cat===c.id).length;return`<a href="#cat-${c.id}">${stamp(c)}<span>${esc(catName(c))}</span><b ${n?'':'class="none"'}>${n}</b></a>`}).join('')}<button type="button" data-act="opencat" data-life="${life}" aria-expanded="${adding===life+'+'}"><span class="stamp">${ic('plus')}</span><span>${T.addCat}</span></button></div>
+${adding===life+'+'?`<label for="c-new">${T.catName}</label><div class="addrow"><input id="c-new" maxlength="40" autocomplete="off"><button type="button" data-act="addcat" data-life="${life}">${T.add}</button></div>`:''}`;
 V.people=()=>{
   const g=k=>db.subjects.filter(s=>s.kind===k).map(subjRow).join(''),p=g('person'),j=g('project');
-  return`<header class="top"><h1>${T.tabs.people}</h1><p>${T.branch}</p>${branch()}</header><div class="pad"><h2 style="margin-top:0">${T.categories}</h2><div class="cats">${db.cats.map(c=>{const n=db.subjects.filter(s=>s.cat===c.id).length;return`<a href="#cat-${c.id}">${stamp(c)}<span>${esc(catName(c))}</span><b ${n?'':'class="none"'}>${n}</b></a>`}).join('')}<button type="button" data-act="opencat" aria-expanded="${adding}"><span class="stamp">${ic('plus')}</span><span>${T.addCat}</span></button></div>
-${adding?`<label for="c-new">${T.catName}</label><div class="addrow"><input id="c-new" maxlength="40" autocomplete="off"><button type="button" data-act="addcat">${T.add}</button></div>`:''}
+  return`<header class="top"><h1>${T.tabs.people}</h1><p>${T.branch}</p>${branch()}</header><div class="pad"><h2 style="margin-top:0">${T.categories}</h2>${cats('')}
+<h2>${T.life}</h2><p class="meta" style="margin:-6px 0 14px">${T.lifeText}</p>${cats('1')}
 ${p?`<h2>${T.people}</h2><ul class="rows">${p}</ul>`:''}${j?`<h2>${T.projects}</h2><ul class="rows">${j}</ul>`:''}
 ${p||j?'':`<div class="empty"><h2>${T.noOne}</h2><p>${T.noOneHint}</p></div>`}<a class="btn line" href="#write">${T.newPrayer}</a></div>`;
 };
 V.cat=id=>{
-  const c=cat(id);if(!c)return V.people();const who=db.subjects.filter(s=>s.cat===id),l=newest(db.entries.filter(e=>who.some(s=>s.id===e.subject)));
+  const c=cat(id);if(!c)return V.people();const who=db.subjects.filter(s=>s.cat===id),l=newest(db.entries.filter(e=>c.life?e.topic===id:who.some(s=>s.id===e.subject)));
   return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top pic" style="padding-top:4px"><h1>${esc(catName(c))}</h1>${stamp(c)}</header>
-<div class="pad">${who.length?`<ul class="rows nocl" style="margin-top:-13px">${who.map(subjRow).join('')}</ul>`:`<div class="empty" style="padding:12px 12px 4px"><h2>${T.catEmpty}</h2><p>${T.catHint}</p></div>`}
+<div class="pad">${c.life?`<a class="btn" href="#write" data-topic="${id}" style="margin-top:0">${T.newPrayer}</a>${l.length?`<ul class="rows" style="margin-top:14px">${l.map(e=>row(e,1)).join('')}</ul>`:`<div class="empty"><h2>${T.lifeEmpty}</h2><p>${T.lifeHint}</p></div>`}`:`${who.length?`<ul class="rows nocl" style="margin-top:-13px">${who.map(subjRow).join('')}</ul>`:`<div class="empty" style="padding:12px 12px 4px"><h2>${T.catEmpty}</h2><p>${T.catHint}</p></div>`}
 <label for="c-who">${T.addTo}</label><div class="addrow"><input id="c-who" maxlength="80" autocomplete="off" placeholder="${T.name}"><button type="button" data-act="addwho" data-id="${id}">${T.add}</button></div>
-${l.length?`<h2>${T.pages}</h2><ul class="rows">${l.map(e=>row(e,1)).join('')}</ul>`:''}
+${l.length?`<h2>${T.pages}</h2><ul class="rows">${l.map(e=>row(e,1)).join('')}</ul>`:''}`}
 <h2>${T.category}</h2><label for="c-name" style="margin-top:0">${T.name}</label><input id="c-name" maxlength="40" value="${esc(catName(c))}" autocomplete="off"><div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><button class="txt" type="button" data-act="renamecat" data-id="${id}">${T.saveCat}</button><button class="txt" type="button" data-act="delcat" data-id="${id}">${T.delCat}</button></div></div>`;
 };
 V.for=id=>{
@@ -799,70 +864,76 @@ V.for=id=>{
 <label for="rename">${T.name}</label><input id="rename" value="${esc(s.name)}" autocomplete="off"><div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><button class="txt" type="button" data-act="rename" data-id="${id}">${T.saveName}</button><button class="txt" type="button" data-act="unlist" data-id="${id}">${T.unlist}</button></div></div>`;
 };
 
-let pen='',answering=false;
+let pen='',answering=false,panel='';
 V.entry=id=>{
   const e=entry(id);if(!e)return V.journal();const s=subj(e.subject);
   return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button><span style="display:flex"><button type="button" data-act="star" aria-pressed="${e.star}" aria-label="${T.mark}">${ic('ribbon',e.star?'style="fill:var(--cr);stroke:var(--cr)"':'')}</button><a href="#edit-${id}" aria-label="${T.edit}">${ic('write')}</a><button type="button" data-act="del" aria-label="${T.del}">${ic('trash')}</button></span></div>
-<article class="pad entry"><p class="facts">${esc(cap(fmt(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})))}<br>${T.type[e.type]}${s?` ${T.forWho('')}<a href="#for-${s.id}">${esc(s.name)}</a>`:''}, ${esc(ago(e.date))}</p>
+<article class="pad entry"><p class="facts">${esc(cap(fmt(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})))}<br>${T.type[e.type]}${s?` ${T.forWho('')}<a href="#for-${s.id}">${esc(s.name)}</a>`:''}, ${esc(ago(e.date))}${cat(e.topic)?`<br>${T.category}${lang==='fr'?'\u00a0':''}: <a href="#cat-${e.topic}">${esc(catName(cat(e.topic)))}</a>`:''}</p>
 ${headline(e)?`<h1>${esc(headline(e))}</h1>`:''}${e.type==='verse'&&e.title&&e.ref?`<p class="ref">${esc(e.ref)}</p>`:''}
-${e.text||!e.ink?`<div class="markers" role="group" aria-label="${T.markers}"><span>${T.markWords}</span>${Object.entries(T.pens).map(([c,n])=>`<button type="button" data-pen="${c}" style="--c:var(--${c})" aria-label="${n}" aria-pressed="${pen===c}"></button>`).join('')}</div>
+${e.text||!e.ink&&!e.voice?`<div class="markers" role="group" aria-label="${T.markers}"><span>${T.markWords}</span>${Object.entries(T.pens).map(([c,n])=>`<button type="button" data-pen="${c}" style="--c:var(--${c})" aria-label="${n}" aria-pressed="${pen===c}"></button>`).join('')}</div>
 <p class="hint" ${pen?'':'hidden'}>${T.penHint}</p>
-<div id="words" class="${pen?'on':''}">${wordsHTML(e,!!pen)}</div>`:''}${e.ink?inkHTML(e.ink):''}
+<div id="words" class="${pen?'on':''}">${wordsHTML(e,!!pen)}</div>`:''}${e.ink?inkHTML(e.ink):''}${e.voice?voiceHTML(e.voice):''}
 ${e.answered?`<section class="answer done">${art('sprig')}<h3>${esc(T.answeredOn(long(e.answered.date)))}</h3>${e.answered.note?`<p>${esc(e.answered.note)}</p>`:''}<button class="txt" type="button" data-act="answering">${T.change}</button> &nbsp; <button class="txt" type="button" data-act="unanswer">${T.notYet}</button></section>`:''}
 ${answering?`<section class="answer"><h3>${T.how}</h3><label for="a-date">${T.date}</label><input id="a-date" type="date" value="${e.answered?.date||today()}"><label for="a-note">${T.what}</label><textarea id="a-note" rows="4">${esc(e.answered?.note)}</textarea><p class="err" id="err" role="alert"></p><button class="btn" type="button" data-act="answer">${T.saveAnswer}</button></section>`
-:e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}${T.wasAnswered}</button>`:''}${e.text||e.ref?`<button class="btn line" type="button" data-act="find">${ic('ask')}${T.findVerses}</button>`:''}</article>`;
+:e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}${T.wasAnswered}</button>`:''}${versesHTML(e)}${e.type==='prayer'&&!e.answered?remindHTML(e):''}${e.text||e.ref?`<button class="btn line" type="button" data-act="find">${ic('ask')}${T.findVerses}</button>`:''}</article>`;
 };
 
 /* writing */
 let D=null; // the page being written
-const blank=()=>({id:'',type:'prayer',title:'',text:'',ref:'',subject:'',name:'',kind:'person',cat:'',date:'',star:false,ink:'',hand:pref().hand?1:0});
+const blank=()=>({id:'',type:'prayer',title:'',text:'',ref:'',subject:'',name:'',kind:'person',cat:'',date:'',star:false,ink:'',voice:'',topic:'',season:'',hand:+pref().hand||0});
 const stored=()=>{try{return JSON.parse(read(DRAFT))}catch{return null}};
 const keep=()=>{if(D)put(DRAFT,JSON.stringify(D))};
 let preset=null;
 function form(){
   return`<div class="bar"><button type="button" data-act="cancel">${T.close}</button><h1>${D.id?T.editPage:T.newPage}</h1><button type="button" class="save" data-act="save">${T.save}</button></div>
-<div class="pad" style="padding-top:16px"><div class="seg kinds" role="group" aria-label="${T.kindPage}">${Object.entries(T.type).map(([k,v])=>`<button type="button" data-kind="${k}" aria-pressed="${D.type===k}">${art(k)}${v}</button>`).join('')}</div>
+<div class="pad" style="padding-top:16px">${D.type==='reflect'?`<h2 class="when" style="margin-top:0">${esc(D.title||T.type.reflect)}</h2>`:`<div class="seg kinds" role="group" aria-label="${T.kindPage}">${KINDS.map(k=>`<button type="button" data-kind="${k}" aria-pressed="${D.type===k}">${art(k)}${T.type[k]}</button>`).join('')}</div>`}
 ${D.type==='verse'?`<label for="f-ref">${T.ref}</label><input id="f-ref" data-f="ref" value="${esc(D.ref)}" placeholder="${T.refHint}" autocomplete="off">`:''}
-<div class="seg way" role="group" aria-label="${T.hand.way}"><button type="button" data-way="" aria-pressed="${!D.hand}">${T.hand.type}</button><button type="button" data-way="1" aria-pressed="${!!D.hand}">${ic('write')}${T.hand.write}</button></div>
-${D.hand?`<p class="lab">${T.body[D.type]}</p>${paperHTML()}`:`<label for="f-text">${T.body[D.type]}</label><textarea id="f-text" data-f="text">${esc(D.text)}</textarea><p class="err" id="err" role="alert"></p>`}
+<div class="seg way" role="group" aria-label="${T.hand.way}"><button type="button" data-way="" aria-pressed="${!D.hand}">${ic('keys')}${T.hand.type}</button><button type="button" data-way="1" aria-pressed="${D.hand===1}">${ic('write')}${T.hand.write}</button><button type="button" data-way="2" aria-pressed="${D.hand===2}">${ic('mic')}${T.voice.way}</button></div>
+${D.hand===2?recHTML():D.hand?`<p class="lab">${T.body[D.type]}</p>${paperHTML()}`:`<label for="f-text">${T.body[D.type]}</label><textarea id="f-text" data-f="text">${esc(D.text)}</textarea><p class="err" id="err" role="alert"></p>`}
 <label for="f-subject">${T.who}</label><select id="f-subject" data-f="subject"><option value="">${T.noOneIn}</option>${['person','project'].map(k=>{const o=db.subjects.filter(s=>s.kind===k);return o.length?`<optgroup label="${k==='person'?T.people:T.projects}">${o.map(s=>`<option value="${s.id}" ${D.subject===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:''}).join('')}<option value="+" ${D.subject==='+'?'selected':''}>${T.addNew}</option></select>
 ${D.subject==='+'?`<label for="f-name">${T.name}</label><input id="f-name" data-f="name" value="${esc(D.name)}" autocomplete="off"><div class="seg" role="group" aria-label="${T.addNew}" style="margin-top:10px">${[['person',T.person],['project',T.project]].map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${D.kind===k}">${v}</button>`).join('')}</div><label for="f-cat">${T.category}</label><select id="f-cat" data-f="cat">${catOptions(D.cat)}</select>`:''}
+${D.type==='reflect'?'':`<label for="f-topic">${T.topic}</label><select id="f-topic" data-f="topic">${catOptions(D.topic,1)}</select>`}
 <label for="f-date">${T.date}</label><input id="f-date" data-f="date" type="date" value="${esc(D.date||today())}"><p class="meta" style="margin-top:6px">${T.paper}</p>
 <label for="f-title">${T.title}</label><input id="f-title" data-f="title" value="${esc(D.title)}" autocomplete="off">
-${!D.id&&(D.text.trim()||D.ink)?`<button class="txt" type="button" data-act="discard" style="margin-top:14px">${T.discard}</button>`:''}</div>`;
+${!D.id&&(D.text.trim()||D.ink||D.voice)?`<button class="txt" type="button" data-act="discard" style="margin-top:14px">${T.discard}</button>`:''}</div>`;
 }
 V.write=()=>{
   const d=stored();D=d&&!d.id&&TYPE[d.type]?{...blank(),...d}:blank();
-  if(preset){if(preset.type)D.type=preset.type;if(preset.subject)D.subject=preset.subject;preset=null}
+  if(preset){if(preset.type)D.type=preset.type;if(preset.subject)D.subject=preset.subject;if(preset.topic)D.topic=preset.topic;
+    if(D.type==='reflect'){if(preset.season&&preset.season!==D.season){D.season=preset.season;D.title=T.past.name(D.season)}}preset=null}
+  if(D.type==='reflect'&&!D.season)D.type='prayer';
   return form();
 };
 V.edit=id=>{
   const e=entry(id);if(!e)return V.journal();const d=stored();
-  D=d&&d.id===id&&TYPE[d.type]?{...blank(),...d}:{...blank(),id,type:e.type,title:e.title,text:e.text,ref:e.ref,subject:e.subject,date:e.date,was:e.text,ink:e.ink,wasInk:e.ink,hand:e.ink?1:0};
+  D=d&&d.id===id&&TYPE[d.type]?{...blank(),...d}:{...blank(),id,type:e.type,title:e.title,text:e.text,ref:e.ref,subject:e.subject,date:e.date,was:e.text,ink:e.ink,wasInk:e.ink,voice:e.voice||'',wasVoice:e.voice||'',topic:e.topic||'',season:e.season||'',hand:e.ink?1:e.voice&&!e.text?2:0};
   return form();
 };
 let storing=false;
 function commit(){
   if(storing)return;
-  if(!D.text.trim()&&!hasInk()&&!(D.type==='verse'&&D.ref.trim())){$('#err').textContent=T.empty;$('#f-text')?.focus();return}
-  if(D.ink!=='draft')return finish(D.ink);
-  if(!hasInk())return finish('');
-  // handwriting goes to its own place first; the page is saved only once it is there
-  storing=true;const d=D,id=uid();clearTimeout(inkT);inkT=0;
-  (async()=>{const v=sheet&&sheet.of===d?pack(sheet):await inkGet('draft');const none=unpack(v)?.s.length===0,ok=none||isInk(v)&&await inkPut(id,v);storing=false;if(D!==d)return;if(ok)finish(none?'':id);else toast(T.saveFail)})();
+  if(rec){stopRec().then(()=>{if(D)commit()});return}
+  if(!D.text.trim()&&!hasInk()&&!D.voice&&!(D.type==='verse'&&D.ref.trim())){$('#err').textContent=T.empty;$('#f-text')?.focus();return}
+  if(D.ink!=='draft'&&D.voice!=='draftv')return finish(D.ink,D.voice);
+  // handwriting and voice go to their own place first; the page is saved only once they are there
+  storing=true;const d=D;clearTimeout(inkT);inkT=0;
+  (async()=>{let ink=d.ink,voice=d.voice,ok=true;
+    if(ink==='draft'){const v=!hasInk()?'':sheet&&sheet.of===d?pack(sheet):await inkGet('draft');if(!v||unpack(v)?.s.length===0)ink='';else{ink=uid();ok=isInk(v)&&await inkPut(ink,v)}}
+    if(ok&&voice==='draftv'){const v=await inkGet('draftv');voice=uid();ok=isVoice(v)&&await inkPut(voice,v)}
+    storing=false;if(D!==d)return;if(ok)finish(ink,voice);else toast(T.saveFail)})();
 }
-function finish(ink){
+function finish(ink,voice){
   const before=JSON.stringify(db);let subject=D.subject;
   if(subject==='+'){
     const name=D.name.trim(),same=db.subjects.find(s=>s.name.toLowerCase()===name.toLowerCase()&&s.kind===D.kind);
     if(!name)subject='';else if(same)subject=same.id;else{subject=uid();db.subjects.push({id:subject,name,kind:D.kind,cat:cat(D.cat)?D.cat:''})}
   }
   const old=D.id&&entry(D.id),text=D.text.replace(/\s+$/,'');
-  const e={...(old||{id:uid(),star:false,marks:{},answered:null}),type:D.type,title:D.title.trim(),text,ref:D.ref.trim(),subject,ink,date:isDate(D.date)?D.date:(old?old.date:today()),updated:Date.now()};
-  if(old&&D.was!=null&&(old.text!==D.was&&old.text!==text||old.ink&&old.ink!==(D.wasInk??old.ink)))db.entries.push({...old,id:uid()}); // changed on another phone meanwhile: keep both
+  const e={...(old||{id:uid(),star:false,marks:{},answered:null,verses:[],remind:null}),type:D.type,title:D.title.trim(),text,ref:D.ref.trim(),subject,ink,voice,topic:cat(D.topic)?D.topic:'',season:D.type==='reflect'?D.season:'',date:isDate(D.date)?D.date:(old?old.date:today()),updated:Date.now()};
+  if(old&&D.was!=null&&(old.text!==D.was&&old.text!==text||old.ink&&old.ink!==(D.wasInk??old.ink)||old.voice&&old.voice!==(D.wasVoice??old.voice)))db.entries.push({...old,id:uid()}); // changed on another phone meanwhile: keep both
   if(old){e.marks=moveMarks(old.text,text,old.marks);db.entries[db.entries.indexOf(old)]=e}else db.entries.push(e);
   if(!save()){db=JSON.parse(before);return} // words stay in the form
-  put(DRAFT,null);D=null;if(!PREVIEW)navigator.storage?.persist?.();
+  put(DRAFT,null);D.saved=true;D=null;if(!PREVIEW)navigator.storage?.persist?.();
   toast(T.saved);location.replace('#entry-'+e.id);
 }
 
@@ -884,9 +955,10 @@ ${CLOUD?`<h2>${T.acc.title}</h2>${signedIn()?`<p>${T.acc.as} <b style="overflow-
 <h2>${T.tone}</h2><div class="seg looks" role="group" aria-label="${T.tone}">${Object.keys(TONES).map(k=>`<button type="button" data-tone="${k}" aria-pressed="${tone()===k}"><span class="swatch" style="background:${TONES[k]}"></span>${T.tones[k]}</button>`).join('')}</div>
 <h2>${T.look}</h2><div class="seg looks" role="group" aria-label="${T.look}">${[['light','sun'],['dark','moon'],['auto','phone']].map(([k,i])=>`<button type="button" data-mode="${k}" aria-pressed="${(pref().mode||'auto')===k}">${ic(i)}${T.looks[k]}</button>`).join('')}</div><p class="meta" style="margin-top:8px">${T.lookNote}</p>
 <h2>${T.size}</h2><div class="seg" role="group" aria-label="${T.size}">${Object.keys(SIZES).map(k=>`<button type="button" data-size="${k}" aria-pressed="${(pref().size||'medium')===k}">${T.sizes[k]}</button>`).join('')}</div>
+${lockHTML()}
 ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type="button" data-act="wipe">${sure?T.wipeSure:T.wipe}</button>${db.entries.some(e=>e.id==='e0')?'':`<button class="btn line" type="button" data-act="samples">${T.samples}</button>`}`
 :`<h2>${T.safe}</h2><p>${signedIn()?T.acc.safeText:T.safeText}</p><button class="btn" type="button" data-act="backup">${T.backup}</button><button class="btn line" type="button" data-act="restore">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden>
-<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}</div>`};
+<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}<p class="tag foot">${T.tagline}</p></div>`};
 
 /* ---------- handwriting ---------- */
 /* A handwritten page is one short text kept apart from the notebook (in IndexedDB, which has room for thousands), under an
@@ -903,7 +975,7 @@ const inkGet=async id=>{let v;try{v=await inkDo('readonly',s=>s.get(id))}catch{}
 const inkPut=async(id,v)=>{try{await inkDo('readwrite',s=>s.put(v,id));return true}catch{return put(KEY+'-ink-'+id,v)}};
 const inkDel=async id=>{put(KEY+'-ink-'+id,null);try{await inkDo('readwrite',s=>s.delete(id))}catch{}};
 const inkKeys=async()=>{try{return await inkDo('readonly',s=>s.getAllKeys())}catch{return[]}};
-const inkIds=()=>[...new Set(db.entries.map(e=>e.ink).filter(Boolean))];
+const inkIds=()=>[...new Set(db.entries.flatMap(e=>[e.ink,e.voice]).filter(Boolean))];
 
 const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const vlq=n=>{let v=n<0?-n*2+1:n*2,o='';do{const d=v%32;v=Math.floor(v/32);o+=B64[v?d+32:d]}while(v);return o};
@@ -958,7 +1030,7 @@ const showInks=()=>{for(const b of main.querySelectorAll('[data-ink]'))inkEye?in
 let sheet=null,S=null,tool='k',past=[],next=[],inkT=0; // S: the line being drawn
 const fingerOn=()=>pref().finger??!pref().pen;
 const hasInk=()=>!!(sheet?sheet.s.length:D?.ink);
-const PENI={erase:'<path d="m8 19-4-4 9.500-9.500 6 6L12 19zM9 10l6 6M12 19h8"/>',undo:'<path d="M9 6 4 11l5 5M4 11h9a6 6 0 0 1 6 6v1"/>',redo:'<path d="m15 6 5 5-5 5M20 11h-9a6 6 0 0 0-6 6v1"/>'};
+const PENI={keys:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',erase:'<path d="m8 19-4-4 9.500-9.500 6 6L12 19zM9 10l6 6M12 19h8"/>',undo:'<path d="M9 6 4 11l5 5M4 11h9a6 6 0 0 1 6 6v1"/>',redo:'<path d="m15 6 5 5-5 5M20 11h-9a6 6 0 0 0-6 6v1"/>'};
 Object.assign(P,PENI);
 const paperHTML=()=>`<div class="inkbar" role="toolbar" aria-label="${T.hand.tools}">${['k','u','r','y'].map(t=>`<button type="button" data-tool="${t}" class="dot${t==='y'?' hi':''}" style="--c:light-dark(${INKS[t]})" aria-label="${T.hand.inks[t]}" aria-pressed="${tool===t}"></button>`).join('')}<button type="button" data-tool="e" aria-label="${T.hand.erase}" aria-pressed="${tool==='e'}">${ic('erase')}</button><i></i><button type="button" data-act="inkundo" aria-label="${T.undo}">${ic('undo')}</button><button type="button" data-act="inkredo" aria-label="${T.hand.redo}">${ic('redo')}</button></div>
 <div id="paper" class="${fingerOn()?'finger':''}" role="img" aria-label="${T.hand.page}"><canvas></canvas></div><p class="err" id="err" role="alert"></p>
@@ -1028,7 +1100,7 @@ async function tidyInk(){
   if(signedIn()&&keys){const have=new Set(keys),st=jread(SYNC);if(st&&st.rev&&[...on].some(id=>!have.has(id)&&!read(KEY+'-ink-'+id)&&st.base['i'+id]?.[1])){st.rev=0;put(SYNC,JSON.stringify(st));later(200)}}
   let hurt=broken;try{hurt=hurt||Object.keys(localStorage).some(k=>k.startsWith(KEY+'-damaged-'))}catch{hurt=true}
   if(hurt||!db.entries.length)return;const old=(Date.now()-864e5).toString(36);
-  for(const k of keys)if(k!=='draft'&&!on.has(k)&&k.slice(0,8)<old)await inkDel(k);
+  for(const k of keys)if(k!=='draft'&&k!=='draftv'&&!on.has(k)&&k.slice(0,8)<old)await inkDel(k);
 }
 
 /* ---------- account: a copy of the pages online ---------- */
@@ -1041,7 +1113,7 @@ const form0=()=>({step:'email',email:me?.email||'',agree:false,busy:false,err:''
 let ac=form0();
 const signedIn=()=>!!me&&!me.out;
 async function http(path,body,token){
-  let r;try{r=await fetch(CLOUD.url+path,{method:'POST',headers:{apikey:CLOUD.key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(60000)})}
+  let r;try{r=await fetch(CLOUD.url+path,{method:'POST',headers:{apikey:CLOUD.key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(120000)})}
   catch{throw Object.assign(Error('offline'),{why:'offline'})}
   const j=await r.json().catch(()=>null);
   if(!r.ok)throw Object.assign(Error('failed'),{status:r.status,why:r.status===429?'busy':j?.message==='consent'?'consent':'failed',code:j?.error_code||''});
@@ -1096,19 +1168,20 @@ function takeRow(st,row){
   if(!mine){l.push(theirs);return true} // deleted here, changed there: bring it back
   if(k==='e'){
     const keepMine=mine.updated>theirs.updated,lost=keepMine?theirs:TIDY.e(mine);
-    if(b&&(mine.text!==theirs.text||mine.ink!==theirs.ink||mine.answered&&theirs.answered&&mine.answered.note!==theirs.answered.note))l.push({...lost,id:uid()});
-    if(!keepMine)Object.assign(mine,theirs);
+    if(b&&(mine.text!==theirs.text||mine.ink!==theirs.ink||mine.voice!==theirs.voice||mine.answered&&theirs.answered&&mine.answered.note!==theirs.answered.note))l.push({...lost,id:uid()});
+    const both=tidyVerses([...mine.verses||[],...theirs.verses.filter(v=>!(mine.verses||[]).some(w=>w.ref===v.ref&&w.text===v.text))]);
+    if(!keepMine)Object.assign(mine,theirs);mine.verses=both;
   }else if(b||theirs.name||!mine.name)Object.assign(mine,theirs);
   return true;
 }
 function join(st){ // the same person, project or category made on two phones becomes one
   let did=false;
   const twin=(k,same)=>{const l=db[LISTS[k]];for(const o of[...l]){if(st.base[k+o.id])continue;const t=l.find(x=>x!==o&&st.base[k+x.id]?.[1]&&same(x,o));if(!t)continue;
-    l.splice(l.indexOf(o),1);did=true;if(k==='c')db.subjects.forEach(s=>{if(s.cat===o.id)s.cat=t.id});else{db.entries.forEach(e=>{if(e.subject===o.id)e.subject=t.id});if(!t.cat)t.cat=o.cat}}};
+    l.splice(l.indexOf(o),1);did=true;if(k==='c'){db.subjects.forEach(s=>{if(s.cat===o.id)s.cat=t.id});db.entries.forEach(e=>{if(e.topic===o.id)e.topic=t.id})}else{db.entries.forEach(e=>{if(e.subject===o.id)e.subject=t.id});if(!t.cat)t.cat=o.cat}}};
   const low=x=>x.trim().toLowerCase();
-  twin('c',(a,b)=>b.name&&low(catName(a))===low(catName(b)));twin('s',(a,b)=>a.kind===b.kind&&low(a.name)===low(b.name));
+  twin('c',(a,b)=>b.name&&!a.life===!b.life&&low(catName(a))===low(catName(b)));twin('s',(a,b)=>a.kind===b.kind&&low(a.name)===low(b.name));
   for(const s of db.subjects)if(s.cat&&!cat(s.cat)){s.cat='';did=true}
-  for(const e of db.entries)if(e.subject&&!subj(e.subject)){e.subject='';did=true}
+  for(const e of db.entries){if(e.subject&&!subj(e.subject)){e.subject='';did=true}if(e.topic&&!cat(e.topic)){e.topic='';did=true}}
   return did;
 }
 let running=null,again=false,syncT;
@@ -1132,7 +1205,7 @@ async function syncNow(){
     if(!signedIn()||me.id!==who)return;
     let news=false;
     for(const row of r.rows)if(row.k==='i'){
-      if(isInk(row.data?.d)&&!await inkGet(row.id)){if(!await inkPut(row.id,row.data.d))throw Object.assign(Error('full'),{why:'full'});news=true}
+      if(isKept(row.data?.d)&&!await inkGet(row.id)){if(!await inkPut(row.id,row.data.d))throw Object.assign(Error('full'),{why:'full'});news=true}
       st.base['i'+row.id]=[row.rev,row.data?'1':''];noInk.delete(row.id);
     }
     if(!signedIn()||me.id!==who)return;
@@ -1201,16 +1274,151 @@ async function deleteAccount(){
   try{await rpc('delete_account',{});if(me)me.out=1;put(SYNC,null);signOut(false);toast(T.acc.gone)}catch(x){acErr(errText(x.why))}
 }
 
+/* ---------- voice: kept in the same place as handwriting, as v;seconds;type;sound ---------- */
+const VMAX=1500000,VSECS=300;
+const isVoice=v=>typeof v==='string'&&v.length<=VMAX*1.1&&/^v;\d{1,3};audio\/[a-z0-9-]+;[A-Za-z0-9+/]{8}/.test(v);
+const isKept=v=>isInk(v)||isVoice(v);
+const clock=s=>`${Math.floor(s/60)}:${pad(Math.floor(s%60))}`;
+Object.assign(P,{mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',play:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',stop:'<path d="M7 7h10v10H7z"/>',bell:'<path d="M6 17c1-1.500 1.500-3 1.500-6a4.500 4.500 0 0 1 9 0c0 3 .5 4.500 1.500 6zM10.500 20h3"/>',lock:'<rect x="5.500" y="11" width="13" height="9" rx="1.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>'});
+let rec=null,playing=null; // playing: {box,a}
+const voiceHTML=id=>`<div class="voice" data-voice="${id}" role="group" aria-label="${T.voice.page}"><button type="button" data-act="playvoice" aria-label="${T.voice.play}" disabled>${ic('play')}</button><span class="track"><i></i></span><span class="meta">0:00</span></div>`;
+const hush=()=>{if(playing){playing.a.pause();playing=null}};
+async function showVoices(){
+  for(const box of main.querySelectorAll('[data-voice]')){
+    const v=await inkGet(box.dataset.voice);if(!box.isConnected)continue;
+    if(!isVoice(v)){box.textContent=T.voice.missing;box.classList.add('gone');continue}
+    const[,secs,type]=v.split(';',3),b=v.slice(v.indexOf(';',v.indexOf(type))+1),a=new Audio(),btn=box.querySelector('button'),time=box.querySelector('.meta');
+    const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));let tried=false;
+    const draw=()=>{const on=!a.paused&&!a.ended;btn.innerHTML=ic(on?'pause':'play');btn.setAttribute('aria-label',on?T.voice.pause:T.voice.play);const t=a.ended?0:a.currentTime;box.querySelector('i').style.width=Math.min(100,t/(+secs||1)*100)+'%';time.textContent=clock(on||t?t:+secs)};
+    a.onerror=()=>{if(!tried){tried=true;a.src=`data:${type};base64,${b}`}else if(box.isConnected){btn.disabled=true;time.textContent=T.voice.bad}};
+    a.onplay=a.onpause=a.onended=a.ontimeupdate=draw;a.preload='auto';a.src=URL.createObjectURL(new Blob([bytes],{type}));box.sound=a;time.textContent=clock(+secs);btn.disabled=false;
+  }
+}
+const recHTML=()=>`<p class="lab">${T.body[D.type]}</p><div id="rec">${recBox()}</div>`;
+function recBox(){
+  if(rec&&!rec.done)return`<div class="recbox on"><p role="status"><i class="live"></i>${T.voice.on} <b id="rec-t">0:00</b></p><button type="button" class="recb" data-act="recstop" aria-label="${T.voice.stop}">${ic('stop')}</button><p class="meta">${T.voice.stop}</p></div>`;
+  return`${D.voice?voiceHTML(D.voice):''}<div class="recbox"><button type="button" class="recb" data-act="recstart" aria-label="${D.voice?T.voice.again:T.voice.start}">${ic('mic')}</button><p>${D.voice?T.voice.again:T.voice.start}</p>${D.voice?`<button type="button" class="txt" data-act="recdel">${T.voice.del}</button>`:`<p class="meta">${T.voice.hint}</p>`}</div><p class="err" id="err" role="alert"></p><p class="meta">${T.voice.note}</p>`;
+}
+const drawRec=()=>{const b=$('#rec');if(b){b.innerHTML=recBox();showVoices()}};
+const recErr=m=>{rec=null;drawRec();const n=$('#rec #err');if(n)n.textContent=m};
+async function startRec(){
+  if(rec||!D)return;hush();
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return recErr(PREVIEW?T.voice.demo:T.voice.none);
+  const r=rec={d:D,size:0,parts:[],t0:0,drop:false};let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}})}catch{if(rec===r)recErr(PREVIEW?T.voice.demo:T.voice.no);return}
+  const off=()=>stream.getTracks().forEach(t=>t.stop());
+  if(rec!==r||D!==r.d||r.drop){off();if(rec===r)rec=null;return} // they left while the phone was asking
+  try{
+    const mimeType=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    r.mr=new MediaRecorder(stream,{...(mimeType?{mimeType}:{}),audioBitsPerSecond:24000});
+  }catch{off();recErr(T.voice.none);return}
+  r.end=new Promise(ok=>r.mr.onstop=async()=>{
+    clearInterval(r.tick);off();r.lock?.release?.().catch(()=>{});r.done=true;const secs=Math.min(VSECS,Math.max(1,Math.round((Date.now()-r.t0)/1000)));
+    if(!r.drop&&r.size){
+      const type=(r.mr.mimeType||'audio/mp4').split(';')[0],u=await new Promise(f=>{const x=new FileReader();x.onload=()=>f(x.result);x.onerror=()=>f('');x.readAsDataURL(new Blob(r.parts,{type}))}),v=`v;${secs};${type};${u.slice(u.indexOf(',')+1)}`;
+      if(!isVoice(v)||!await inkPut('draftv',v))toast(T.saveFail);
+      else{r.d.voice='draftv';if(D===r.d)keep();else if(!r.d.saved)put(DRAFT,JSON.stringify(r.d))}
+    }
+    if(rec===r)rec=null;drawRec();ok();
+  });
+  r.mr.ondataavailable=ev=>{if(ev.data.size){r.parts.push(ev.data);r.size+=ev.data.size}if(r.size*4/3>VMAX-20000&&r.mr.state==='recording'){toast(T.voice.full);r.mr.stop()}};
+  r.t0=Date.now();r.mr.start(1000);
+  r.tick=setInterval(()=>{const s=(Date.now()-r.t0)/1000,n=$('#rec-t');if(n)n.textContent=clock(s);if(s>=VSECS&&r.mr.state==='recording'){toast(T.voice.full);r.mr.stop()}},250);
+  navigator.wakeLock?.request('screen').then(l=>{r.done?l.release():r.lock=l}).catch(()=>{});
+  drawRec();
+}
+function stopRec(drop=false){const r=rec;if(!r)return Promise.resolve();r.drop=drop;if(!r.mr){rec=null;return Promise.resolve()}if(r.mr.state!=='inactive')r.mr.stop();return r.end}
+
+/* ---------- reminders: they wait on Home; the phone's own calendar can make it ring ---------- */
+const tidyRemind=r=>r&&['day','week','once'].includes(r.every)&&isDate(r.date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)?{every:r.every,date:r.date,time:r.time,done:isDate(r.done)?r.done:''}:null;
+const due=e=>{const r=e.remind,t=today();return!!r&&!e.answered&&r.done!==t&&t>=r.date&&(r.every==='day'||r.every==='week'&&dt(t).getDay()===dt(r.date).getDay()||r.every==='once'&&!r.done)};
+const hourOf=t=>{const[h,m]=t.split(':').map(Number);return new Date(2020,0,1,h,m).toLocaleTimeString(lang==='ht'?'en-US':locale(),{hour:'numeric',minute:'2-digit'})};
+const remindLine=r=>T.remind.line(r.every,fmt(r.date,{weekday:'long'}),long(r.date),hourOf(r.time));
+const callIt=e=>headline(e)||(subj(e.subject)?T.prayFor(subj(e.subject).name):T.remind.plain);
+const RULE={day:'FREQ=DAILY',week:'FREQ=WEEKLY'};
+const stamps=r=>{const a=new Date(`${r.date}T${r.time}:00`),b=new Date(+a+6e5),f=d=>`${iso(d).replace(/-/g,'')}T${pad(d.getHours())}${pad(d.getMinutes())}00`;return[f(a),f(b)]};
+const googleLink=e=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(callIt(e))}&dates=${stamps(e.remind).join('/')}${RULE[e.remind.every]?`&recur=RRULE:${RULE[e.remind.every]}`:''}`;
+function icsOf(e){
+  const[a,b]=stamps(e.remind),t=callIt(e).replace(/([\\;,])/g,'\\$1').replace(/\n/g,' ').slice(0,60);
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My Prayer Pages//EN','BEGIN:VEVENT',`UID:${e.id}@prayer-pages`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${a}`,`DTEND:${b}`,...(RULE[e.remind.every]?[`RRULE:${RULE[e.remind.every]}`]:[]),`SUMMARY:${t}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${t}`,'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+}
+const remindHTML=e=>{const R=T.remind,r=e.remind;
+  if(panel==='remind'){const v=r||{every:'day',date:today(),time:'07:00'};return`<section class="answer"><h3>${R.title}</h3><label for="r-every">${R.how}</label><select id="r-every">${Object.entries(R.every).map(([k,n])=>`<option value="${k}" ${v.every===k?'selected':''}>${n}</option>`).join('')}</select><label for="r-date">${R.day}</label><input id="r-date" type="date" value="${v.date}"><label for="r-time">${R.time}</label><input id="r-time" type="time" value="${v.time}"><p class="err" id="r-err" role="alert"></p><button class="btn" type="button" data-act="saveremind">${R.save}</button></section>`}
+  if(!r)return`<button class="btn line" type="button" data-act="panel" data-to="remind">${ic('bell')}${R.title}</button>`;
+  return`<section class="answer"><h3 class="bell">${ic('bell')}${esc(remindLine(r))}</h3><p class="meta">${r.done===today()?R.doneToday:R.note}</p><p style="margin-top:10px">${R.ring}</p><a class="btn line" href="${esc(googleLink(e))}" target="_blank" rel="noopener">${R.google}</a><button class="btn line" type="button" data-act="ics">${R.ics}</button><p class="links"><button class="txt" type="button" data-act="panel" data-to="remind">${T.change}</button><button class="txt" type="button" data-act="delremind">${R.del}</button></p></section>`};
+
+/* ---------- Bible verses added to a page ---------- */
+const tidyVerses=l=>Array.isArray(l)?l.map(v=>({ref:String(v?.ref||''),text:String(v?.text||'')})).filter(v=>v.ref||v.text).slice(0,40):[];
+const versesHTML=e=>{const X=T.verses,l=e.verses||[],kept=newest(db.entries.filter(x=>x.type==='verse'&&x!==e&&(x.ref||x.text)));
+  return`${l.length?`<h2 class="vh">${X.title}</h2>${l.map((v,i)=>`<div class="vs">${v.ref?`<b>${esc(v.ref)}</b>`:''}${v.text?`<p>${esc(v.text)}</p>`:''}<button class="txt" type="button" data-act="delverse" data-i="${i}">${X.del}</button></div>`).join('')}`:''}
+${panel==='verse'?`<section class="answer"><h3>${X.add}</h3>${kept.length?`<label for="v-kept">${X.kept}</label><select id="v-kept"><option value="">${X.pick}</option>${kept.map(x=>`<option value="${x.id}">${esc((x.ref||x.text).slice(0,60))}</option>`).join('')}</select>`:''}<label for="v-ref">${T.ref}</label><input id="v-ref" placeholder="${T.refHint}" autocomplete="off" maxlength="80"><label for="v-text">${X.text}</label><textarea id="v-text" rows="4"></textarea><p class="err" id="v-err" role="alert"></p><button class="btn" type="button" data-act="addverse">${X.save}</button></section>`
+:`<button class="btn line" type="button" data-act="panel" data-to="verse">${ic('verse')}${X.add}</button>`}`};
+
+/* ---------- looking back, one year at a time ---------- */
+let season='';
+V.past=()=>{
+  const X=T.past,now=today().slice(0,4),years=[...new Set(db.entries.filter(e=>e.type!=='reflect').map(e=>e.date.slice(0,4)))].sort().reverse(),head=`${bar()}<header class="top" style="padding-top:4px"><h1>${X.title}</h1><p>${X.intro}</p></header><div class="pad">`;
+  if(!years.length)return`${head}<div class="empty"><p>${X.none}</p></div><a class="btn" href="#write">${T.firstBtn}</a></div>`;
+  if(!years.includes(season)){const five=String(now-5);season=years.includes(five)?five:years.at(-1)}
+  const y=season,l=db.entries.filter(e=>e.date.startsWith(y)).sort((a,b)=>a.date.localeCompare(b.date)),of=t=>l.filter(e=>e.type===t),p=of('prayer'),a=p.filter(e=>e.answered),n=now-y;
+  const part=(h,l)=>l.length?`<h2>${h}</h2><ul class="rows">${l.map(e=>row(e,1)).join('')}</ul>`:'';
+  return`${head}<div class="chips" role="group" aria-label="${T.year}">${years.map(k=>`<button type="button" data-season="${k}" aria-pressed="${k===y}">${k}</button>`).join('')}</div>
+<h2 class="when">${n>0?esc(cap(T.ago(T.unit(n,'year')))):X.now}</h2><dl class="tally">${[[X.prayed,p.length],[X.answered,a.length],[X.thanks,of('thanks').length]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+${a.length?`<h2>${X.did}</h2>${a.map(e=>`<a class="then" href="#entry-${e.id}"><strong>${esc(headline(e)||(subj(e.subject)?T.prayFor(subj(e.subject).name):T.type.prayer))}</strong>${e.text?`<span class="snip">${esc(e.text)}</span>`:''}<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>${e.answered.note?`<span class="note">${esc(e.answered.note)}</span>`:''}</a>`).join('')}`:''}
+${part(X.still,p.filter(e=>!e.answered))}${part(X.word,of('word'))}${part(X.grateful,of('thanks'))}${part(X.verse,of('verse'))}
+<h2>${X.mine}</h2>${(r=>r.length?`<ul class="rows">${r.map(e=>row(e,1)).join('')}</ul>`:`<p>${X.mineText}</p>`)(newest(db.entries.filter(e=>e.type==='reflect'&&e.season===y)))}<a class="btn" href="#write" data-type="reflect" data-season-of="${y}">${ic('write')}${X.write}</a></div>`;
+};
+
+/* ---------- lock: a code when the app opens. It hides the pages; it does not scramble them ---------- */
+const LOCK=KEY+'-lock',AWAY=60000,DAY=864e5;
+let locked=false,left=0,lk={set:false,err:'',forgot:false,busy:false};
+const lockOf=()=>{const l=jread(LOCK);return l&&l.hash&&l.salt?l:null},putLock=l=>put(LOCK,l&&JSON.stringify(l));
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),dice=n=>crypto.getRandomValues(new Uint8Array(n));
+async function stir(code,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un64(salt),iterations:150000},k,256))}
+const canQuick=async()=>{try{return!PREVIEW&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch{return false}};
+const lockHTML=()=>{const L=T.lock,l=lockOf();
+  if(!window.crypto?.subtle)return'';
+  return`<h2>${L.title}</h2>${l?`<p>${L.on}</p><div id="quick"></div><button class="btn line" type="button" data-act="lockoff">${L.off}</button>`
+  :lk.set?`<label for="lk-1">${L.code}</label><input id="lk-1" class="code" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><label for="lk-2">${L.again}</label><input id="lk-2" class="code" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><p class="err" id="lk-err" role="alert"></p><button class="btn" type="button" data-act="lockon">${L.save}</button>`
+  :`<p>${L.note}</p><button class="btn line" type="button" data-act="lockset">${ic('lock')}${L.set}</button>`}<p class="meta" style="margin-top:10px">${L.limit}${PREVIEW?' '+L.demo:''}</p>`};
+async function drawQuick(){const l=lockOf();if(!$('#quick')||!l||!await canQuick())return;const q=$('#quick');if(q)q.innerHTML=`<button class="btn line" type="button" data-act="${l.cred?'quickoff':'quickon'}">${l.cred?T.lock.quickOff:T.lock.quick}</button>`}
+function drawLock(){
+  const L=T.lock,l=lockOf(),box=$('#lock');if(!l){open_();return}
+  if(l.wait&&Date.now()>l.wait){putLock(null);open_();toast(L.gone);return}
+  box.hidden=false;box.className='';for(const n of[main,nav])n.inert=true;toastEl.hidden=true;
+  box.innerHTML=`<div class="lockin"><h1>${T.app}</h1><p>${T.tagline}</p><label for="lk-code">${L.enter}</label><input id="lk-code" class="code" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><p class="err" id="lk-err" role="alert">${esc(lk.err)}</p><button class="btn" type="button" data-act="unlock">${L.open}</button>${l.cred&&!PREVIEW?`<button class="btn line" type="button" data-act="quick">${L.quick}</button>`:''}
+${l.wait?`<p class="small">${L.until(when(new Date(l.wait)))}</p>`:lk.forgot?`<p class="small">${L.forgotText}</p><button class="btn line" type="button" data-act="forgotstart">${L.start}</button>`:`<button class="txt" type="button" data-act="forgot">${L.forgot}</button>`}</div>`;
+}
+function open_(){const l=lockOf(),had=l?.wait;if(l){Object.assign(l,{tries:0,until:0});delete l.wait;putLock(l)}
+  locked=false;lk={set:false,err:'',forgot:false,busy:false};const b=$('#lock');b.hidden=true;b.innerHTML='';for(const n of[main,nav])n.inert=false;if(!D)render();if(had)toast(T.lock.stopped)}
+function lockNow(){if(locked||!lockOf())return;hush();locked=true;if(!D&&!rec)main.innerHTML='';drawLock()}
+const lkErr=m=>{lk.err=m;const n=$('#lk-err');if(n)n.textContent=m};
+async function unlock(){
+  const l=lockOf(),i=$('#lk-code');if(!l||lk.busy)return;const wait=Math.ceil(((l.until||0)-Date.now())/1000);
+  if(wait>0){i.value='';return lkErr(T.lock.wait(wait))}
+  lk.busy=true;const ok=await stir(i.value.trim(),l.salt)===l.hash;lk.busy=false;if(!locked)return;if(ok)return open_();
+  l.tries=(l.tries||0)+1;if(l.tries>=5)l.until=Date.now()+Math.min(36e5,30000*2**(l.tries-5));putLock(l);i.value='';i.focus();lkErr(l.tries>=5?T.lock.wait(Math.ceil((l.until-Date.now())/1000)):T.lock.bad);
+}
+async function quickOpen(){
+  const l=lockOf();if(!l?.cred)return;
+  try{const c=await navigator.credentials.get({publicKey:{challenge:dice(32),allowCredentials:[{type:'public-key',id:un64(l.cred),transports:['internal']}],userVerification:'required',timeout:60000}});
+    if(!(new Uint8Array(c.response.authenticatorData)[32]&4))throw 0;if(locked)open_()}catch{if(locked)lkErr(T.lock.quickNo)}
+}
+async function quickOn(){
+  try{const c=await navigator.credentials.create({publicKey:{challenge:dice(32),rp:{name:T.app},user:{id:dice(16),name:T.app,displayName:T.app},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+    const l=lockOf();if(!l)return;l.cred=b64(c.rawId);putLock(l);drawQuick();toast(T.lock.quickOn)}catch{toast(T.lock.quickNo)}
+}
+
 /* ---------- bible helper ---------- */
 const ASK=KEY+'-ask';
-const chat={turns:[],draft:'',busy:false,live:'',err:'',ctl:null};
-try{const c=JSON.parse(read(ASK));if(Array.isArray(c?.turns))chat.turns=c.turns.filter(t=>['user','assistant'].includes(t.role)&&typeof t.content==='string'&&t.content);chat.draft=String(c?.draft||'')}catch{}
-const keepChat=()=>put(ASK,JSON.stringify({turns:chat.turns.slice(-40),draft:chat.draft}));
+const chat={turns:[],draft:'',from:'',busy:false,live:'',err:'',ctl:null};
+try{const c=JSON.parse(read(ASK));if(Array.isArray(c?.turns))chat.turns=c.turns.filter(t=>['user','assistant'].includes(t.role)&&typeof t.content==='string'&&t.content);chat.draft=String(c?.draft||'');chat.from=String(c?.from||'')}catch{}
+const keepChat=()=>put(ASK,JSON.stringify({turns:chat.turns.slice(-40),draft:chat.draft,from:chat.from}));
 function answerHTML(text,live){ // a verse arrives on its own line as [[reference | text]]
   if(live)text=text.replace(/\[\[?[^\]]*\]?$/,'');
   return text.split(/\n+/).filter(l=>l.trim()).map(l=>{
     const m=l.match(/^\W*\[\[([^|\]]+)\|([^\]]+)\]\]\W*$/);
-    if(m){const ref=m[1].trim(),t=m[2].trim();return`<div class="vs"><b>${esc(ref)}</b><p>${esc(t)}</p>${live?'':`<button class="txt" type="button" data-act="keepverse" data-ref="${esc(ref)}" data-text="${esc(t)}">${T.keepVerse}</button>`}</div>`}
+    if(m){const ref=m[1].trim(),t=m[2].trim();return`<div class="vs"><b>${esc(ref)}</b><p>${esc(t)}</p>${live?'':`${entry(chat.from)?`<button class="txt" type="button" data-act="attachverse" data-ref="${esc(ref)}" data-text="${esc(t)}">${T.verses.attach}</button> &nbsp; `:''}<button class="txt" type="button" data-act="keepverse" data-ref="${esc(ref)}" data-text="${esc(t)}">${T.keepVerse}</button>`}</div>`}
     return`<p>${esc(l.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'$1: $2').replace(/^#+\s*/,'')).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</p>`}).join('');
 }
 const talkHTML=()=>`${chat.turns.length||chat.busy?'':`<p style="font-size:17px">${T.helperIntro}</p><div class="starts">${T.starts.map(q=>`<button type="button" data-q="${esc(q)}">${q}</button>`).join('')}</div>${PREVIEW?'':`<p class="meta">${T.askPrivacy}</p>`}`}
@@ -1262,11 +1470,13 @@ async function ask(){
 const TABS=['home','journal','write','people','ask'];
 let at='';
 function render(){
+  if(locked)return;
   const h=location.hash.slice(1)||'home',[v,id]=h.split(/-(.*)/s),name=V[v]?v:'home',y=main.scrollTop;
-  if(at!==h){pen='';answering=false;sure=false;adding=false;if(ac.sure){ac.sure='';ac.err=''}}
-  if(name!=='write'&&name!=='edit'){flushInk();D=null;sheet=null}else if(D)flushInk();
-  main.innerHTML=V[name](id);main.scrollTop=at===h?y:0;mountPaper();showInks();
-  const tab={entry:'journal',for:'people',cat:'people',edit:'journal',more:'home',account:'home',privacy:'home'}[name]||name;
+  if(at!==h){pen='';answering=false;panel='';sure=false;adding='';lk.set=false;if(ac.sure){ac.sure='';ac.err=''}}
+  if(name!=='write'&&name!=='edit'){flushInk();if(rec)stopRec();D=null;sheet=null}else if(D)flushInk();
+  hush();main.innerHTML=V[name](id);main.scrollTop=at===h?y:0;mountPaper();showInks();showVoices();drawQuick();
+  if(name==='past'){const c=$('.chips'),b=c?.querySelector('[aria-pressed=true]');if(b)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}
+  const tab={entry:'journal',for:'people',cat:'people',edit:'journal',more:'home',account:'home',privacy:'home',past:'journal'}[name]||name;
   nav.hidden=name==='write'||name==='edit';
   nav.setAttribute('aria-label',T.main);nav.innerHTML=TABS.map(k=>`<a href="#${k}" class="${k}" ${tab===k?'aria-current="page"':''}><span>${ic(k)}</span>${T.tabs[k]}</a>`).join('');
   if(name==='ask'){grow();if(at!==h)toEnd()}
@@ -1293,31 +1503,51 @@ const A={back,
     answering=false;change(()=>{e.answered={date,note};e.updated=Date.now()})},
   unanswer(){const e=current(),old=e.answered;answering=false;change(()=>{e.answered=null;e.updated=Date.now()});toast(T.backStill,()=>change(()=>{e.answered=old}))},
   save:commit,
-  cancel(){flushInk();const had=!D.id&&(D.text.trim()||hasInk());if(!had)put(DRAFT,null);D=null;back();if(had)toast(T.draftKept)},
-  discard(){flushInk();const old={...D};put(DRAFT,null);D=null;render();toast(T.draftGone,()=>{put(DRAFT,JSON.stringify(old));go('write')})},
+  cancel(){flushInk();if(rec)stopRec(!!D.id);const had=!D.id&&(D.text.trim()||hasInk()||D.voice||rec);if(!had)put(DRAFT,null);D=null;back();if(had)toast(T.draftKept)},
+  discard(){flushInk();if(rec)stopRec(true);const old={...D};put(DRAFT,null);D=null;render();toast(T.draftGone,()=>{put(DRAFT,JSON.stringify(old));go('write')})},
   rename(b){const n=$('#rename').value.trim();if(n)change(()=>{subj(b.dataset.id).name=n})},
-  opencat(){adding=!adding;render();if(adding)$('#c-new').focus()},
-  addcat(){const n=$('#c-new').value.trim();if(!n)return $('#c-new').focus();
-    const same=db.cats.find(c=>catName(c).toLowerCase()===n.toLowerCase());adding=false;
-    if(same)return go('cat-'+same.id);change(()=>db.cats.push({id:uid(),name:n}))},
+  opencat(b){const k=b.dataset.life+'+';adding=adding===k?'':k;render();if(adding)$('#c-new').focus()},
+  addcat(b){const life=b.dataset.life;const n=$('#c-new').value.trim();if(!n)return $('#c-new').focus();
+    const same=db.cats.find(c=>!!c.life===!!life&&catName(c).toLowerCase()===n.toLowerCase());adding='';
+    if(same)return go('cat-'+same.id);change(()=>db.cats.push({id:uid(),name:n,...(life?{life:1}:{})}))},
   renamecat(b){const n=$('#c-name').value.trim(),c=cat(b.dataset.id);if(n&&n!==catName(c))change(()=>{c.name=n});toast(T.saved)},
-  delcat(b){const c=cat(b.dataset.id),i=db.cats.indexOf(c),l=db.subjects.filter(s=>s.cat===c.id);
-    db.cats.splice(i,1);l.forEach(s=>s.cat='');save();location.replace('#people');
-    toast(T.catGone,()=>{db.cats.splice(i,0,c);l.forEach(s=>s.cat=c.id);save();render()})},
+  delcat(b){const c=cat(b.dataset.id),i=db.cats.indexOf(c),l=db.subjects.filter(s=>s.cat===c.id),m=db.entries.filter(e=>e.topic===c.id);
+    db.cats.splice(i,1);l.forEach(s=>s.cat='');m.forEach(e=>e.topic='');save();location.replace('#people');
+    toast(T.catGone,()=>{db.cats.splice(i,0,c);l.forEach(s=>s.cat=c.id);m.forEach(e=>e.topic=c.id);save();render()})},
   addwho(b){const n=$('#c-who').value.trim(),id=b.dataset.id;if(!n)return $('#c-who').focus();
     const same=db.subjects.find(s=>s.name.toLowerCase()===n.toLowerCase());
     change(()=>{if(same)same.cat=id;else db.subjects.push({id:uid(),name:n,kind:'person',cat:id})})},
   unlist(b){const s=subj(b.dataset.id),l=db.entries.filter(e=>e.subject===s.id);
     db.subjects=db.subjects.filter(x=>x!==s);l.forEach(e=>e.subject='');save();location.replace('#people');
     toast(T.unlisted,()=>{db.subjects.push(s);l.forEach(e=>e.subject=s.id);save();render()})},
-  find(){const e=current();chat.draft=T.findQ([e.ref,e.text].filter(Boolean).join(' ').slice(0,2500));keepChat();go('ask')},
+  find(){const e=current();chat.from=e.id;chat.draft=T.findQ([e.ref,e.text].filter(Boolean).join(' ').slice(0,2500));keepChat();go('ask')},
+  panel(b){const k=b.dataset.to;panel=panel===k?'':k;render();$(panel==='verse'?'#v-ref':'#r-every')?.scrollIntoView({block:'center'})},
+  addverse(){const e=current(),ref=$('#v-ref').value.trim(),text=$('#v-text').value.trim();if(!ref&&!text){$('#v-err').textContent=T.verses.need;return}
+    panel='';change(()=>{e.verses=tidyVerses([...(e.verses||[]),{ref,text}]);e.updated=Date.now()})},
+  delverse(b){const e=current(),i=+b.dataset.i,v=e.verses[i];change(()=>{e.verses=e.verses.filter((_,k)=>k!==i);e.updated=Date.now()});toast(T.verses.gone,()=>{const x=entry(e.id);if(x)change(()=>{x.verses=[...x.verses.slice(0,i),v,...x.verses.slice(i)];x.updated=Date.now()})})},
+  attachverse(b){const e=entry(chat.from);if(!e)return;const v={ref:b.dataset.ref,text:b.dataset.text};if((e.verses||[]).some(x=>x.ref===v.ref&&x.text===v.text)){toast(T.verses.added);return}
+    const old=e.verses;e.verses=tidyVerses([...(old||[]),v]);e.updated=Date.now();if(!save()){e.verses=old;return}b.disabled=true;b.textContent=T.verses.added},
+  saveremind(){const e=current(),r=tidyRemind({every:$('#r-every').value,date:$('#r-date').value,time:$('#r-time').value.slice(0,5),done:''});if(!r){$('#r-err').textContent=T.remind.bad;return}
+    panel='';change(()=>{e.remind=r;e.updated=Date.now()});toast(T.remind.saved)},
+  delremind(){const e=current(),r=e.remind;change(()=>{e.remind=null;e.updated=Date.now()});toast(T.remind.gone,()=>{const x=entry(e.id);if(x)change(()=>{x.remind=r;x.updated=Date.now()})})},
+  prayed(b){const e=entry(b.dataset.id),old=e.remind.done;change(()=>{e.remind={...e.remind,done:today()}});toast(T.remind.done,()=>{const x=entry(e.id);if(x?.remind)change(()=>{x.remind={...x.remind,done:old}})})},
+  async ics(){const e=current(),name='prayer.ics',data=icsOf(e);if(PREVIEW){try{const d=await window.claude?.use('downloads');if(d)await d.save({filename:name,data})}catch{}return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)},
+  playvoice(b){const box=b.closest('[data-voice]'),a=box.sound;if(!a)return;if(!a.paused){a.pause();return}if(playing?.a!==a)hush();playing={a};a.play().catch(()=>{})},
+  recstart(){startRec()},recstop(){stopRec()},
+  recdel(){const d=D,old=D.voice;D.voice='';keep();drawRec();toast(T.voice.gone,()=>{if(D===d&&!rec){D.voice=old;keep();drawRec()}})},
+  lockset(){lk.set=true;render();$('#lk-1').focus()},
+  async lockon(){const a=$('#lk-1').value.trim(),b=$('#lk-2').value.trim();if(!/^\d{4,8}$/.test(a))return lkErr(T.lock.short);if(a!==b)return lkErr(T.lock.diff);
+    const salt=b64(dice(16)),hash=await stir(a,salt);if(!putLock({salt,hash}))return toast(T.saveFail);lk.set=false;render()},
+  lockoff(){putLock(null);render();toast(T.lock.offDone)},quickon(){quickOn()},quickoff(){const l=lockOf();if(l){delete l.cred;putLock(l)}drawQuick()},
+  unlock(){unlock()},quick(){quickOpen()},forgot(){lk.forgot=true;lk.err='';drawLock()},forgotstart(){const l=lockOf();if(l){l.wait=Date.now()+DAY;putLock(l)}lk.forgot=false;drawLock()},
   send(){ask()},
   stop(){chat.ctl?.abort()},
-  newtalk(){chat.ctl?.abort();Object.assign(chat,{turns:[],draft:'',busy:false,live:'',err:'',ctl:null});keepChat();drawTalk();main.scrollTop=0},
+  newtalk(){chat.ctl?.abort();Object.assign(chat,{turns:[],draft:'',from:'',busy:false,live:'',err:'',ctl:null});keepChat();drawTalk();main.scrollTop=0},
   keepverse(b){const e={id:uid(),type:'verse',date:today(),title:'',text:b.dataset.text,ref:b.dataset.ref,subject:'',star:false,marks:{},answered:null,updated:Date.now()};
     db.entries.push(e);if(!save()){db.entries.pop();return}
     b.disabled=true;b.textContent=T.saved;toast(T.saved,()=>{db.entries=db.entries.filter(x=>x!==e);save();b.disabled=false;b.textContent=T.keepVerse})},
-  wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();save();put(DRAFT,null);go('home')},
+  wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();save();put(DRAFT,null);putLock(null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
     const name=`${{fr:'mes-pages-de-priere',ht:'paj-lapriye-mwen-yo'}[lang]||'my-prayer-pages'}-${today()}.json`,ink={};for(const id of inkIds()){const v=await inkGet(id);if(v)ink[id]=v}
@@ -1329,13 +1559,14 @@ const A={back,
 };
 $('#app').addEventListener('click',ev=>{
   const b=ev.target.closest('button,a');if(!b)return;const d=b.dataset;
-  if(b.matches('a[href="#write"]')){preset={type:d.type,subject:d.for};if(at==='write')render()}
+  if(b.matches('a[href="#write"]')){preset={type:d.type,subject:d.for,topic:d.topic,season:d.seasonOf};if(at==='write')render()}
   if(d.act)A[d.act](b);
   else if(d.pen){pen=pen===d.pen?'':d.pen;render();$(`[data-pen=${d.pen}]`).focus()}
   else if(d.year){F.year=d.year;chips(b)}
+  else if(d.season){season=d.season;render();main.scrollTop=0}
   else if(d.show){F.show=d.show;chips(b)}
   else if(d.tool){tool=d.tool;for(const x of b.parentNode.querySelectorAll('[data-tool]'))x.setAttribute('aria-pressed',x===b)}
-  else if(d.way!=null){flushInk();D.hand=d.way?1:0;setPref('hand',D.hand);keep();render2();if(!D.hand)$('#f-text').focus()}
+  else if(d.way!=null){flushInk();if(rec)stopRec();D.hand=+d.way||0;setPref('hand',D.hand);keep();render2();if(!D.hand)$('#f-text').focus()}
   else if(d.kind){D.type=d.kind;keep();render2()}
   else if(d.sk){D.kind=d.sk;keep();render2()}
   else if(d.q){chat.draft=d.q;ask()}
@@ -1345,7 +1576,7 @@ $('#app').addEventListener('click',ev=>{
   else if(d.size){setPref('size',d.size);setSize();render()}
 });
 function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);($('#list').innerHTML=list(),showInks())}
-function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y;mountPaper()}
+function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y;mountPaper();showVoices()}
 main.addEventListener('input',ev=>{
   if(ev.target.id==='my-name'){setPref('name',ev.target.value);return}
   if(ev.target.id==='ac-email'){ac.email=ev.target.value;return}
@@ -1356,14 +1587,15 @@ main.addEventListener('input',ev=>{
 });
 main.addEventListener('change',async ev=>{
   if(ev.target.id==='ink-finger'){setPref('finger',ev.target.checked);$('#paper').classList.toggle('finger',ev.target.checked);return}
+  if(ev.target.id==='v-kept'){const x=entry(ev.target.value);if(x){$('#v-ref').value=x.ref;$('#v-text').value=x.text}return}
   if(ev.target.id==='ac-agree'){ac.agree=ev.target.checked;return}
   if(ev.target.id==='p-cat'){const s=subj(ev.target.dataset.id),v=ev.target.value;change(()=>{s.cat=v});$('#p-cat').focus();toast(T.saved);return}
   if(ev.target.id!=='file'||!ev.target.files[0])return;
   try{const raw=JSON.parse(await ev.target.files[0].text()),n=clean(raw);let c=0;
-    for(const e of n.entries)if(e.ink){const v=raw.ink?.[e.ink];if(isInk(v)){if(!await inkGet(e.ink)&&!await inkPut(e.ink,v)){toast(T.saveFail);return}}else if(!await inkGet(e.ink))e.ink=''}
+    for(const e of n.entries)for(const[k,good]of[['ink',isInk],['voice',isVoice]])if(e[k]){const v=raw.ink?.[e[k]];if(good(v)){if(!await inkGet(e[k])&&!await inkPut(e[k],v)){toast(T.saveFail);return}}else if(!await inkGet(e[k]))e[k]=''}
     const b=JSON.stringify(db);
     for(const s of n.subjects)if(!subj(s.id)){const k=n.cats.find(x=>x.id===s.cat);if(k&&!cat(k.id))db.cats.push(k);db.subjects.push(s)}
-    for(const e of n.entries){const o=entry(e.id);if(!o){db.entries.push(e);c++}else if(e.updated>o.updated){db.entries[db.entries.indexOf(o)]=e;c++}}
+    for(const e of n.entries){const o=entry(e.id),k=n.cats.find(x=>x.id===e.topic);if(k&&!cat(k.id))db.cats.push(k);if(!o){db.entries.push(e);c++}else if(e.updated>o.updated){db.entries[db.entries.indexOf(o)]=e;c++}}
     if(!save()){db=JSON.parse(b);return}
     toast(c?T.added(T.unit(c,'page')):T.same);
   }catch{toast(T.badFile)}
@@ -1384,20 +1616,23 @@ function lift(ok){if(!M)return;const m=M;M=null;if(ok){m.e.updated=Date.now();if
 addEventListener('pointerup',ev=>{if(M&&ev.pointerId===M.id)lift(true)});
 addEventListener('pointercancel',()=>lift(false));
 main.addEventListener('keydown',ev=>{
-  const step={'ac-email':'acsend','ac-code':'acverify'}[ev.target.id];if(step&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();A[step]();return}
+  const step={'ac-email':'acsend','ac-code':'acverify','lk-1':'lockon','lk-2':'lockon'}[ev.target.id];if(step&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();A[step]();return}
   if(ev.target.id==='my-name'&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();ev.target.blur();return}
   const add={'c-new':'addcat','c-who':'addwho'}[ev.target.id];if(add&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$(`[data-act=${add}]`).click();return}
   if(ev.target.id==='ask-q'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&matchMedia('(pointer:fine)').matches){ev.preventDefault();ask();return}
   const w=pen&&ev.target.closest('#words [data-w]');if(!w||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();
   const e=current(),i=+w.dataset.w;M={e,from:i,base:e.marks,erase:e.marks[i]===pen};stroke(i);lift(true);
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flushInk();return}if(at==='home')render();later(200)}); // the app can stay open from morning to night
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flushInk();left=Date.now();if(!locked&&lockOf()){const b=$('#lock');b.hidden=false;b.className='veil';b.innerHTML=''}return}
+  if(!locked&&lockOf()){if(Date.now()-left>AWAY)lockNow();else $('#lock').hidden=true}else if(locked)drawLock();
+  if(at==='home')render();later(200)}); // the app can stay open from morning to night
 addEventListener('online',()=>later(500));
 addEventListener('storage',ev=>{if(ev.key===SIGNED&&CLOUD){me=jread(SIGNED);if(at==='account'||at==='more')render()}
   if(ev.key===KEY&&!D){load();render()}});
 
 const first=STR[pref().lang]?pref().lang:['fr','ht'].find(l=>(navigator.language||'').startsWith(l))||'en';
-lang=first;load();setLang(first);setSize();setMode();render();later(400);setTimeout(tidyInk,3000);
+lang=first;load();setLang(first);setSize();setMode();if(lockOf()){locked=true;at='';drawLock()}else render();
+$('#lock').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lk-code'){ev.preventDefault();unlock()}});later(400);setTimeout(tidyInk,3000);
 if(!PREVIEW&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

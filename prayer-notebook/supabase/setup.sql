@@ -12,7 +12,7 @@ create table if not exists public.people (
 
 create table if not exists public.pages (
   user_id uuid not null references public.people (user_id) on delete cascade,
-  kind text not null check (kind in ('c', 's', 'e', 'i')),   -- category, person or project, page, handwriting of a page
+  kind text not null check (kind in ('c', 's', 'e', 'i')),   -- category, person or project, page, handwriting or voice of a page
   id text not null check (id ~ '^[A-Za-z0-9]{1,40}$'),
   rev bigint not null,
   data jsonb,                          -- empty once deleted: the words are gone, only the id stays
@@ -53,7 +53,7 @@ begin
 
   for c in select value from jsonb_array_elements(changes) loop
     d := nullif(c -> 'data', 'null'::jsonb);
-    if d is not null and (jsonb_typeof(d) <> 'object' or octet_length(d::text) > 400000) then
+    if d is not null and (jsonb_typeof(d) <> 'object' or octet_length(d::text) > case when c ->> 'k' = 'i' then 1700000 else 400000 end) then
       raise exception 'too big' using errcode = '22023';
     end if;
     r := r + 1;
