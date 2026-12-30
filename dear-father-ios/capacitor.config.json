@@ -1,0 +1,12 @@
+{
+  "appId": "com.dearfatherapp.app",
+  "appName": "Dear Father",
+  "webDir": "www",
+  "backgroundColor": "#6e1235",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" },
+  "plugins": {
+    "StatusBar": { "style": "DARK", "overlaysWebView": true },
+    "Keyboard": { "resize": "native" },
+    "LocalNotifications": { "presentationOptions": ["banner", "sound", "list"] }
+  }
+}

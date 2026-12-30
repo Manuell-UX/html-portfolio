@@ -58,7 +58,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 /* app shell */
 #app{height:100%;display:flex;flex-direction:column;container-type:size;background:var(--wall);position:relative;overflow:hidden}
 main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;border-top:1px solid var(--thin);background:light-dark(#0000,#141414);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;border-top:1px solid var(--thin);background:light-dark(#0000,#141414);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
 nav a{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);padding:4px 0;min-height:48px;border-radius:10px;white-space:nowrap}
 nav a[aria-current]{color:var(--link);font-weight:600}
 nav .write{color:var(--ink)}
@@ -310,6 +310,7 @@ const KEY='prayer-notebook', // never change this: people's saved pages are stor
   DRAFT=KEY+'-draft',PREF=KEY+'-pref';
 const CLOUD={url:'https://vbjjomckcozkknkxjgbg.supabase.co',key:'sb_publishable_RMY3nCbD8W8dEOl8kIK3YA_KXyh2Peg'}; // where accounts are kept: {url:'https://name.supabase.co',key:'sb_publishable_...'} (null: accounts are not turned on)
 const OWNER={name:'',email:'hello@dearfatherapp.com'}; // who runs the app, shown on the privacy page
+const PHONE=!PREVIEW&&window.PHONE||null; // set only inside the iPhone app: see dear-father-ios/native/phone.js
 const RULES=null; // the preview build puts the helper's instructions here; the real app keeps them on the server
 
 /* ---------- words on screen, in both languages ---------- */
@@ -370,7 +371,7 @@ en:{
  tagline:'Every prayer begins with You.',
  life:'My life',lifeText:'Prayers about your own life, by category.',topic:'Category (optional)',noTopic:'No category',lifeEmpty:'Nothing here yet',lifeHint:'Write a prayer below, or choose this category when you write a page.',
  remind:{title:'Remind me to pray',every:{day:'Every day',week:'Every week',once:'One time'},how:'How often',time:'Time',day:'Starting on',save:'Save the reminder',del:'Remove the reminder',line:(k,wd,d,t)=>({day:`Every day at ${t}`,week:`Every ${wd} at ${t}`,once:`${d} at ${t}`}[k]),
-  today:'Pray today',did:'I prayed',doneToday:'You prayed for this today.',done:'Marked as prayed today',note:'This prayer will also wait for you on Home.',ring:'To make your phone ring, add it to your calendar. The title of the prayer will show there.',google:'Add to Google Calendar',ics:'Add to iPhone or another calendar',plain:'Time to pray',bad:'Choose a day and a time.',saved:'Reminder saved',gone:'Reminder removed'},
+  today:'Pray today',did:'I prayed',doneToday:'You prayed for this today.',done:'Marked as prayed today',note:'This prayer will also wait for you on Home.',ring:'To make your phone ring, add it to your calendar. The title of the prayer will show there.',google:'Add to Google Calendar',ics:'Add to iPhone or another calendar',phone:'Your phone will ring at this time.',denied:'Notifications are off, so your phone will not ring. To turn them on, open Settings on your phone, then Notifications, then Dear Father.',body:'A prayer is waiting for you.',share:'Share this page',plain:'Time to pray',bad:'Choose a day and a time.',saved:'Reminder saved',gone:'Reminder removed'},
  verses:{title:'Bible verses',add:'Add a Bible verse',kept:'Choose one you kept',pick:'Choose…',text:'The verse',save:'Add this verse',del:'Remove this verse',need:'Type the reference or the verse first.',gone:'Verse removed',attach:'Add to my prayer',added:'Added to your prayer'},
  voice:{way:'Voice',page:'Voice recording',start:'Start recording',stop:'Stop',again:'Record again',play:'Play',pause:'Pause',del:'Delete the recording',gone:'Recording deleted',on:'Recording…',hint:'Pray out loud, for up to 5 minutes. The recording is saved with this page.',note:'Recordings cannot be searched. Add a title to find this page easily later.',full:'The recording is full. Save this page, then start a new one.',no:'The app cannot use the microphone. Allow it in your phone’s settings, then try again.',none:'This phone cannot record inside the app.',demo:'The microphone may not work in this preview. It is made for the real app.',missing:'This recording is not on this device yet. Open the app with internet, signed in to your account.',bad:'This phone cannot play the recording.'},
  lock:{title:'Lock the app',note:'Ask for a code when the app opens, so other people who use your phone cannot open your prayers.',set:'Choose a code',code:'Your code, 4 to 8 numbers',again:'The same code again',save:'Turn on the lock',off:'Turn off the lock',on:'The lock is on. The app asks for your code when you open it, or after one minute away.',offDone:'The lock is off',
@@ -452,7 +453,7 @@ fr:{
  tagline:'Chaque prière commence avec Toi.',
  life:'Ma vie',lifeText:'Les prières pour votre propre vie, par catégorie.',topic:'Catégorie (facultatif)',noTopic:'Sans catégorie',lifeEmpty:'Rien ici pour l’instant',lifeHint:'Écrivez une prière ci-dessous, ou choisissez cette catégorie en écrivant une page.',
  remind:{title:'Me rappeler de prier',every:{day:'Chaque jour',week:'Chaque semaine',once:'Une fois'},how:'Fréquence',time:'Heure',day:'À partir du',save:'Enregistrer le rappel',del:'Retirer le rappel',line:(k,wd,d,t)=>({day:`Chaque jour à ${t}`,week:`Chaque ${wd} à ${t}`,once:`Le ${d} à ${t}`}[k]),
-  today:'À prier aujourd’hui',did:'J’ai prié',doneToday:'Vous avez prié pour cela aujourd’hui.',done:'C’est noté : vous avez prié aujourd’hui',note:'Cette prière vous attendra aussi sur l’accueil.',ring:'Pour que votre téléphone sonne, ajoutez le rappel à votre calendrier. Le titre de la prière y sera visible.',google:'Ajouter à Google Agenda',ics:'Ajouter à l’iPhone ou à un autre calendrier',plain:'Un moment pour prier',bad:'Choisissez un jour et une heure.',saved:'Rappel enregistré',gone:'Rappel retiré'},
+  today:'À prier aujourd’hui',did:'J’ai prié',doneToday:'Vous avez prié pour cela aujourd’hui.',done:'C’est noté : vous avez prié aujourd’hui',note:'Cette prière vous attendra aussi sur l’accueil.',ring:'Pour que votre téléphone sonne, ajoutez le rappel à votre calendrier. Le titre de la prière y sera visible.',google:'Ajouter à Google Agenda',ics:'Ajouter à l’iPhone ou à un autre calendrier',phone:'Votre téléphone sonnera à cette heure.',denied:'Les notifications sont désactivées, donc votre téléphone ne sonnera pas. Pour les activer, ouvrez les Réglages du téléphone, puis Notifications, puis Cher Père.',body:'Une prière vous attend.',share:'Partager cette page',plain:'Un moment pour prier',bad:'Choisissez un jour et une heure.',saved:'Rappel enregistré',gone:'Rappel retiré'},
  verses:{title:'Versets de la Bible',add:'Ajouter un verset de la Bible',kept:'Choisir un verset que vous avez gardé',pick:'Choisir…',text:'Le verset',save:'Ajouter ce verset',del:'Retirer ce verset',need:'Écrivez d’abord la référence ou le verset.',gone:'Verset retiré',attach:'Ajouter à ma prière',added:'Ajouté à votre prière'},
  voice:{way:'Voix',page:'Enregistrement de voix',start:'Commencer l’enregistrement',stop:'Arrêter',again:'Enregistrer de nouveau',play:'Écouter',pause:'Pause',del:'Supprimer l’enregistrement',gone:'Enregistrement supprimé',on:'Enregistrement en cours…',hint:'Priez à voix haute, jusqu’à 5 minutes. L’enregistrement est gardé avec cette page.',note:'La recherche ne lit pas les enregistrements. Ajoutez un titre pour retrouver cette page facilement.',full:'L’enregistrement est plein. Gardez cette page, puis commencez-en une autre.',no:'L’application ne peut pas utiliser le micro. Autorisez-le dans les réglages du téléphone, puis réessayez.',none:'Ce téléphone ne peut pas enregistrer dans l’application.',demo:'Le micro peut ne pas marcher dans cet aperçu. Il est prévu pour la vraie application.',missing:'Cet enregistrement n’est pas encore sur cet appareil. Ouvrez l’application avec internet, connecté à votre compte.',bad:'Ce téléphone ne peut pas lire l’enregistrement.'},
  lock:{title:'Verrouiller l’application',note:'Un code est demandé à l’ouverture, pour que les autres personnes qui utilisent votre téléphone ne puissent pas ouvrir vos prières.',set:'Choisir un code',code:'Votre code, de 4 à 8 chiffres',again:'Le même code encore une fois',save:'Activer le verrou',off:'Désactiver le verrou',on:'Le verrou est activé. L’application demande votre code à l’ouverture, ou après une minute d’absence.',offDone:'Le verrou est désactivé',
@@ -534,7 +535,7 @@ ht:{
  tagline:'Chak lapriyè kòmanse avèk Ou.',
  life:'Lavi mwen',lifeText:'Lapriyè sou pwòp lavi ou, pa kategori.',topic:'Kategori (si ou vle)',noTopic:'San kategori',lifeEmpty:'Poko gen anyen isit la',lifeHint:'Ekri yon lapriyè anba a, oswa chwazi kategori sa a lè w ap ekri yon paj.',
  remind:{title:'Fè m sonje priye',every:{day:'Chak jou',week:'Chak semèn',once:'Yon fwa'},how:'Konbyen fwa',time:'Lè',day:'Apati de',save:'Anrejistre rapèl la',del:'Retire rapèl la',line:(k,wd,d,t)=>({day:`Chak jou a ${t}`,week:`Chak ${wd} a ${t}`,once:`Le ${d} a ${t}`}[k]),
-  today:'Pou priye jodi a',did:'Mwen priye',doneToday:'Ou priye pou sa jodi a.',done:'Nou make ou priye jodi a',note:'Lapriyè sa a ap tann ou sou akèy la tou.',ring:'Pou telefòn ou sonnen, ajoute rapèl la nan kalandriye ou. Tit lapriyè a ap parèt ladan l.',google:'Ajoute nan Google Calendar',ics:'Ajoute nan iPhone oswa yon lòt kalandriye',plain:'Lè pou priye',bad:'Chwazi yon jou ak yon lè.',saved:'Rapèl la anrejistre',gone:'Rapèl la retire'},
+  today:'Pou priye jodi a',did:'Mwen priye',doneToday:'Ou priye pou sa jodi a.',done:'Nou make ou priye jodi a',note:'Lapriyè sa a ap tann ou sou akèy la tou.',ring:'Pou telefòn ou sonnen, ajoute rapèl la nan kalandriye ou. Tit lapriyè a ap parèt ladan l.',google:'Ajoute nan Google Calendar',ics:'Ajoute nan iPhone oswa yon lòt kalandriye',phone:'Telefòn ou ap sonnen lè sa a.',denied:'Notifikasyon yo fèmen, kidonk telefòn ou p ap sonnen. Pou w limen yo, ouvri Settings (Réglages) nan telefòn ou, epi Notifications, epi Papa Bondye.',body:'Gen yon lapriyè k ap tann ou.',share:'Pataje paj sa a',plain:'Lè pou priye',bad:'Chwazi yon jou ak yon lè.',saved:'Rapèl la anrejistre',gone:'Rapèl la retire'},
  verses:{title:'Vèsè nan Bib la',add:'Ajoute yon vèsè nan Bib la',kept:'Chwazi yon vèsè ou te sere',pick:'Chwazi…',text:'Vèsè a',save:'Ajoute vèsè sa a',del:'Retire vèsè sa a',need:'Ekri referans lan oswa vèsè a anvan.',gone:'Vèsè a retire',attach:'Ajoute nan lapriyè mwen',added:'Li ajoute nan lapriyè ou'},
  voice:{way:'Vwa',page:'Anrejistreman vwa',start:'Kòmanse anrejistre',stop:'Kanpe',again:'Anrejistre ankò',play:'Koute',pause:'Poze',del:'Efase anrejistreman an',gone:'Anrejistreman an efase',on:'L ap anrejistre…',hint:'Priye byen fò, jiska 5 minit. Anrejistreman an rete ansanm ak paj sa a.',note:'Rechèch la pa ka li anrejistreman. Mete yon tit pou jwenn paj sa a fasil pita.',full:'Anrejistreman an plen. Sere paj sa a, epi kòmanse yon lòt.',no:'Aplikasyon an pa ka sèvi ak mikwo a. Pèmèt li nan reglaj telefòn ou, epi eseye ankò.',none:'Telefòn sa a pa ka anrejistre nan aplikasyon an.',demo:'Mikwo a ka pa mache nan apèsi sa a. Li fèt pou vrè aplikasyon an.',missing:'Anrejistreman sa a poko sou aparèy sa a. Ouvri aplikasyon an ak entènèt, konekte nan kont ou.',bad:'Telefòn sa a pa ka jwe anrejistreman an.'},
  lock:{title:'Fèmen aplikasyon an ak yon kòd',note:'Aplikasyon an ap mande yon kòd lè l ouvri, pou lòt moun ki sèvi ak telefòn ou pa ka ouvri lapriyè ou yo.',set:'Chwazi yon kòd',code:'Kòd ou, 4 a 8 chif',again:'Menm kòd la ankò',save:'Mete kòd la',off:'Retire kòd la',on:'Kòd la mete. Aplikasyon an ap mande l lè ou ouvri l, oswa lè ou kite l pandan yon minit.',offDone:'Kòd la retire',
@@ -617,7 +618,8 @@ const lifeCats=()=>LIFE.map(id=>({id,name:'',life:1}));
 const fresh=()=>({v:2,cats:[...START.map(id=>({id,name:''})),...lifeCats()],subjects:[],entries:[]});
 let db=fresh(),broken=false;
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
+const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);if(PHONE&&k===KEY)copyLater();return true}catch{return false}};
+let copyT;const copyLater=()=>{clearTimeout(copyT);copyT=setTimeout(()=>{const v=read(KEY);if(v)PHONE.keep(KEY,v)},600)};
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
 const okId=x=>typeof x==='string'&&/^[a-z0-9]+$/i.test(x);
 function tidyCat(c){return c&&okId(c.id)&&(c.name||START.includes(c.id)||LIFE.includes(c.id))?{id:c.id,name:String(c.name||''),...(c.life||LIFE.includes(c.id)?{life:1}:{})}:null}
@@ -884,7 +886,7 @@ ${e.text||!e.ink&&!e.voice?`<div class="markers" role="group" aria-label="${T.ma
 <div id="words" class="${pen?'on':''}">${wordsHTML(e,!!pen)}</div>`:''}${e.ink?inkHTML(e.ink):''}${e.voice?voiceHTML(e.voice):''}
 ${e.answered?`<section class="answer done">${art('sprig')}<h3>${esc(T.answeredOn(long(e.answered.date)))}</h3>${e.answered.note?`<p>${esc(e.answered.note)}</p>`:''}<button class="txt" type="button" data-act="answering">${T.change}</button> &nbsp; <button class="txt" type="button" data-act="unanswer">${T.notYet}</button></section>`:''}
 ${answering?`<section class="answer"><h3>${T.how}</h3><label for="a-date">${T.date}</label><input id="a-date" type="date" value="${e.answered?.date||today()}"><label for="a-note">${T.what}</label><textarea id="a-note" rows="4">${esc(e.answered?.note)}</textarea><p class="err" id="err" role="alert"></p><button class="btn" type="button" data-act="answer">${T.saveAnswer}</button></section>`
-:e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}${T.wasAnswered}</button>`:''}${versesHTML(e)}${e.type==='prayer'&&!e.answered?remindHTML(e):''}${e.text||e.ref?`<button class="btn line" type="button" data-act="find">${ic('ask')}${T.findVerses}</button>`:''}</article>`;
+:e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}${T.wasAnswered}</button>`:''}${versesHTML(e)}${e.type==='prayer'&&!e.answered?remindHTML(e):''}${(e.text||e.ref)&&PHONE?`<button class="btn line" type="button" data-act="share">${T.remind.share}</button>`:''}${(e.text||e.ref)&&!(PHONE&&!HELPER)?`<button class="btn line" type="button" data-act="find">${ic('ask')}${T.findVerses}</button>`:''}</article>`;
 };
 
 /* writing */
@@ -967,7 +969,7 @@ ${CLOUD?`<h2>${T.acc.title}</h2>${signedIn()?`<p>${T.acc.as} <b style="overflow-
 ${lockHTML()}
 ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type="button" data-act="wipe">${sure?T.wipeSure:T.wipe}</button>${db.entries.some(e=>e.id==='e0')?'':`<button class="btn line" type="button" data-act="samples">${T.samples}</button>`}`
 :`<h2>${T.safe}</h2><p>${signedIn()?T.acc.safeText:T.safeText}</p><button class="btn" type="button" data-act="backup">${T.backup}</button><button class="btn line" type="button" data-act="restore">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden>
-<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}<div class="foot"><p class="name">${T.app}</p><p class="tag">${T.tagline}</p></div></div>`};
+${PHONE?'':`<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}`}<div class="foot"><p class="name">${T.app}</p><p class="tag">${T.tagline}</p></div></div>`};
 
 /* ---------- handwriting ---------- */
 /* A handwritten page is one short text kept apart from the notebook (in IndexedDB, which has room for thousands), under an
@@ -1344,6 +1346,13 @@ const due=e=>{const r=e.remind,t=today();return!!r&&!e.answered&&r.done!==t&&t>=
 const hourOf=t=>{const[h,m]=t.split(':').map(Number);return new Date(2020,0,1,h,m).toLocaleTimeString(lang==='ht'?'en-US':locale(),{hour:'numeric',minute:'2-digit'})};
 const remindLine=r=>T.remind.line(r.every,fmt(r.date,{weekday:'long'}),long(r.date),hourOf(r.time));
 const callIt=e=>headline(e)||(subj(e.subject)?T.prayFor(subj(e.subject).name):T.remind.plain);
+let bellT,bellsWere='',mayRing=true;
+function bells(ask=false){ // the iPhone app: tell the phone when to ring, again after every change
+  if(!PHONE)return;clearTimeout(bellT);
+  bellT=setTimeout(async()=>{const l=db.entries.filter(e=>e.remind&&!e.answered).map(e=>({id:e.id,every:e.remind.every,date:e.remind.date,time:e.remind.time})),sig=JSON.stringify([l,lang,today()]);
+    if(!ask&&sig===bellsWere)return;bellsWere=sig;
+    try{const ok=await PHONE.ring(l,{title:T.remind.plain,body:T.remind.body},ask);if(ok!==mayRing){mayRing=ok;if(at.startsWith('entry-')&&!panel)render()}}catch{bellsWere=''}},ask?0:500);
+}
 const RULE={day:'FREQ=DAILY',week:'FREQ=WEEKLY'};
 const stamps=r=>{const a=new Date(`${r.date}T${r.time}:00`),b=new Date(+a+6e5),f=d=>`${iso(d).replace(/-/g,'')}T${pad(d.getHours())}${pad(d.getMinutes())}00`;return[f(a),f(b)]};
 const googleLink=e=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(callIt(e))}&dates=${stamps(e.remind).join('/')}${RULE[e.remind.every]?`&recur=RRULE:${RULE[e.remind.every]}`:''}`;
@@ -1354,7 +1363,7 @@ function icsOf(e){
 const remindHTML=e=>{const R=T.remind,r=e.remind;
   if(panel==='remind'){const v=r||{every:'day',date:today(),time:'07:00'};return`<section class="answer"><h3>${R.title}</h3><label for="r-every">${R.how}</label><select id="r-every">${Object.entries(R.every).map(([k,n])=>`<option value="${k}" ${v.every===k?'selected':''}>${n}</option>`).join('')}</select><label for="r-date">${R.day}</label><input id="r-date" type="date" value="${v.date}"><label for="r-time">${R.time}</label><input id="r-time" type="time" value="${v.time}"><p class="err" id="r-err" role="alert"></p><button class="btn" type="button" data-act="saveremind">${R.save}</button></section>`}
   if(!r)return`<button class="btn line" type="button" data-act="panel" data-to="remind">${ic('bell')}${R.title}</button>`;
-  return`<section class="answer"><h3 class="bell">${ic('bell')}${esc(remindLine(r))}</h3><p class="meta">${r.done===today()?R.doneToday:R.note}</p><p style="margin-top:10px">${R.ring}</p><a class="btn line" href="${esc(googleLink(e))}" target="_blank" rel="noopener">${R.google}</a><button class="btn line" type="button" data-act="ics">${R.ics}</button><p class="links"><button class="txt" type="button" data-act="panel" data-to="remind">${T.change}</button><button class="txt" type="button" data-act="delremind">${R.del}</button></p></section>`};
+  return`<section class="answer"><h3 class="bell">${ic('bell')}${esc(remindLine(r))}</h3><p class="meta">${r.done===today()?R.doneToday:R.note}</p>${PHONE?`<p style="margin-top:10px">${mayRing?R.phone:R.denied}</p>`:`<p style="margin-top:10px">${R.ring}</p><a class="btn line" href="${esc(googleLink(e))}" target="_blank" rel="noopener">${R.google}</a><button class="btn line" type="button" data-act="ics">${R.ics}</button>`}<p class="links"><button class="txt" type="button" data-act="panel" data-to="remind">${T.change}</button><button class="txt" type="button" data-act="delremind">${R.del}</button></p></section>`};
 
 /* ---------- Bible verses added to a page ---------- */
 const tidyVerses=l=>Array.isArray(l)?l.map(v=>({ref:String(v?.ref||''),text:String(v?.text||'')})).filter(v=>v.ref||v.text).slice(0,40):[];
@@ -1381,10 +1390,10 @@ ${part(X.still,p.filter(e=>!e.answered))}${part(X.word,of('word'))}${part(X.grat
 /* ---------- lock: a code when the app opens. It hides the pages; it does not scramble them ---------- */
 const LOCK=KEY+'-lock',AWAY=60000,DAY=864e5;
 let locked=false,left=0,lk={set:false,err:'',forgot:false,busy:false};
-const lockOf=()=>{const l=jread(LOCK);return l&&l.hash&&l.salt?l:null},putLock=l=>put(LOCK,l&&JSON.stringify(l));
+const lockOf=()=>{const l=jread(LOCK);return l&&l.hash&&l.salt?l:null},putLock=l=>{PHONE?.cover(!!l);return put(LOCK,l&&JSON.stringify(l))};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),dice=n=>crypto.getRandomValues(new Uint8Array(n));
 async function stir(code,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un64(salt),iterations:150000},k,256))}
-const canQuick=async()=>{try{return!PREVIEW&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch{return false}};
+const canQuick=async()=>{if(PHONE)return PHONE.canScan();try{return!PREVIEW&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch{return false}};
 const lockHTML=()=>{const L=T.lock,l=lockOf();
   if(!window.crypto?.subtle)return'';
   return`<h2>${L.title}</h2>${l?`<p>${L.on}</p><div id="quick"></div><button class="btn line" type="button" data-act="lockoff">${L.off}</button>`
@@ -1400,7 +1409,7 @@ ${l.wait?`<p class="small">${L.until(when(new Date(l.wait)))}</p>`:lk.forgot?`<p
 }
 function open_(){const l=lockOf(),had=l?.wait;if(l){Object.assign(l,{tries:0,until:0});delete l.wait;putLock(l)}
   locked=false;lk={set:false,err:'',forgot:false,busy:false};const b=$('#lock');b.hidden=true;b.innerHTML='';for(const n of[main,nav])n.inert=false;if(!D)render();if(had)toast(T.lock.stopped)}
-function lockNow(){if(locked||!lockOf())return;hush();locked=true;if(!D&&!rec)main.innerHTML='';drawLock()}
+function lockNow(){if(locked||!lockOf())return;hush();locked=true;if(!D&&!rec)main.innerHTML='';drawLock();if(PHONE)quickOpen()}
 const lkErr=m=>{lk.err=m;const n=$('#lk-err');if(n)n.textContent=m};
 async function unlock(){
   const l=lockOf(),i=$('#lk-code');if(!l||lk.busy)return;const wait=Math.ceil(((l.until||0)-Date.now())/1000);
@@ -1408,12 +1417,15 @@ async function unlock(){
   lk.busy=true;const ok=await stir(i.value.trim(),l.salt)===l.hash;lk.busy=false;if(!locked)return;if(ok)return open_();
   l.tries=(l.tries||0)+1;if(l.tries>=5)l.until=Date.now()+Math.min(36e5,30000*2**(l.tries-5));putLock(l);i.value='';i.focus();lkErr(l.tries>=5?T.lock.wait(Math.ceil((l.until-Date.now())/1000)):T.lock.bad);
 }
+let scanning=false;
 async function quickOpen(){
   const l=lockOf();if(!l?.cred)return;
+  if(PHONE){if(scanning)return;scanning=true;const ok=await PHONE.scan(T.lock.enter);scanning=false;if(locked)ok?open_():lkErr(T.lock.quickNo);return}
   try{const c=await navigator.credentials.get({publicKey:{challenge:dice(32),allowCredentials:[{type:'public-key',id:un64(l.cred),transports:['internal']}],userVerification:'required',timeout:60000}});
     if(!(new Uint8Array(c.response.authenticatorData)[32]&4))throw 0;if(locked)open_()}catch{if(locked)lkErr(T.lock.quickNo)}
 }
 async function quickOn(){
+  if(PHONE){if(!await PHONE.scan(T.lock.quick))return toast(T.lock.quickNo);const l=lockOf();if(!l)return;l.cred='phone';putLock(l);drawQuick();return toast(T.lock.quickOn)}
   try{const c=await navigator.credentials.create({publicKey:{challenge:dice(32),rp:{name:T.app},user:{id:dice(16),name:T.app,displayName:T.app},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
     const l=lockOf();if(!l)return;l.cred=b64(c.rawId);putLock(l);drawQuick();toast(T.lock.quickOn)}catch{toast(T.lock.quickNo)}
 }
@@ -1476,7 +1488,7 @@ async function ask(){
 }
 
 /* ---------- routing ---------- */
-const TABS=['home','journal','write','people','ask'];
+const TABS=['home','journal','write','people',...(PHONE&&!HELPER?[]:['ask'])]; // the iPhone app shows the helper only once it is turned on
 let at='';
 function render(){
   if(locked)return;
@@ -1489,7 +1501,7 @@ function render(){
   nav.hidden=name==='write'||name==='edit';
   nav.setAttribute('aria-label',T.main);nav.innerHTML=TABS.map(k=>`<a href="#${k}" class="${k}" ${tab===k?'aria-current="page"':''}><span>${ic(k)}</span>${T.tabs[k]}</a>`).join('');
   if(name==='ask'){grow();if(at!==h)toEnd()}
-  if(at&&at!==h)main.focus({preventScroll:true});at=h;
+  if(at&&at!==h)main.focus({preventScroll:true});at=h;bells();
 }
 let depth=0;
 addEventListener('hashchange',()=>{depth++;render()});
@@ -1529,6 +1541,7 @@ const A={back,
   unlist(b){const s=subj(b.dataset.id),l=db.entries.filter(e=>e.subject===s.id);
     db.subjects=db.subjects.filter(x=>x!==s);l.forEach(e=>e.subject='');save();location.replace('#people');
     toast(T.unlisted,()=>{db.subjects.push(s);l.forEach(e=>e.subject=s.id);save();render()})},
+  share(){const e=current();PHONE?.share([e.title,e.text,e.ref,...(e.verses||[]).map(v=>[v.text,v.ref].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n'))},
   find(){const e=current();chat.from=e.id;chat.draft=T.findQ([e.ref,e.text].filter(Boolean).join(' ').slice(0,2500));keepChat();go('ask')},
   panel(b){const k=b.dataset.to;panel=panel===k?'':k;render();$(panel==='verse'?'#v-ref':'#r-every')?.scrollIntoView({block:'center'})},
   addverse(){const e=current(),ref=$('#v-ref').value.trim(),text=$('#v-text').value.trim();if(!ref&&!text){$('#v-err').textContent=T.verses.need;return}
@@ -1537,7 +1550,7 @@ const A={back,
   attachverse(b){const e=entry(chat.from);if(!e)return;const v={ref:b.dataset.ref,text:b.dataset.text};if((e.verses||[]).some(x=>x.ref===v.ref&&x.text===v.text)){toast(T.verses.added);return}
     const old=e.verses;e.verses=tidyVerses([...(old||[]),v]);e.updated=Date.now();if(!save()){e.verses=old;return}b.disabled=true;b.textContent=T.verses.added},
   saveremind(){const e=current(),r=tidyRemind({every:$('#r-every').value,date:$('#r-date').value,time:$('#r-time').value.slice(0,5),done:''});if(!r){$('#r-err').textContent=T.remind.bad;return}
-    panel='';change(()=>{e.remind=r;e.updated=Date.now()});toast(T.remind.saved)},
+    panel='';change(()=>{e.remind=r;e.updated=Date.now()});toast(T.remind.saved);bells(true)},
   delremind(){const e=current(),r=e.remind;change(()=>{e.remind=null;e.updated=Date.now()});toast(T.remind.gone,()=>{const x=entry(e.id);if(x)change(()=>{x.remind=r;x.updated=Date.now()})})},
   prayed(b){const e=entry(b.dataset.id),old=e.remind.done;change(()=>{e.remind={...e.remind,done:today()}});toast(T.remind.done,()=>{const x=entry(e.id);if(x?.remind)change(()=>{x.remind={...x.remind,done:old}})})},
   async ics(){const e=current(),name='prayer.ics',data=icsOf(e);if(PREVIEW){try{const d=await window.claude?.use('downloads');if(d)await d.save({filename:name,data})}catch{}return}
@@ -1560,6 +1573,7 @@ const A={back,
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
     const name=`dear-father-${today()}.json`,ink={};for(const id of inkIds()){const v=await inkGet(id);if(v)ink[id]=v}
+    if(PHONE)return PHONE.file(name,JSON.stringify(inkIds().length?{...db,ink}:db,null,1)).catch(()=>toast(T.saveFail));
     const f=new File([JSON.stringify(inkIds().length?{...db,ink}:db,null,1)],name,{type:'application/json'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
@@ -1640,8 +1654,12 @@ addEventListener('storage',ev=>{if(ev.key===SIGNED&&CLOUD){me=jread(SIGNED);if(a
   if(ev.key===KEY&&!D){load();render()}});
 
 const first=STR[pref().lang]?pref().lang:['fr','ht'].find(l=>(navigator.language||'').startsWith(l))||'en';
-lang=first;load();setLang(first);setSize();setMode();if(lockOf()){locked=true;at='';drawLock()}else render();
+lang=first;load();setLang(first);setSize();setMode();if(lockOf()){locked=true;at='';drawLock();if(PHONE)quickOpen()}else render();
 $('#lock').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='lk-code'){ev.preventDefault();unlock()}});later(400);setTimeout(tidyInk,3000);
+if(PHONE){
+  PHONE.cover(!!lockOf());PHONE.onRing(id=>{if(entry(id)&&!D)go('entry-'+id)});
+  if(!read(KEY))PHONE.kept(KEY).then(v=>{if(v&&!read(KEY)&&!db.entries.length&&put(KEY,v))location.reload()});
+}
 if(!PREVIEW&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
