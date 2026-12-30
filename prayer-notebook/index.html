@@ -105,8 +105,10 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 .rows .cl{display:block;font-size:14px;line-height:1.3;color:var(--soft)}.nocl .cl{display:none}
 
 /* settings button */
-.tools{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px}
 .tools a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 11px;border:1.5px solid var(--edge);border-radius:3px;background:var(--head);color:var(--onhead);font-size:15px}
+.tools span{font-size:15px;color:var(--headsoft);line-height:1.3}.tools a{flex:none}
+.me-name{display:block;text-shadow:0 0 5px light-dark(#0000,#000),0 0 2px light-dark(#0000,#000);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.12em;margin-bottom:-.12em}.addname{display:inline-flex;align-items:center;font-size:15px;color:var(--onhead)}
 .tools svg.i{width:23px;height:23px;stroke-width:1.7}
 
 /* bible helper */
@@ -243,7 +245,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
- guide:['New: the picture on Home changes from morning to night.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
  type:{prayer:'Prayer',verse:'Verse',word:'God shared'},
@@ -272,6 +274,7 @@ en:{
  who:'Who or what is it for?',noOneIn:'No one in particular',addNew:'Add a new person or project',person:'Person',project:'Project',
  paper:'Copying from a paper notebook? Choose the day you first wrote it.',title:'Title (optional)',discard:'Throw away this draft',
  empty:'Write something first, then save.',saved:'Saved in your notebook',
+ greet:['Good morning','Good afternoon','Good evening'],sampleName:'Esther',addName:'Add your first name',yourName:'Your first name',nameNote:'Home greets you by name. It stays on this phone. Leave it empty for no name.',
  look:'Light or dark',looks:{light:'Light',dark:'Dark',auto:'Automatic'},lookNote:'Automatic does the same as your phone.',
  size:'Reading size',sizes:{small:'Small',medium:'Medium',large:'Large'},
  about:'About this preview',aboutText:'The people and prayers here are made up so you can see a notebook in use. Please do not keep real prayers in this preview. They stay only in this browser and can be lost.',
@@ -290,7 +293,7 @@ en:{
 },
 fr:{
  app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Nouveau : l’image de l’accueil change du matin à la nuit.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
  type:{prayer:'Prière',verse:'Verset',word:'Parole reçue'},
@@ -319,6 +322,7 @@ fr:{
  who:'Pour qui ou pour quoi ?',noOneIn:'Personne en particulier',addNew:'Ajouter une personne ou un projet',person:'Personne',project:'Projet',
  paper:'Vous recopiez un carnet papier ? Choisissez le jour où vous l’avez écrit.',title:'Titre (facultatif)',discard:'Jeter ce brouillon',
  empty:'Écrivez d’abord quelque chose, puis enregistrez.',saved:'Enregistré dans votre carnet',
+ greet:['Bonjour','Bonjour','Bonsoir'],sampleName:'Esther',addName:'Ajouter votre prénom',yourName:'Votre prénom',nameNote:'L’accueil vous salue par votre prénom. Il reste sur ce téléphone. Laissez vide pour ne pas en mettre.',
  look:'Clair ou sombre',looks:{light:'Clair',dark:'Sombre',auto:'Automatique'},lookNote:'Automatique suit le réglage de votre téléphone.',
  size:'Taille du texte',sizes:{small:'Petite',medium:'Moyenne',large:'Grande'},
  about:'À propos de cet aperçu',aboutText:'Les personnes et les prières sont inventées pour montrer un carnet déjà utilisé. N’y gardez pas de vraies prières. Elles restent seulement dans ce navigateur et peuvent être perdues.',
@@ -512,6 +516,8 @@ lamp:()=>`<path d="M18 66c10-9 34-13 54-10 9-9 22-8 25 1 3 10-6 19-17 18-7 9-17 
 const art=(n,x='')=>`<svg class="art" viewBox="${n==='lamp'?'-30 0 130 100':'0 0 64 64'}" aria-hidden="true" ${x}>${n==='lamp'?`<g class="cg">${rays(12,52,20,44,16,100,420,1.5)}</g>`:''}${ART[n]()}</svg>`;
 
 /* the home picture follows the hour */
+const greeting=()=>{const h=new Date().getHours();return T.greet[h<5||h>=18?2:h<12?0:1]};
+const myName=()=>String(pref().name??(PREVIEW?T.sampleName:'')).trim();
 const hourNow=()=>{const h=new Date().getHours();return h<5||h>=21?'night':h<11?'morning':h<17?'day':'evening'};
 function scene(w=hourNow()){
   const sky={
@@ -553,8 +559,8 @@ V.home=()=>{
   const e=lookBack(),s=e&&subj(e.subject);
   const open=db.subjects.map(s=>({s,l:db.entries.filter(x=>x.subject===s.id&&x.type==='prayer'&&!x.answered)})).filter(x=>x.l.length)
     .map(x=>({...x,first:x.l.reduce((a,b)=>a.date<b.date?a:b)})).sort((a,b)=>a.first.date.localeCompare(b.first.date));
-  const a=e&&ago(e.date);
-  return`<header class="top cover"><div class="tools"><a href="#more">${ic('gear')}${T.settings}</a></div><h1>${esc(cap(fmt(today(),{weekday:'long'})))}<br>${esc(fmt(today(),{day:'numeric',month:'long'}))}</h1>${scene()}</header>
+  const a=e&&ago(e.date),me=myName();
+  return`<header class="top cover"><div class="tools"><span>${esc(cap(fmt(today(),{weekday:'long',day:'numeric',month:'long'})))}</span><a href="#more">${ic('gear')}${T.settings}</a></div><h1>${greeting()}${me?`,<span class="me-name">${esc(me)}</span>`:''}</h1>${!me&&!pref().seen?`<a class="txt addname" href="#more">${T.addName}</a>`:''}${scene()}</header>
 ${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(cap(a))}, ${esc(T.you(e.type,s?.name))}</h2><div class="ruled"><div class="clip">${wordsHTML(e)}</div></div><p class="meta">${e.answered?`<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>`:esc(long(e.date))}</p></a>`
 :db.entries.length?`<a class="leaf" href="#write"><h2>${T.heart}</h2><p class="meta">${T.later}</p></a>`
 :`<a class="leaf" href="#write"><i class="rib"></i><h2>${T.first}</h2><div class="ruled">${T.vision}</div><p class="meta">${T.visionRef}</p><span class="btn">${T.firstBtn}</span></a>`}
@@ -673,12 +679,13 @@ const setMode=()=>{ // the choice in Settings wins over the phone's own setting
 };
 const setPref=(k,v)=>put(PREF,JSON.stringify({...pref(),[k]:v}));
 let sure=false;
-V.more=()=>`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${T.settings}</h1></header><div class="pad"><h2 style="margin-top:0">${T.language}</h2><div class="seg" role="group" aria-label="${T.language}">${[['en','English'],['fr','Français']].map(([k,v])=>`<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${lang===k}">${v}</button>`).join('')}</div>
+V.more=()=>{if(!pref().seen)setPref('seen',1);return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${T.settings}</h1></header><div class="pad"><h2 style="margin-top:0"><label for="my-name" style="all:unset">${T.yourName}</label></h2><input id="my-name" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" value="${esc(myName())}"><p class="meta" style="margin-top:8px">${T.nameNote}</p>
+<h2>${T.language}</h2><div class="seg" role="group" aria-label="${T.language}">${[['en','English'],['fr','Français']].map(([k,v])=>`<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${lang===k}">${v}</button>`).join('')}</div>
 <h2>${T.look}</h2><div class="seg looks" role="group" aria-label="${T.look}">${[['light','sun'],['dark','moon'],['auto','phone']].map(([k,i])=>`<button type="button" data-mode="${k}" aria-pressed="${(pref().mode||'auto')===k}">${ic(i)}${T.looks[k]}</button>`).join('')}</div><p class="meta" style="margin-top:8px">${T.lookNote}</p>
 <h2>${T.size}</h2><div class="seg" role="group" aria-label="${T.size}">${Object.keys(SIZES).map(k=>`<button type="button" data-size="${k}" aria-pressed="${(pref().size||'medium')===k}">${T.sizes[k]}</button>`).join('')}</div>
 ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type="button" data-act="wipe">${sure?T.wipeSure:T.wipe}</button>${db.entries.some(e=>e.id==='e0')?'':`<button class="btn line" type="button" data-act="samples">${T.samples}</button>`}`
 :`<h2>${T.safe}</h2><p>${T.safeText}</p><button class="btn" type="button" data-act="backup">${T.backup}</button><button class="btn line" type="button" data-act="restore">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden>
-<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}</div>`;
+<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}</div>`};
 
 /* ---------- bible helper ---------- */
 const ASK=KEY+'-ask';
@@ -819,6 +826,7 @@ $('#app').addEventListener('click',ev=>{
 function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);$('#list').innerHTML=list()}
 function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y}
 main.addEventListener('input',ev=>{
+  if(ev.target.id==='my-name'){setPref('name',ev.target.value);return}
   if(ev.target.id==='q'){F.q=ev.target.value;$('#list').innerHTML=list();return}
   if(ev.target.id==='ask-q'){chat.draft=ev.target.value;keepChat();grow();return}
   const f=ev.target.dataset.f;if(!f||!D)return;D[f]=ev.target.value;keep();
@@ -851,11 +859,13 @@ function lift(ok){if(!M)return;const m=M;M=null;if(ok){m.e.updated=Date.now();if
 addEventListener('pointerup',ev=>{if(M&&ev.pointerId===M.id)lift(true)});
 addEventListener('pointercancel',()=>lift(false));
 main.addEventListener('keydown',ev=>{
+  if(ev.target.id==='my-name'&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();ev.target.blur();return}
   const add={'c-new':'addcat','c-who':'addwho'}[ev.target.id];if(add&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$(`[data-act=${add}]`).click();return}
   if(ev.target.id==='ask-q'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&matchMedia('(pointer:fine)').matches){ev.preventDefault();ask();return}
   const w=pen&&ev.target.closest('#words [data-w]');if(!w||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();
   const e=current(),i=+w.dataset.w;M={e,from:i,base:e.marks,erase:e.marks[i]===pen};stroke(i);lift(true);
 });
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&at==='home')render()}); // the app can stay open from morning to night
 addEventListener('storage',ev=>{if(ev.key===KEY&&!D){load();render()}});
 
 const first=STR[pref().lang]?pref().lang:(navigator.language||'').startsWith('fr')?'fr':'en';
