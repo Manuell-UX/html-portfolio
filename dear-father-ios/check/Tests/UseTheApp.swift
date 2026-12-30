@@ -12,7 +12,7 @@ final class UseTheApp: XCTestCase {
     }
     func find(_ text: String, _ wait: TimeInterval = 15) -> XCUIElement {
         let e = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", text)).firstMatch
-        if !e.waitForExistence(timeout: wait) { shot("missing"); XCTFail("not on the screen: \(text)") }
+        if !e.waitForExistence(timeout: wait) { shot("missing-\(text.prefix(12))"); XCTFail("not on the screen: \(text)") }
         return e
     }
     func press(_ text: String) {
@@ -31,10 +31,12 @@ final class UseTheApp: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(\(language))"]
         app.launch()
     }
+    /// The first start on a cold simulated iPhone is slow, and a tap during the opening words only skips them.
+    func ready() { _ = find("Write", 90); sleep(6) }
 
     func test1WriteAndRemind() {
         start("en")
-        _ = find("Write"); sleep(1); shot("1-home")
+        ready(); shot("1-home")
         app.webViews.links["Write"].firstMatch.tap()
         let box = app.webViews.textViews.firstMatch
         XCTAssert(box.waitForExistence(timeout: 10)); box.tap(); sleep(1)
@@ -49,7 +51,7 @@ final class UseTheApp: XCTestCase {
 
     func test2PagesStayAndLock() {
         start("en")
-        _ = find("Write"); app.webViews.links["Journal"].firstMatch.tap()
+        ready(); app.webViews.links["Journal"].firstMatch.tap()
         _ = find("Lord, thank You"); shot("6-journal"); print("SEEN page kept after closing")
         app.webViews.links["Home"].firstMatch.tap(); press("Settings"); sleep(1); shot("7-settings")
         press("Choose a code"); sleep(1)
@@ -62,10 +64,10 @@ final class UseTheApp: XCTestCase {
         _ = find("Write", 25); print("SEEN Face ID opened the app"); shot("10-open")
     }
 
-    func test3Kreyol() { start("ht"); sleep(12); shot("11-kreyol") }
+    func test3Kreyol() { start("ht"); sleep(15); shot("11-kreyol") }
     func test4French() { start("fr"); sleep(12); shot("12-french") }
     func test5Voice() {
-        start("en"); _ = find("Write", 25); app.webViews.links["Write"].firstMatch.tap()
+        start("en"); ready(); app.webViews.links["Write"].firstMatch.tap()
         press("Voice"); sleep(1); shot("13-voice")
         press("Start recording"); allow(); sleep(4); shot("14-recording")
         press("Stop"); _ = find("Play"); shot("15-recorded"); print("SEEN voice is recorded")

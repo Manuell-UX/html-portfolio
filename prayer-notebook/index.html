@@ -725,7 +725,7 @@ const newest=l=>[...l].sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.upd
 const headline=e=>e.title||(e.type==='verse'&&e.ref)||'';
 let toastT;
 function toast(msg,undo){
-  clearTimeout(toastT);toastEl.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">${T.undo}</button>':''}`;toastEl.hidden=false;
+  clearTimeout(toastT);toastEl.innerHTML=`<span>${esc(msg)}</span>${undo?`<button type="button" id="undo">${T.undo}</button>`:''}`;toastEl.hidden=false;
   if(undo)$('#undo').onclick=()=>{toastEl.hidden=true;undo()};
   toastT=setTimeout(()=>toastEl.hidden=true,undo?8000:4500);
 }
@@ -749,7 +749,7 @@ function moveMarks(oldText,newText,marks){ // keep marks on the same words after
 
 const metaLine=e=>[T.type[e.type],e.type==='verse'&&e.title&&e.ref?esc(e.ref):'',subj(e.subject)?esc(T.forWho(subj(e.subject).name)):'',cat(e.topic)?esc(catName(cat(e.topic))):''].filter(Boolean).join(' · ');
 const row=(e,year)=>`<li><a href="#entry-${e.id}"><span class="day"><b>${+e.date.slice(8)}</b>${esc(fmt(e.date,year?{month:'short',year:'numeric'}:{weekday:'short'}))}</span>
-<span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}${e.text||!e.ink&&!e.voice?`<span class="snip">${esc(e.text)}</span>`:e.ink?inkHTML(e.ink,1):`<span class="snip vo">${ic('mic')}${T.voice.page}</span>`}<span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}${T.answered}</span>`:''}</span></span>${e.star?'<i class="r" role="img" aria-label="${T.important}"></i>':'<span></span>'}</a></li>`;
+<span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}${e.text||!e.ink&&!e.voice?`<span class="snip">${esc(e.text)}</span>`:e.ink?inkHTML(e.ink,1):`<span class="snip vo">${ic('mic')}${T.voice.page}</span>`}<span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}${T.answered}</span>`:''}</span></span>${e.star?`<i class="r" role="img" aria-label="${T.important}"></i>`:'<span></span>'}</a></li>`;
 
 /* ---------- woodcuts: drawn for this app. .k cuts into the ink, .w is a line of ink, .c a cut line ---------- */
 const leafAt=(x,y,a,l=30,o=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" stroke-width="${Math.min(1.5,l*.045).toFixed(2)}"><path d="M0 0C${l*.25} ${-l*.3} ${l*.7} ${-l*.28} ${l} 0 ${l*.7} ${l*.28} ${l*.25} ${l*.3} 0 0z" ${o?'class="w" stroke-width="1.8"':''}/>${o?'':`<path class="c" d="M${l*.18} 0H${l*.86}M${l*.36} 0l${l*.12} ${-l*.12}M${l*.36} 0l${l*.12} ${l*.12}M${l*.58} 0l${l*.1} ${-l*.1}M${l*.58} 0l${l*.1} ${l*.1}"/>`}</g>`;
