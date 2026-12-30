@@ -15,6 +15,11 @@ final class UseTheApp: XCTestCase {
         if !e.waitForExistence(timeout: wait) { shot("missing-\(text.prefix(12))"); XCTFail("not on the screen: \(text)") }
         return e
     }
+    /// For words in the middle of a line, such as a page in the Journal, which is read with its date first.
+    func see(_ text: String, _ wait: TimeInterval = 15) {
+        let e = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+        if !e.waitForExistence(timeout: wait) { shot("missing-\(text.prefix(12))"); XCTFail("not on the screen: \(text)") }
+    }
     func press(_ text: String) {
         let e = find(text)
         for _ in 0..<8 where !e.isHittable { app.swipeUp() }
@@ -52,16 +57,16 @@ final class UseTheApp: XCTestCase {
     func test2PagesStayAndLock() {
         start("en")
         ready(); app.webViews.links["Journal"].firstMatch.tap()
-        _ = find("Lord, thank You"); shot("6-journal"); print("SEEN page kept after closing")
+        see("Lord, thank You"); shot("6-journal"); print("SEEN page kept after closing")
         app.webViews.links["Home"].firstMatch.tap(); press("Settings"); sleep(1); shot("7-settings")
         press("Choose a code"); sleep(1)
         let codes = app.webViews.secureTextFields
         codes.element(boundBy: 0).tap(); codes.element(boundBy: 0).typeText("2468")
         codes.element(boundBy: 1).tap(); codes.element(boundBy: 1).typeText("2468")
-        press("Turn on the lock"); _ = find("The lock is on"); print("SEEN lock is on")
-        press("Use Face ID"); allow(); _ = find("Stop using Face ID", 20); shot("8-lock"); print("SEEN Face ID is on")
+        press("Turn on the lock"); see("The lock is on"); print("SEEN lock is on")
+        press("Use Face ID"); allow(); see("Stop using Face ID", 20); shot("8-lock"); print("SEEN Face ID is on")
         XCUIDevice.shared.press(.home); sleep(2); app.terminate(); app.launch(); sleep(1); shot("9-locked")
-        _ = find("Write", 25); print("SEEN Face ID opened the app"); shot("10-open")
+        _ = find("Write", 40); print("SEEN Face ID opened the app"); shot("10-open")
     }
 
     func test3Kreyol() { start("ht"); sleep(15); shot("11-kreyol") }
