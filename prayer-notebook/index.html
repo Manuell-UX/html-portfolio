@@ -28,7 +28,7 @@
 /* the drawings: ink lines on white paper by day, white shapes on black by night */
 --line-ink:light-dark(#111,#fff);--cut:light-dark(#111,#000);--ol:light-dark(#111,#0000);
 --cover:light-dark(#111,#fff);--on:light-dark(#fff,#111);--acc:#ffc832;--onacc:#111;--save:#ffc832;--onsave:#111;--edge:light-dark(#8c8c8c,#767676);
---page:light-dark(#fff,#141414);--ink:light-dark(#111,#f5f5f5);--soft:light-dark(#29313b,#b8b8b8);--line:light-dark(#11111130,#343434);--tint:light-dark(#f2f2f2,#262626);--link:light-dark(#111,#fff);--ground:light-dark(#dadada,#2a2a2a);
+--thin:light-dark(#11111166,#ffffff59);--page:light-dark(#fff,#141414);--ink:light-dark(#111,#f5f5f5);--soft:light-dark(#29313b,#b8b8b8);--line:light-dark(#11111130,#343434);--tint:light-dark(#f2f2f2,#262626);--link:light-dark(#111,#fff);--ground:light-dark(#dadada,#2a2a2a);
 --cg:#ffc832;--cr:#ff6f55;--cv:#6cc58b;--cs:#6fc3f7;--okay:light-dark(#06351a,#7fdb9f);
 --y:#ffe566;--p:#ffb0cb;--b:#a5dcff;--size:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -66,6 +66,7 @@ nav .write span{background:var(--acc);color:var(--onacc);width:54px;height:30px;
 .pad{padding:20px 20px 32px}
 h2{font-size:22px;margin:32px 0 12px}
 .pad>h2{border-top:4px solid var(--ink);padding-top:12px}.pad>h2:first-child{border:0;padding:0}
+.cover~.pad>h2{border-top:1px solid var(--thin);padding-top:16px;font-size:20px}
 
 /* woodcuts */
 svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);stroke:var(--ol);stroke-width:1.5;stroke-linejoin:round}
@@ -106,10 +107,10 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 
 /* settings button */
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px}
-.tools a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 11px;border:1.5px solid var(--edge);border-radius:3px;background:var(--head);color:var(--onhead);font-size:15px}
+.tools a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px 0 9px;border:1px solid var(--thin);border-radius:10px;color:var(--onhead);font-size:14px}
 .tools span{font-size:15px;color:var(--headsoft);line-height:1.3}.tools a{flex:none}
 .me-name{display:block;text-shadow:0 0 5px light-dark(#0000,#000),0 0 2px light-dark(#0000,#000);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.12em;margin-bottom:-.12em}.addname{display:inline-flex;align-items:center;font-size:15px;color:var(--onhead)}
-.tools svg.i{width:23px;height:23px;stroke-width:1.7}
+.tools svg.i{width:20px;height:20px;stroke-width:1.6}
 
 /* bible helper */
 .helper{min-height:100%;display:flex;flex-direction:column}
@@ -129,19 +130,20 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 
 /* the page tucked in the cover */
 .top.cover{border:0}main:focus-visible{outline:0}.cover .scene{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),light-dark(#0000,#000));mask-image:linear-gradient(#000 calc(100% - 46px),light-dark(#0000,#000))}.cover{position:relative;overflow:hidden;padding-bottom:182px}.cover>*{position:relative;z-index:1}.cover>.scene{position:absolute;z-index:0}
-.leaf{display:block;margin:-54px 24px 0 16px;background:var(--page);border-radius:2px;padding:20px 20px 18px;position:relative;z-index:1;border:2px solid var(--ink);box-shadow:3px 3px 0 -1px var(--page),4px 4px 0 var(--ink),7px 7px 0 -1px var(--page),8px 8px 0 var(--ink)}
-.leaf h2{margin:0 44px 12px 0;font-size:24px}
+.leaf{display:block;margin:-54px 24px 0 16px;background:var(--page);border-radius:6px;padding:16px 18px 14px;position:relative;z-index:1;border:1px solid var(--thin);box-shadow:4px 4px 0 -1px var(--page),4px 4px 0 var(--thin)}
+.leaf h2{margin:0 36px 8px 0;font-size:20px}
+.leaf .ruled{font-size:16px;line-height:28px;background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px)}
 .ruled{font-size:17px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
 .clip{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.rib{position:absolute;top:-2px;right:20px;width:20px;height:54px;background:var(--cr);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
-.leaf .meta{margin-top:14px}
+.rib{position:absolute;top:-1px;right:18px;width:14px;height:36px;background:var(--cr);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.leaf .meta{margin-top:10px;font-size:14px}
 .meta{color:var(--soft);font-size:15px}
 .ok{display:inline-flex;gap:5px;align-items:center;font-weight:600;color:var(--okay)}
 .ok svg{width:18px;height:18px;stroke-width:2.6}
 
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
-.quick{margin-top:34px;gap:12px}
-.quick a{display:grid;gap:8px;font-weight:600;font-size:15px;text-align:center;line-height:1.25;align-content:start}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.quick a{display:grid;justify-items:center;align-content:start;gap:6px;font-size:14px;text-align:center;line-height:1.25}
+.quick .stamp{width:60px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--thin)}.quick .stamp .art{width:42px;height:42px}
 
 /* lists */
 ul{list-style:none;margin:0;padding:0}
