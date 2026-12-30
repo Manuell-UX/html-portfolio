@@ -1,6 +1,6 @@
 {
-  "name": "Mes pages de prière",
-  "short_name": "Mes prières",
+  "name": "Cher Père",
+  "short_name": "Cher Père",
   "description": "Un espace sacré pour vos prières, votre foi et votre chemin avec Dieu.",
   "start_url": "./",
   "scope": "./",

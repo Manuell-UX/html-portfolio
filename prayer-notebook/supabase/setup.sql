@@ -1,4 +1,4 @@
--- My Prayer Pages: where accounts keep their pages. Paste all of it in Supabase's SQL editor and press Run.
+-- Dear Father: where accounts keep their pages. Paste all of it in Supabase's SQL editor and press Run.
 -- Safe to run again: it keeps the pages that are already saved.
 -- The two tables cannot be read or changed directly. The app can only use the three functions below,
 -- and each one works only on the pages of the person who is signed in.

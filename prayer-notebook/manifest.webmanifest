@@ -1,6 +1,6 @@
 {
-  "name": "My Prayer Pages",
-  "short_name": "Prayer Pages",
+  "name": "Dear Father",
+  "short_name": "Dear Father",
   "description": "A sacred space for your prayers, your faith, and your journey with God.",
   "start_url": "./",
   "scope": "./",

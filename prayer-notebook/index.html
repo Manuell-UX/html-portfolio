@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>My Prayer Pages</title>
-<meta name="claude:search" content="My Prayer Pages, a prayer notebook app for Christian believers, shown on a phone and drawn like an old printed Bible, with white pages and black ink drawings touched with gold, coral and green. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, group people into categories such as family or pastors, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
+<title>Dear Father</title>
+<meta name="claude:search" content="Dear Father, a prayer notebook app for Christian believers, shown on a phone and drawn like an old printed Bible, with white pages and black ink drawings touched with gold, coral and green. People write prayers, Bible verses and what God shared with them, date each one, say which person or project it is for, group people into categories such as family or pastors, highlight words with coloured markers, mark prayers as answered, look back by month and year, and ask an AI Bible helper for verses. In English and French. Wine red cover, white ruled pages, yellow marker. Also: prayer journal, faith diary, devotional notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#6e1235">
 <meta name="theme-color" media="(prefers-color-scheme:dark)" content="#4a0c24">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="My Prayer Pages">
+<meta name="apple-mobile-web-app-title" content="Dear Father">
 <!-- /app-only -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 .vo{display:flex!important;align-items:center;gap:6px}.vo svg.i{width:20px;height:20px}
 .due li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.rows.due a{display:block;border:0}.due button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:10px;background:var(--cover);color:var(--on);font-weight:600;font-size:15px}.due svg.i{width:20px;height:20px}
 .bell{display:flex;align-items:center;gap:8px}.vh{margin:26px 0 10px}.entry .vs .txt{font-size:15px}.entry .vs p{overflow-wrap:anywhere}
-.tag{font-size:16px;color:var(--soft);margin:0 0 10px}.foot{text-align:center;margin:36px auto 0;max-width:26em}
+.tag{font-size:16px;color:var(--soft);margin:0 0 10px}.foot{text-align:center;margin:36px auto 0;max-width:26em}.foot .name{font-size:22px;font-weight:600;color:var(--link);margin-bottom:4px}
 .when{margin:18px 0 12px;border:0!important;padding:0!important;font-size:24px!important}
 .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--thin);border-radius:10px;background:var(--tint)}.tally div{display:flex;flex-direction:column-reverse;justify-content:flex-end;text-align:center;padding:12px 4px}.tally div+div{border-left:1px solid var(--thin)}.tally dt{font-size:14px;color:var(--soft)}.tally dd{margin:0;font-size:28px;font-weight:600;line-height:1.2;color:var(--link)}
 .then{display:grid;gap:6px;padding:14px 16px;border:1px solid var(--thin);border-radius:10px;background:var(--page);margin-bottom:10px;overflow-wrap:anywhere}.then .snip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:16px}.then .ok{font-size:15px}.then .note{border-left:3px solid var(--cg);padding-left:12px}
@@ -313,7 +313,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 /* ---------- words on screen, in both languages ---------- */
 const STR={
 en:{
- app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
+ app:'Dear Father',main:'Main',language:'Language',settings:'Settings',
  guide:['New: Home has Gratitude, for the blessings of each day.','New: tap Praying for to see My life: marriage, children, healing and more.','New: open a prayer to add a Bible verse or a reminder.','New: tap Look back at the bottom of Home.','New: in Settings, choose a color, or lock the app with a code.','New: tap Write, then Write by hand, to use a pen, a finger or the mouse.','New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
@@ -346,7 +346,7 @@ en:{
  greet:['Good morning','Good afternoon','Good evening'],sampleName:'Esther',addName:'Add your first name',yourName:'Your first name',nameNote:'Home greets you by name. It stays on this phone. Leave it empty for no name.',
  acc:{title:'Your account',short:'Save your pages online, so you can get them back if you lose or change your phone.',open:'Create an account or sign in',manage:'Open your account',
   why:'Never lose your prayers',whyText:'With an account, your pages are saved online as well as on this phone. If you lose your phone, sign in on the new one and they come back. There is no password: we email you a code.',
-  email:'Your email',agree:'I am 16 or older, and I agree that My Prayer Pages saves my pages online, including what they say about my faith.',privacy:'What we keep, and who can see it',send:'Email me a code',wait:'One moment…',demo0:'This is only a preview. Nothing is sent or saved online. You can type any email.',demo:'Preview: no email is sent. Type 123456.',
+  email:'Your email',agree:'I am 16 or older, and I agree that the Dear Father app saves my pages online, including what they say about my faith.',privacy:'What we keep, and who can see it',send:'Email me a code',wait:'One moment…',demo0:'This is only a preview. Nothing is sent or saved online. You can type any email.',demo:'Preview: no email is sent. Type 123456.',
   adds:n=>`The ${n} on this phone will be added to your account.`,adds0:'Already have an account? Use the same email and your pages will come back.',
   badEmail:'Check your email address.',mustAgree:'Please tick the box to agree first.',soon:n=>`Wait ${n} seconds before asking for another code.`,sent:'New code sent',
   codeTitle:'Check your email',codeText:e=>`We sent a code to ${e}. It can take a minute. Look in your spam folder too.`,code:'Your code',signIn:'Sign in',resend:'Send a new code',other:'Use another email',badCode:'That code did not work. Check it, or ask for a new one.',
@@ -384,7 +384,7 @@ en:{
  safe:'Keep your notebook safe',safeText:'Your pages are kept only on this phone. A lost phone means lost pages, so save a backup file often, somewhere you trust.',backup:'Save a backup file',restore:'Open a backup file',
  homeScreen:'Put it on your home screen',ios:'iPhone: open this page in Safari, tap Share, then Add to Home Screen.',android:'Android: open it in Chrome, tap the three dots, then Install app or Add to Home screen.',
  deleted:'Page deleted',pickDate:'Choose the date it was answered.',backStill:'Moved back to still praying',draftKept:'Kept as a draft. Tap Write to finish it.',draftGone:'Draft thrown away',unlisted:'Removed. The pages are still in your journal.',
- added:n=>`${n} added from the backup`,same:'Everything in that backup is already here',badFile:'That file is not a My Prayer Pages backup.',
+ added:n=>`${n} added from the backup`,same:'Everything in that backup is already here',badFile:'That file is not a Dear Father backup.',
  helper:'Bible helper',helperIntro:'Ask for a verse, the meaning of a passage, or help finding words to pray.',
  starts:['Which verses help when I am afraid?','What does the Bible say about forgiveness?','Explain Psalm 23 in simple words','Help me pray for someone who is sick'],
  askHint:'Ask your question',send:'Send',stop:'Stop',thinking:'Looking for an answer…',newTalk:'New conversation',
@@ -394,7 +394,7 @@ en:{
  askErr:{off:'The Bible helper is not turned on yet.',denied:'The helper needs your permission to answer. Reload the page to be asked again.',busy:'Too many questions right now. Please try again a little later.',refused:'The helper cannot answer that. Try asking in another way.',offline:'You need internet to ask a question. Your notebook still works without it.',failed:'The answer did not arrive. Please try again.'}
 },
 fr:{
- app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
+ app:'Cher Père',main:'Navigation',language:'Langue',settings:'Réglages',
  guide:['Nouveau : l’accueil propose Gratitude, pour les bénédictions de chaque jour.','Nouveau : touchez Prier pour, et voyez Ma vie : mariage, enfants, guérison et plus.','Nouveau : ouvrez une prière pour ajouter un verset ou un rappel.','Nouveau : touchez Regarder en arrière en bas de l’accueil.','Nouveau : dans Réglages, choisissez une couleur, ou verrouillez l’application avec un code.','Nouveau : touchez Écrire, puis À la main, pour écrire au stylet, au doigt ou à la souris.','Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
@@ -427,7 +427,7 @@ fr:{
  greet:['Bonjour','Bonjour','Bonsoir'],sampleName:'Esther',addName:'Ajouter votre prénom',yourName:'Votre prénom',nameNote:'L’accueil vous salue par votre prénom. Il reste sur ce téléphone. Laissez vide pour ne pas en mettre.',
  acc:{title:'Votre compte',short:'Enregistrez vos pages en ligne, pour les retrouver si vous perdez ou changez votre téléphone.',open:'Créer un compte ou se connecter',manage:'Ouvrir votre compte',
   why:'Ne perdez jamais vos prières',whyText:'Avec un compte, vos pages sont enregistrées en ligne et sur ce téléphone. Si vous perdez votre téléphone, connectez-vous sur le nouveau et elles reviennent. Pas de mot de passe : nous vous envoyons un code par e-mail.',
-  email:'Votre e-mail',agree:'J’ai 16 ans ou plus, et j’accepte que Mes pages de prière enregistre mes pages en ligne, y compris ce qu’elles disent de ma foi.',privacy:'Ce que nous gardons, et qui peut le voir',send:'M’envoyer un code',wait:'Un instant…',demo0:'Ceci est un aperçu. Rien n’est envoyé ni enregistré en ligne. Vous pouvez écrire n’importe quel e-mail.',demo:'Aperçu : aucun e-mail n’est envoyé. Écrivez 123456.',
+  email:'Votre e-mail',agree:'J’ai 16 ans ou plus, et j’accepte que l’application Cher Père enregistre mes pages en ligne, y compris ce qu’elles disent de ma foi.',privacy:'Ce que nous gardons, et qui peut le voir',send:'M’envoyer un code',wait:'Un instant…',demo0:'Ceci est un aperçu. Rien n’est envoyé ni enregistré en ligne. Vous pouvez écrire n’importe quel e-mail.',demo:'Aperçu : aucun e-mail n’est envoyé. Écrivez 123456.',
   adds:n=>`Ce téléphone contient ${n}. Tout sera ajouté à votre compte.`,adds0:'Vous avez déjà un compte ? Utilisez le même e-mail et vos pages reviendront.',
   badEmail:'Vérifiez votre adresse e-mail.',mustAgree:'Cochez d’abord la case pour accepter.',soon:n=>`Attendez ${n} secondes avant de demander un autre code.`,sent:'Nouveau code envoyé',
   codeTitle:'Regardez vos e-mails',codeText:e=>`Nous avons envoyé un code à ${e}. Cela peut prendre une minute. Regardez aussi dans les indésirables.`,code:'Votre code',signIn:'Se connecter',resend:'Envoyer un nouveau code',other:'Utiliser un autre e-mail',badCode:'Ce code n’a pas marché. Vérifiez-le, ou demandez-en un nouveau.',
@@ -465,7 +465,7 @@ fr:{
  safe:'Protégez votre carnet',safeText:'Vos pages sont gardées seulement sur ce téléphone. Si vous le perdez, vous perdez vos pages. Enregistrez souvent une sauvegarde dans un endroit sûr.',backup:'Enregistrer une sauvegarde',restore:'Ouvrir une sauvegarde',
  homeScreen:'Ajouter à l’écran d’accueil',ios:'iPhone : ouvrez cette page dans Safari, touchez Partager, puis Sur l’écran d’accueil.',android:'Android : ouvrez-la dans Chrome, touchez les trois points, puis Installer l’application ou Ajouter à l’écran d’accueil.',
  deleted:'Page supprimée',pickDate:'Choisissez la date de la réponse.',backStill:'Remise dans les prières en cours',draftKept:'Brouillon gardé. Touchez Écrire pour le finir.',draftGone:'Brouillon jeté',unlisted:'Retiré. Les pages restent dans votre journal.',
- added:n=>`${n} ajoutée(s) depuis la sauvegarde`,same:'Tout le contenu de cette sauvegarde est déjà ici',badFile:'Ce fichier n’est pas une sauvegarde de Mes pages de prière.',
+ added:n=>`${n} ajoutée(s) depuis la sauvegarde`,same:'Tout le contenu de cette sauvegarde est déjà ici',badFile:'Ce fichier n’est pas une sauvegarde de l’application Cher Père.',
  helper:'Aide biblique',helperIntro:'Demandez un verset, le sens d’un passage, ou de l’aide pour trouver les mots d’une prière.',
  starts:['Quels versets lire quand j’ai peur ?','Que dit la Bible sur le pardon ?','Expliquez le Psaume 23 avec des mots simples','Aidez-moi à prier pour une personne malade'],
  askHint:'Posez votre question',send:'Envoyer',stop:'Arrêter',thinking:'Je cherche une réponse…',newTalk:'Nouvelle conversation',
@@ -475,7 +475,7 @@ fr:{
  askErr:{off:'L’aide biblique n’est pas encore activée.',denied:'L’aide a besoin de votre accord pour répondre. Rechargez la page pour choisir de nouveau.',busy:'Trop de questions en ce moment. Réessayez un peu plus tard.',refused:'L’aide ne peut pas répondre à cela. Essayez de poser la question autrement.',offline:'Il faut internet pour poser une question. Votre carnet marche sans connexion.',failed:'La réponse n’est pas arrivée. Veuillez réessayer.'}
 },
 ht:{
- app:'Paj lapriyè mwen yo',main:'Navigasyon',language:'Lang',settings:'Reglaj',
+ app:'Papa Bondye',main:'Navigasyon',language:'Lang',settings:'Reglaj',
  guide:['Nouvo: akèy la gen Rekonesans, pou benediksyon chak jou.','Nouvo: touche Priye pou, pou wè Lavi mwen: maryaj, timoun, gerizon ak lòt ankò.','Nouvo: ouvri yon lapriyè pou ajoute yon vèsè oswa yon rapèl.','Nouvo: touche Gade chemen ou fè a, anba nèt sou akèy la.','Nouvo: nan Reglaj, chwazi yon koulè, oswa mete yon kòd sou aplikasyon an.','Nouvo: touche Ekri, epi Ekri alamen, pou ekri ak yon plim, dwèt ou oswa sourit la.','Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Priye pou, pou wè branch oliv ou ak kategori ou yo.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
  guideNote:'Sa a se yon apèsi. Moun yo ak lapriyè yo envante. Vèsè yo soti nan Bib La (1985).',
  tabs:{home:'Akèy',journal:'Jounal',write:'Ekri',people:'Priye pou',ask:'Kesyon'},
@@ -508,7 +508,7 @@ ht:{
  greet:['Bonjou','Bonswa','Bonswa'],sampleName:'Estè',addName:'Ajoute non ou',yourName:'Non ou',nameNote:'Akèy la salye ou ak non ou. Li rete sou telefòn sa a. Kite l vid si ou pa vle mete non.',
  acc:{title:'Kont ou',short:'Anrejistre paj ou yo sou entènèt, pou ou ka jwenn yo ankò si ou pèdi telefòn ou oswa si ou chanje l.',open:'Kreye yon kont oswa konekte',manage:'Ouvri kont ou',
   why:'Pa janm pèdi lapriyè ou yo',whyText:'Ak yon kont, paj ou yo anrejistre sou entènèt ansanm ak sou telefòn sa a. Si ou pèdi telefòn ou, konekte sou nouvo a epi y ap tounen. Pa gen modpas: n ap voye yon kòd ba ou pa imèl.',
-  email:'Imèl ou',agree:'Mwen gen 16 an oswa plis, epi mwen dakò pou Paj lapriyè mwen yo anrejistre paj mwen yo sou entènèt, ansanm ak sa yo di sou lafwa mwen.',privacy:'Sa nou kenbe, ak kiyès ki ka wè l',send:'Voye yon kòd ban mwen',wait:'Tann yon ti moman…',demo0:'Sa a se yon apèsi sèlman. Anyen pa voye ni anrejistre sou entènèt. Ou ka ekri nenpòt imèl.',demo:'Apèsi: nou pa voye imèl. Ekri 123456.',
+  email:'Imèl ou',agree:'Mwen gen 16 an oswa plis, epi mwen dakò pou aplikasyon Papa Bondye a anrejistre paj mwen yo sou entènèt, ansanm ak sa yo di sou lafwa mwen.',privacy:'Sa nou kenbe, ak kiyès ki ka wè l',send:'Voye yon kòd ban mwen',wait:'Tann yon ti moman…',demo0:'Sa a se yon apèsi sèlman. Anyen pa voye ni anrejistre sou entènèt. Ou ka ekri nenpòt imèl.',demo:'Apèsi: nou pa voye imèl. Ekri 123456.',
   adds:n=>`Gen ${n} sou telefòn sa a. Tout ap ajoute nan kont ou.`,adds0:'Ou gen yon kont deja? Sèvi ak menm imèl la epi paj ou yo ap tounen.',
   badEmail:'Verifye adrès imèl ou.',mustAgree:'Tanpri koche ti bwat la anvan pou di ou dakò.',soon:n=>`Tann ${n} segonn anvan ou mande yon lòt kòd.`,sent:'Nou voye yon nouvo kòd',
   codeTitle:'Gade imèl ou',codeText:e=>`Nou voye yon kòd bay ${e}. Sa ka pran yon minit. Gade nan katab spam lan tou.`,code:'Kòd ou',signIn:'Konekte',resend:'Voye yon nouvo kòd',other:'Sèvi ak yon lòt imèl',badCode:'Kòd sa a pa mache. Verifye l, oswa mande yon nouvo.',
@@ -546,7 +546,7 @@ ht:{
  safe:'Pwoteje kaye ou',safeText:'Paj ou yo rete sèlman sou telefòn sa a. Si ou pèdi telefòn nan, ou pèdi paj yo. Sere yon kopi souvan, yon kote ou fè konfyans.',backup:'Sere yon kopi',restore:'Ouvri yon kopi',
  homeScreen:'Mete l sou ekran telefòn ou',ios:'iPhone: ouvri paj sa a nan Safari, touche Share (Partager), epi Add to Home Screen (Sur l’écran d’accueil).',android:'Android: ouvri l nan Chrome, touche twa ti pwen yo, epi Install app (Installer l’application) oswa Add to Home screen (Ajouter à l’écran d’accueil).',
  deleted:'Paj la efase',pickDate:'Chwazi dat Bondye te reponn lan.',backStill:'Li tounen nan lapriyè k ap kontinye yo',draftKept:'Nou kenbe bouyon an. Touche Ekri pou fini l.',draftGone:'Bouyon an jete',unlisted:'Li retire. Paj yo toujou nan jounal ou.',
- added:n=>`${n} ajoute apati kopi a`,same:'Tout sa ki nan kopi sa a isit la deja',badFile:'Fichye sa a se pa yon kopi Paj lapriyè mwen yo.',
+ added:n=>`${n} ajoute apati kopi a`,same:'Tout sa ki nan kopi sa a isit la deja',badFile:'Fichye sa a se pa yon kopi aplikasyon Papa Bondye a.',
  helper:'Asistan Bib la',helperIntro:'Mande yon vèsè, sans yon pasaj, oswa èd pou jwenn mo pou priye.',
  starts:['Ki vèsè ki ka ede m lè mwen pè?','Kisa Bib la di sou padon?','Eksplike Sòm 23 ak mo senp','Ede m priye pou yon moun ki malad'],
  askHint:'Poze kesyon ou',send:'Voye',stop:'Kanpe',thinking:'M ap chèche yon repons…',newTalk:'Nouvo konvèsasyon',
@@ -958,7 +958,7 @@ ${CLOUD?`<h2>${T.acc.title}</h2>${signedIn()?`<p>${T.acc.as} <b style="overflow-
 ${lockHTML()}
 ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type="button" data-act="wipe">${sure?T.wipeSure:T.wipe}</button>${db.entries.some(e=>e.id==='e0')?'':`<button class="btn line" type="button" data-act="samples">${T.samples}</button>`}`
 :`<h2>${T.safe}</h2><p>${signedIn()?T.acc.safeText:T.safeText}</p><button class="btn" type="button" data-act="backup">${T.backup}</button><button class="btn line" type="button" data-act="restore">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden>
-<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}<p class="tag foot">${T.tagline}</p></div>`};
+<h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}<div class="foot"><p class="name">${T.app}</p><p class="tag">${T.tagline}</p></div></div>`};
 
 /* ---------- handwriting ---------- */
 /* A handwritten page is one short text kept apart from the notebook (in IndexedDB, which has room for thousands), under an
@@ -1340,7 +1340,7 @@ const stamps=r=>{const a=new Date(`${r.date}T${r.time}:00`),b=new Date(+a+6e5),f
 const googleLink=e=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(callIt(e))}&dates=${stamps(e.remind).join('/')}${RULE[e.remind.every]?`&recur=RRULE:${RULE[e.remind.every]}`:''}`;
 function icsOf(e){
   const[a,b]=stamps(e.remind),t=callIt(e).replace(/([\\;,])/g,'\\$1').replace(/\n/g,' ').slice(0,60);
-  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My Prayer Pages//EN','BEGIN:VEVENT',`UID:${e.id}@prayer-pages`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${a}`,`DTEND:${b}`,...(RULE[e.remind.every]?[`RRULE:${RULE[e.remind.every]}`]:[]),`SUMMARY:${t}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${t}`,'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dear Father//EN','BEGIN:VEVENT',`UID:${e.id}@prayer-pages`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${a}`,`DTEND:${b}`,...(RULE[e.remind.every]?[`RRULE:${RULE[e.remind.every]}`]:[]),`SUMMARY:${t}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${t}`,'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
 }
 const remindHTML=e=>{const R=T.remind,r=e.remind;
   if(panel==='remind'){const v=r||{every:'day',date:today(),time:'07:00'};return`<section class="answer"><h3>${R.title}</h3><label for="r-every">${R.how}</label><select id="r-every">${Object.entries(R.every).map(([k,n])=>`<option value="${k}" ${v.every===k?'selected':''}>${n}</option>`).join('')}</select><label for="r-date">${R.day}</label><input id="r-date" type="date" value="${v.date}"><label for="r-time">${R.time}</label><input id="r-time" type="time" value="${v.time}"><p class="err" id="r-err" role="alert"></p><button class="btn" type="button" data-act="saveremind">${R.save}</button></section>`}
@@ -1550,7 +1550,7 @@ const A={back,
   wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();save();put(DRAFT,null);putLock(null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
-    const name=`${{fr:'mes-pages-de-priere',ht:'paj-lapriye-mwen-yo'}[lang]||'my-prayer-pages'}-${today()}.json`,ink={};for(const id of inkIds()){const v=await inkGet(id);if(v)ink[id]=v}
+    const name=`dear-father-${today()}.json`,ink={};for(const id of inkIds()){const v=await inkGet(id);if(v)ink[id]=v}
     const f=new File([JSON.stringify(inkIds().length?{...db,ink}:db,null,1)],name,{type:'application/json'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
