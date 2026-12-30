@@ -12,7 +12,7 @@ create table if not exists public.people (
 
 create table if not exists public.pages (
   user_id uuid not null references public.people (user_id) on delete cascade,
-  kind text not null check (kind in ('c', 's', 'e')),   -- category, person or project, page
+  kind text not null check (kind in ('c', 's', 'e', 'i')),   -- category, person or project, page, handwriting of a page
   id text not null check (id ~ '^[A-Za-z0-9]{1,40}$'),
   rev bigint not null,
   data jsonb,                          -- empty once deleted: the words are gone, only the id stays
@@ -41,7 +41,7 @@ create or replace function public.sync(since bigint, changes jsonb) returns json
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
-  r bigint; c jsonb; d jsonb; found_rows jsonb; n int; last bigint;
+  r bigint; c jsonb; d jsonb; found_rows jsonb; n int; all_n int; last bigint;
 begin
   if me is null then raise exception 'signin' using errcode = '42501'; end if;
   if jsonb_typeof(changes) is distinct from 'array' or jsonb_array_length(changes) > 200 then
@@ -71,12 +71,16 @@ begin
     update public.people p set rev = r where p.user_id = me;
   end if;
 
-  select coalesce(jsonb_agg(jsonb_build_object('k', q.kind, 'id', q.id, 'rev', q.rev, 'data', q.data) order by q.rev), '[]'::jsonb),
-         count(*), max(q.rev)
-    into found_rows, n, last
-    from (select p.kind, p.id, p.rev, p.data from public.pages p
-          where p.user_id = me and p.rev > since order by p.rev limit 300) q;
-  return jsonb_build_object('rows', found_rows, 'rev', coalesce(last, since), 'more', n = 300);
+  -- up to 300 at a time, and about one megabyte, so that slow phones can keep up
+  select coalesce(jsonb_agg(jsonb_build_object('k', q.kind, 'id', q.id, 'rev', q.rev, 'data', q.data) order by q.rev)
+           filter (where q.size <= 1000000 or q.nr = 1), '[]'::jsonb),
+         count(*) filter (where q.size <= 1000000 or q.nr = 1), count(*),
+         max(q.rev) filter (where q.size <= 1000000 or q.nr = 1)
+    into found_rows, n, all_n, last
+    from (select w.*, row_number() over (order by w.rev) nr, sum(coalesce(octet_length(w.data::text), 0)) over (order by w.rev) size
+          from (select p.kind, p.id, p.rev, p.data from public.pages p
+                where p.user_id = me and p.rev > since order by p.rev limit 300) w) q;
+  return jsonb_build_object('rows', found_rows, 'rev', coalesce(last, since), 'more', n < all_n or n = 300);
 end $$;
 
 -- Deletes the account and every page saved in it.

@@ -47,7 +47,7 @@ b,strong{font-weight:600}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 
 /* app shell */
-#app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;container-type:size;background:var(--wall);position:relative;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;container-type:size;background:var(--wall);position:relative;overflow:hidden}
 main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0}
 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;border-top:1px solid var(--thin);background:light-dark(#0000,#141414);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
 nav a{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);padding:4px 0;min-height:48px;border-radius:10px;white-space:nowrap}
@@ -113,6 +113,18 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}.links .txt{display:inline-flex;align-items:center}
 .btn.danger{background:#a3001a;color:#fff}.btn:disabled,.txt:disabled{opacity:.6}
 .para{margin:0 0 10px}.para a{text-decoration:underline}
+
+/* handwriting */
+.way{margin-top:14px}.way button{display:flex;align-items:center;justify-content:center;gap:7px}.way svg.i{width:20px;height:20px}
+.sheet,#paper{display:block;--ln:40px;background:repeating-linear-gradient(#0000 0 calc(var(--ln) - 1px),var(--line) calc(var(--ln) - 1px) var(--ln)) var(--page);border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.sheet{margin-top:18px;border-color:var(--thin)}.sheet canvas,#paper canvas{display:block}
+.sheet.small{height:64px;margin:4px 0;border:0;border-radius:6px}.leaf .sheet.small{height:150px}.sheet.gone{height:auto;padding:10px 14px;font-size:15px;color:var(--soft)}
+#paper{min-height:400px;cursor:crosshair;touch-action:pan-x pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:#0000}#paper.finger{touch-action:none}
+.inkbar{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:2;display:flex;align-items:center;gap:2px;background:var(--tint);border:1px solid var(--thin);border-radius:10px;padding:3px;margin-bottom:8px}
+.inkbar i{flex:1}.inkbar button{width:38px;height:44px;border-radius:8px;display:grid;place-items:center;flex:0 1 44px}
+.inkbar .dot::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0003}.inkbar .hi::before{border-radius:4px;height:14px;width:26px}
+.inkbar button[aria-pressed=true]{background:var(--page);box-shadow:inset 0 0 0 2px var(--link)}.inkbar button:disabled{opacity:.35}
+.fing{margin-top:10px}.fing small{display:block;font-size:14px;color:var(--soft)}
 
 /* settings button */
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px}
@@ -205,7 +217,7 @@ textarea{resize:vertical;line-height:1.6}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--tint);border-radius:10px;padding:4px;gap:4px}
 .looks button{display:grid;justify-items:center;align-content:center;gap:5px;padding:10px 2px}
 .seg button{min-height:46px;border-radius:7px;font-size:15px}
-@media(max-width:359px){.looks button{font-size:13px}}
+@media(max-width:359px){.looks button{font-size:13px}.way button{font-size:14px}}
 .kinds button{display:grid;justify-items:center;gap:6px;padding:10px 4px;line-height:1.2;}.kinds .art{width:44px;height:44px}.kinds button[aria-pressed=false]{--cg:#fff;--cr:#fff;--cv:#fff}.seg.kinds button[aria-pressed=true]{background:var(--page);color:var(--ink);box-shadow:inset 0 0 0 1px var(--thin)}
 .seg button[aria-pressed=true]{background:var(--cover);color:var(--on);font-weight:600}
 .err{color:light-dark(#6a0011,#ff9aa8);font-weight:600;margin-top:8px}
@@ -216,9 +228,24 @@ textarea{resize:vertical;line-height:1.6}
 #toast{position:absolute;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--page);border-radius:10px;padding:6px 8px 6px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;z-index:9}
 #toast button{min-height:44px;padding:0 14px;font-weight:600;text-decoration:underline}
 
+/* tablets and computers: the page fills the screen, the words keep a comfortable width */
+main,nav{--side:20px}
+@container(min-width:600px){
+main,nav{--side:max(28px,calc((100cqw - 720px)/2))}main:has(.kinds){--side:max(28px,calc((100cqw - 900px)/2))}
+.top{padding-left:var(--side);padding-right:var(--side)}.pad,.talk{padding-left:var(--side);padding-right:var(--side)}.send{padding-left:var(--side);padding-right:var(--side)}
+.bar{padding-left:max(10px,calc(var(--side) - 14px));padding-right:max(10px,calc(var(--side) - 14px))}
+nav{padding-left:max(6px,calc((100cqw - 640px)/2));padding-right:max(6px,calc((100cqw - 640px)/2))}
+.shelf{margin-left:calc(var(--side)*-1);margin-right:calc(var(--side)*-1);padding-left:var(--side);padding-right:var(--side)}
+.leaf{margin-left:var(--side);margin-right:var(--side)}
+.top.cover{--sw:min(100cqw,820px,84cqh);padding-bottom:calc(var(--sw)*.47)}
+.top.cover .scene{width:var(--sw);left:calc((100% - var(--sw))/2);height:calc(var(--sw)*.513);-webkit-mask-image:linear-gradient(#000 78%,#0000),linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask-image:linear-gradient(#000 78%,#0000),linear-gradient(90deg,#0000,#000 14% 86%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.inkbar button{flex-basis:52px}.inkbar .dot::before{width:26px;height:26px}
+#toast{left:max(16px,calc((100cqw - 560px)/2));right:max(16px,calc((100cqw - 560px)/2))}
+}
+
 /* preview: a phone beside a short guide */
 #guide{display:none}
-@media(min-width:640px){
+@media(min-width:640px) and (pointer:fine){
 .preview body{background:var(--ground)}
 .preview #stage{height:100%;display:grid;grid-template-columns:minmax(0,340px) auto;gap:clamp(24px,6vw,90px);align-items:center;justify-content:center;padding:20px 24px}
 .preview #guide{display:block}
@@ -258,7 +285,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'My Prayer Pages',main:'Main',language:'Language',settings:'Settings',
- guide:['New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: tap Write, then Write by hand, to use a pen, a finger or the mouse.','New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Praying for to see your olive branch and categories.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
  type:{prayer:'Prayer',verse:'Verse',word:'God shared'},
@@ -302,13 +329,14 @@ en:{
   safeText:'Your pages are saved online in your account. You can also save a backup file, somewhere you trust.'},
  priv:{title:'Your privacy',date:'Last changed December 30, 2026.',parts:o=>[
   ['Without an account',['Your pages stay on your phone. We never receive them and cannot see them.']],
-  ['With an account, we keep',['Your email address, your pages (prayers, verses, dates, marked words), the names of the people, projects and categories you add, and the date you agreed to this.','Your first name, your language and unfinished drafts stay on your phone.']],
+  ['With an account, we keep',['Your email address, your pages (prayers, verses, dates, marked words, handwriting), the names of the people, projects and categories you add, and the date you agreed to this.','Your first name, your language and unfinished drafts stay on your phone.']],
   ['Why',['Only to save your notebook and give it back to you. We do not sell it, show ads, or use it for anything else.','Your pages can show your faith, and sometimes someone’s health. The law gives this special protection, so we save them online only if you agree.']],
   ['Who can see your pages',['In the app, only you, after signing in with a code sent to your email. Anyone who can open your email could also sign in, so protect it well.',`The person who runs the app${o.name?` (${esc(o.name)})`:''} does not read your pages. But they could technically open the place where pages are kept, for example to repair a problem.`]],
   ['Companies that help us',['Supabase keeps the accounts and pages in the United States, even if you live in another country. Resend sends the emails with your code. GitHub puts the app online.','If you ask the Bible helper a question, that question goes to the AI company Anthropic. Your notebook does not.']],
   ['Praying for other people',['Write about others with care. A first name is often enough.']],
   ['How long',['We keep your pages until you delete them or your account. Safety copies can keep them for a few more days, then they are erased too.']],
   ['Your rights',['You can read and correct your pages in the app, take them with you with a backup file, and stop at any time by deleting your account, in Settings.',`Questions or requests: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(contact email to be added)'}. You can also complain to the privacy office where you live, if there is one: for example the Office of the Privacy Commissioner in Canada, or the Commission d’accès à l’information in Quebec.`]]]},
+ hand:{way:'How to write',type:'Type',write:'Write by hand',tools:'Pens',inks:{k:'Black pen',u:'Blue pen',r:'Red pen',y:'Yellow marker'},erase:'Eraser',redo:'Redo',page:'Handwritten page',finger:'Write with a finger',fingerNote:'Turn this off to scroll with your fingers and write only with a pen.',note:'Handwriting cannot be searched. Add a title to find this page easily later.',full:'This page is full. Save it, then start a new one.',missing:'This handwriting is not on this device yet. Open the app with internet, signed in to your account.'},
  look:'Light or dark',looks:{light:'Light',dark:'Dark',auto:'Automatic'},lookNote:'Automatic does the same as your phone.',
  size:'Reading size',sizes:{small:'Small',medium:'Medium',large:'Large'},
  about:'About this preview',aboutText:'The people and prayers here are made up so you can see a notebook in use. Please do not keep real prayers in this preview. They stay only in this browser and can be lost.',
@@ -327,7 +355,7 @@ en:{
 },
 fr:{
  app:'Mes pages de prière',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : touchez Écrire, puis À la main, pour écrire au stylet, au doigt ou à la souris.','Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Prier pour, et voyez votre rameau d’olivier et vos catégories.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
  type:{prayer:'Prière',verse:'Verset',word:'Parole reçue'},
@@ -371,13 +399,14 @@ fr:{
   safeText:'Vos pages sont enregistrées en ligne dans votre compte. Vous pouvez aussi enregistrer une sauvegarde, dans un endroit sûr.'},
  priv:{title:'Votre vie privée',date:'Dernière modification : 30 décembre 2026.',parts:o=>[
   ['Sans compte',['Vos pages restent sur votre téléphone. Nous ne les recevons jamais et ne pouvons pas les voir.']],
-  ['Avec un compte, nous gardons',['Votre adresse e-mail, vos pages (prières, versets, dates, mots surlignés), les noms des personnes, projets et catégories que vous ajoutez, et la date de votre accord.','Votre prénom, votre langue et vos brouillons restent sur votre téléphone.']],
+  ['Avec un compte, nous gardons',['Votre adresse e-mail, vos pages (prières, versets, dates, mots surlignés, écriture à la main), les noms des personnes, projets et catégories que vous ajoutez, et la date de votre accord.','Votre prénom, votre langue et vos brouillons restent sur votre téléphone.']],
   ['Pourquoi',['Seulement pour enregistrer votre carnet et vous le rendre. Nous ne le vendons pas, nous n’affichons pas de publicité et nous ne l’utilisons pour rien d’autre.','Vos pages peuvent montrer votre foi, et parfois la santé de quelqu’un. La loi protège spécialement ces informations. Nous les enregistrons donc en ligne seulement si vous êtes d’accord.']],
   ['Qui peut voir vos pages',['Dans l’application, vous seulement, après connexion avec un code envoyé à votre e-mail. Une personne qui peut ouvrir votre e-mail pourrait aussi se connecter, alors protégez-le bien.',`La personne qui gère l’application${o.name?` (${esc(o.name)})`:''} ne lit pas vos pages. Mais elle pourrait techniquement ouvrir l’endroit où elles sont gardées, par exemple pour réparer un problème.`]],
   ['Les entreprises qui nous aident',['Supabase garde les comptes et les pages aux États-Unis, même si vous vivez dans un autre pays. Resend envoie les e-mails avec votre code. GitHub met l’application en ligne.','Si vous posez une question à l’aide biblique, cette question est envoyée à Anthropic, une entreprise d’IA. Votre carnet ne l’est pas.']],
   ['Prier pour les autres',['Écrivez sur les autres avec délicatesse. Un prénom suffit souvent.']],
   ['Combien de temps',['Nous gardons vos pages jusqu’à ce que vous les supprimiez, ou que vous supprimiez votre compte. Des copies de sécurité peuvent les garder quelques jours de plus, puis elles sont effacées aussi.']],
   ['Vos droits',['Vous pouvez lire et corriger vos pages dans l’application, les emporter avec une sauvegarde, et arrêter à tout moment en supprimant votre compte, dans Réglages.',`Questions ou demandes : ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(e-mail de contact à ajouter)'}. Vous pouvez aussi vous plaindre auprès de l’organisme qui protège la vie privée là où vous vivez, s’il y en a un : par exemple le Commissariat à la protection de la vie privée au Canada, ou la Commission d’accès à l’information au Québec.`]]]},
+ hand:{way:'Comment écrire',type:'Clavier',write:'À la main',tools:'Stylos',inks:{k:'Stylo noir',u:'Stylo bleu',r:'Stylo rouge',y:'Surligneur jaune'},erase:'Gomme',redo:'Rétablir',page:'Page écrite à la main',finger:'Écrire avec le doigt',fingerNote:'Décochez pour faire défiler avec les doigts et écrire seulement au stylet.',note:'La recherche ne lit pas l’écriture à la main. Ajoutez un titre pour retrouver cette page facilement.',full:'Cette page est pleine. Gardez-la, puis commencez-en une autre.',missing:'Cette page écrite à la main n’est pas encore sur cet appareil. Ouvrez l’application avec internet, connecté à votre compte.'},
  look:'Clair ou sombre',looks:{light:'Clair',dark:'Sombre',auto:'Automatique'},lookNote:'Automatique suit le réglage de votre téléphone.',
  size:'Taille du texte',sizes:{small:'Petite',medium:'Moyenne',large:'Grande'},
  about:'À propos de cet aperçu',aboutText:'Les personnes et les prières sont inventées pour montrer un carnet déjà utilisé. N’y gardez pas de vraies prières. Elles restent seulement dans ce navigateur et peuvent être perdues.',
@@ -396,7 +425,7 @@ fr:{
 },
 ht:{
  app:'Paj lapriyè mwen yo',main:'Navigasyon',language:'Lang',settings:'Reglaj',
- guide:['Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Priye pou, pou wè branch oliv ou ak kategori ou yo.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
+ guide:['Nouvo: touche Ekri, epi Ekri alamen, pou ekri ak yon plim, dwèt ou oswa sourit la.','Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Priye pou, pou wè branch oliv ou ak kategori ou yo.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
  guideNote:'Sa a se yon apèsi. Moun yo ak lapriyè yo envante. Vèsè yo soti nan Bib La (1985).',
  tabs:{home:'Akèy',journal:'Jounal',write:'Ekri',people:'Priye pou',ask:'Kesyon'},
  type:{prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di'},
@@ -440,13 +469,14 @@ ht:{
   safeText:'Paj ou yo anrejistre sou entènèt nan kont ou. Ou ka sere yon kopi tou, yon kote ou fè konfyans.'},
  priv:{title:'Vi prive ou',date:'Dènye chanjman: 30 desanm 2026.',parts:o=>[
   ['San kont',['Paj ou yo rete sou telefòn ou. Nou pa janm resevwa yo epi nou pa ka wè yo.']],
-  ['Ak yon kont, nou kenbe',['Adrès imèl ou, paj ou yo (lapriyè, vèsè, dat, mo ki make), non moun, pwojè ak kategori ou ajoute, ak dat ou te di ou dakò.','Non ou, lang ou ak bouyon ou poko fini rete sou telefòn ou.']],
+  ['Ak yon kont, nou kenbe',['Adrès imèl ou, paj ou yo (lapriyè, vèsè, dat, mo ki make, sa ou ekri alamen), non moun, pwojè ak kategori ou ajoute, ak dat ou te di ou dakò.','Non ou, lang ou ak bouyon ou poko fini rete sou telefòn ou.']],
   ['Poukisa',['Se sèlman pou anrejistre kaye ou epi remèt ou li. Nou pa vann li, nou pa mete piblisite, epi nou pa sèvi ak li pou okenn lòt bagay.','Paj ou yo ka montre lafwa ou, e pafwa sante yon moun. Lalwa bay enfòmasyon sa yo yon pwoteksyon espesyal, kidonk n ap anrejistre yo sou entènèt sèlman si ou dakò.']],
   ['Kiyès ki ka wè paj ou yo',['Nan aplikasyon an, se ou menm sèlman, apre ou konekte ak yon kòd nou voye nan imèl ou. Yon moun ki ka ouvri imèl ou ta ka konekte tou, kidonk pwoteje l byen.',`Moun ki okipe aplikasyon an${o.name?` (${esc(o.name)})`:''} pa li paj ou yo. Men, teknikman, li ta ka ouvri kote paj yo sere a, pa egzanp pou ranje yon pwoblèm.`]],
   ['Konpayi ki ede nou',['Supabase kenbe kont yo ak paj yo Ozetazini, menm si w ap viv nan yon lòt peyi. Resend voye imèl ki gen kòd ou a. GitHub mete aplikasyon an sou entènèt.','Si ou poze asistan Bib la yon kesyon, kesyon sa a ale jwenn Anthropic, yon konpayi IA. Kaye ou pa ale.']],
   ['Priye pou lòt moun',['Ekri sou lòt moun ak respè. Souvan, premye non an sifi.']],
   ['Konbyen tan',['Nou kenbe paj ou yo jiskaske ou efase yo, oswa ou efase kont ou. Kopi sekirite yo ka kenbe yo kèk jou anplis, epi yo efase tou.']],
   ['Dwa ou',['Ou ka li epi korije paj ou yo nan aplikasyon an, pran yo ak ou nan yon kopi, epi sispann nenpòt lè si ou efase kont ou, nan Reglaj.',`Kesyon oswa demann: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(imèl kontak la ap vini)'}. Ou ka pote plent tou nan biwo ki pwoteje vi prive kote w ap viv la, si gen youn: pa egzanp Commissariat à la protection de la vie privée nan Kanada, oswa Commission d’accès à l’information nan Kebèk.`]]]},
+ hand:{way:'Kijan pou ekri',type:'Klavye',write:'Ekri alamen',tools:'Plim',inks:{k:'Plim nwa',u:'Plim ble',r:'Plim wouj',y:'Makè jòn'},erase:'Gòm',redo:'Refè',page:'Paj ki ekri alamen',finger:'Ekri ak dwèt ou',fingerNote:'Dekoche sa pou desann paj la ak dwèt ou epi ekri ak plim sèlman.',note:'Rechèch la pa ka li sa ki ekri alamen. Mete yon tit pou jwenn paj sa a fasil pita.',full:'Paj sa a plen. Sere l, epi kòmanse yon lòt.',missing:'Paj sa a ki ekri alamen poko sou aparèy sa a. Ouvri aplikasyon an ak entènèt, konekte nan kont ou.'},
  look:'Klè oswa fonse',looks:{light:'Klè',dark:'Fonse',auto:'Otomatik'},lookNote:'Otomatik fè menm jan ak telefòn ou.',
  size:'Gwosè lèt yo',sizes:{small:'Piti',medium:'Mwayen',large:'Gwo'},
  about:'Sou apèsi sa a',aboutText:'Moun yo ak lapriyè yo envante pou ou ka wè yon kaye k ap sèvi. Tanpri pa mete vrè lapriyè nan apèsi sa a. Yo rete sèlman nan navigatè sa a epi yo ka pèdi.',
@@ -526,7 +556,7 @@ function tidySubject(s){return s&&okId(s.id)&&s.name?{id:s.id,name:String(s.name
 function tidyEntry(e){return e&&okId(e.id)&&isDate(e.date)&&TYPE[e.type]?{id:e.id,type:e.type,date:e.date,title:String(e.title||''),text:String(e.text||''),ref:String(e.ref||''),
   subject:okId(e.subject)?e.subject:'',star:!!e.star,
   marks:Object.fromEntries(Object.entries(e.marks||{}).filter(([k,c])=>/^\d+$/.test(k)&&['y','p','b'].includes(c))),
-  answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}:null}
+  ink:okId(e.ink)?e.ink:'',answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}:null}
 function clean(o){ // accept only well-formed records, from storage or a backup file
   if(!o||!Array.isArray(o.entries)||!Array.isArray(o.subjects))throw Error('not a notebook');
   const cats=Array.isArray(o.cats)?o.cats.map(tidyCat).filter(Boolean):fresh().cats;
@@ -641,7 +671,7 @@ function moveMarks(oldText,newText,marks){ // keep marks on the same words after
 
 const metaLine=e=>[T.type[e.type],e.type==='verse'&&e.title&&e.ref?esc(e.ref):'',subj(e.subject)?esc(T.forWho(subj(e.subject).name)):''].filter(Boolean).join(' · ');
 const row=(e,year)=>`<li><a href="#entry-${e.id}"><span class="day"><b>${+e.date.slice(8)}</b>${esc(fmt(e.date,year?{month:'short',year:'numeric'}:{weekday:'short'}))}</span>
-<span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}<span class="snip">${esc(e.text)}</span><span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}${T.answered}</span>`:''}</span></span>${e.star?'<i class="r" role="img" aria-label="${T.important}"></i>':'<span></span>'}</a></li>`;
+<span>${headline(e)?`<strong>${esc(headline(e))}</strong>`:''}${e.text||!e.ink?`<span class="snip">${esc(e.text)}</span>`:inkHTML(e.ink,1)}<span class="meta" style="display:block">${metaLine(e)}${e.answered?` <span class="ok">${ic('check')}${T.answered}</span>`:''}</span></span>${e.star?'<i class="r" role="img" aria-label="${T.important}"></i>':'<span></span>'}</a></li>`;
 
 /* ---------- woodcuts: drawn for this app. .k cuts into the ink, .w is a line of ink, .c a cut line ---------- */
 const leafAt=(x,y,a,l=30,o=0)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" stroke-width="${Math.min(1.5,l*.045).toFixed(2)}"><path d="M0 0C${l*.25} ${-l*.3} ${l*.7} ${-l*.28} ${l} 0 ${l*.7} ${l*.28} ${l*.25} ${l*.3} 0 0z" ${o?'class="w" stroke-width="1.8"':''}/>${o?'':`<path class="c" d="M${l*.18} 0H${l*.86}M${l*.36} 0l${l*.12} ${-l*.12}M${l*.36} 0l${l*.12} ${l*.12}M${l*.58} 0l${l*.1} ${-l*.1}M${l*.58} 0l${l*.1} ${l*.1}"/>`}</g>`;
@@ -706,7 +736,7 @@ V.home=()=>{
     .map(x=>({...x,first:x.l.reduce((a,b)=>a.date<b.date?a:b)})).sort((a,b)=>a.first.date.localeCompare(b.first.date));
   const a=e&&ago(e.date),me=myName();
   return`<header class="top cover"><div class="tools"><span>${esc(cap(fmt(today(),{weekday:'long',day:'numeric',month:'long'})))}</span><a href="#more">${ic('gear')}${T.settings}</a></div><h1>${greeting()}${me?`,<span class="me-name">${esc(me)}</span>`:''}</h1>${!me&&!pref().seen?`<a class="txt addname" href="#more">${T.addName}</a>`:''}${scene()}</header>
-${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(cap(a))}, ${esc(T.you(e.type,s?.name))}</h2><div class="ruled"><div class="clip">${wordsHTML(e)}</div></div><p class="meta">${e.answered?`<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>`:esc(long(e.date))}</p></a>`
+${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(cap(a))}, ${esc(T.you(e.type,s?.name))}</h2>${e.text||!e.ink?`<div class="ruled"><div class="clip">${wordsHTML(e)}</div></div>`:inkHTML(e.ink,1)}<p class="meta">${e.answered?`<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>`:esc(long(e.date))}</p></a>`
 :db.entries.length?`<a class="leaf" href="#write"><h2>${T.heart}</h2><p class="meta">${T.later}</p></a>`
 :`<a class="leaf" href="#write"><i class="rib"></i><h2>${T.first}</h2><div class="ruled">${T.vision}</div><p class="meta">${T.visionRef}</p><span class="btn">${T.firstBtn}</span></a>`}
 <div class="pad" style="padding-top:0"><div class="quick">${Object.keys(TYPE).map(t=>`<a href="#write" data-type="${t}"><span class="stamp">${art(t)}</span>${T.type[t]}</a>`).join('')}</div>
@@ -764,17 +794,17 @@ V.entry=id=>{
   return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button><span style="display:flex"><button type="button" data-act="star" aria-pressed="${e.star}" aria-label="${T.mark}">${ic('ribbon',e.star?'style="fill:var(--cr);stroke:var(--cr)"':'')}</button><a href="#edit-${id}" aria-label="${T.edit}">${ic('write')}</a><button type="button" data-act="del" aria-label="${T.del}">${ic('trash')}</button></span></div>
 <article class="pad entry"><p class="facts">${esc(cap(fmt(e.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})))}<br>${T.type[e.type]}${s?` ${T.forWho('')}<a href="#for-${s.id}">${esc(s.name)}</a>`:''}, ${esc(ago(e.date))}</p>
 ${headline(e)?`<h1>${esc(headline(e))}</h1>`:''}${e.type==='verse'&&e.title&&e.ref?`<p class="ref">${esc(e.ref)}</p>`:''}
-<div class="markers" role="group" aria-label="${T.markers}"><span>${T.markWords}</span>${Object.entries(T.pens).map(([c,n])=>`<button type="button" data-pen="${c}" style="--c:var(--${c})" aria-label="${n}" aria-pressed="${pen===c}"></button>`).join('')}</div>
+${e.text||!e.ink?`<div class="markers" role="group" aria-label="${T.markers}"><span>${T.markWords}</span>${Object.entries(T.pens).map(([c,n])=>`<button type="button" data-pen="${c}" style="--c:var(--${c})" aria-label="${n}" aria-pressed="${pen===c}"></button>`).join('')}</div>
 <p class="hint" ${pen?'':'hidden'}>${T.penHint}</p>
-<div id="words" class="${pen?'on':''}">${wordsHTML(e,!!pen)}</div>
+<div id="words" class="${pen?'on':''}">${wordsHTML(e,!!pen)}</div>`:''}${e.ink?inkHTML(e.ink):''}
 ${e.answered?`<section class="answer done">${art('sprig')}<h3>${esc(T.answeredOn(long(e.answered.date)))}</h3>${e.answered.note?`<p>${esc(e.answered.note)}</p>`:''}<button class="txt" type="button" data-act="answering">${T.change}</button> &nbsp; <button class="txt" type="button" data-act="unanswer">${T.notYet}</button></section>`:''}
 ${answering?`<section class="answer"><h3>${T.how}</h3><label for="a-date">${T.date}</label><input id="a-date" type="date" value="${e.answered?.date||today()}"><label for="a-note">${T.what}</label><textarea id="a-note" rows="4">${esc(e.answered?.note)}</textarea><p class="err" id="err" role="alert"></p><button class="btn" type="button" data-act="answer">${T.saveAnswer}</button></section>`
-:e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}${T.wasAnswered}</button>`:''}<button class="btn line" type="button" data-act="find">${ic('ask')}${T.findVerses}</button></article>`;
+:e.type==='prayer'&&!e.answered?`<button class="btn" type="button" data-act="answering">${ic('check')}${T.wasAnswered}</button>`:''}${e.text||e.ref?`<button class="btn line" type="button" data-act="find">${ic('ask')}${T.findVerses}</button>`:''}</article>`;
 };
 
 /* writing */
 let D=null; // the page being written
-const blank=()=>({id:'',type:'prayer',title:'',text:'',ref:'',subject:'',name:'',kind:'person',cat:'',date:'',star:false});
+const blank=()=>({id:'',type:'prayer',title:'',text:'',ref:'',subject:'',name:'',kind:'person',cat:'',date:'',star:false,ink:'',hand:pref().hand?1:0});
 const stored=()=>{try{return JSON.parse(read(DRAFT))}catch{return null}};
 const keep=()=>{if(D)put(DRAFT,JSON.stringify(D))};
 let preset=null;
@@ -782,12 +812,13 @@ function form(){
   return`<div class="bar"><button type="button" data-act="cancel">${T.close}</button><h1>${D.id?T.editPage:T.newPage}</h1><button type="button" class="save" data-act="save">${T.save}</button></div>
 <div class="pad" style="padding-top:16px"><div class="seg kinds" role="group" aria-label="${T.kindPage}">${Object.entries(T.type).map(([k,v])=>`<button type="button" data-kind="${k}" aria-pressed="${D.type===k}">${art(k)}${v}</button>`).join('')}</div>
 ${D.type==='verse'?`<label for="f-ref">${T.ref}</label><input id="f-ref" data-f="ref" value="${esc(D.ref)}" placeholder="${T.refHint}" autocomplete="off">`:''}
-<label for="f-text">${T.body[D.type]}</label><textarea id="f-text" data-f="text">${esc(D.text)}</textarea><p class="err" id="err" role="alert"></p>
+<div class="seg way" role="group" aria-label="${T.hand.way}"><button type="button" data-way="" aria-pressed="${!D.hand}">${T.hand.type}</button><button type="button" data-way="1" aria-pressed="${!!D.hand}">${ic('write')}${T.hand.write}</button></div>
+${D.hand?`<p class="lab">${T.body[D.type]}</p>${paperHTML()}`:`<label for="f-text">${T.body[D.type]}</label><textarea id="f-text" data-f="text">${esc(D.text)}</textarea><p class="err" id="err" role="alert"></p>`}
 <label for="f-subject">${T.who}</label><select id="f-subject" data-f="subject"><option value="">${T.noOneIn}</option>${['person','project'].map(k=>{const o=db.subjects.filter(s=>s.kind===k);return o.length?`<optgroup label="${k==='person'?T.people:T.projects}">${o.map(s=>`<option value="${s.id}" ${D.subject===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`:''}).join('')}<option value="+" ${D.subject==='+'?'selected':''}>${T.addNew}</option></select>
 ${D.subject==='+'?`<label for="f-name">${T.name}</label><input id="f-name" data-f="name" value="${esc(D.name)}" autocomplete="off"><div class="seg" role="group" aria-label="${T.addNew}" style="margin-top:10px">${[['person',T.person],['project',T.project]].map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${D.kind===k}">${v}</button>`).join('')}</div><label for="f-cat">${T.category}</label><select id="f-cat" data-f="cat">${catOptions(D.cat)}</select>`:''}
 <label for="f-date">${T.date}</label><input id="f-date" data-f="date" type="date" value="${esc(D.date||today())}"><p class="meta" style="margin-top:6px">${T.paper}</p>
 <label for="f-title">${T.title}</label><input id="f-title" data-f="title" value="${esc(D.title)}" autocomplete="off">
-${!D.id&&D.text.trim()?`<button class="txt" type="button" data-act="discard" style="margin-top:14px">${T.discard}</button>`:''}</div>`;
+${!D.id&&(D.text.trim()||D.ink)?`<button class="txt" type="button" data-act="discard" style="margin-top:14px">${T.discard}</button>`:''}</div>`;
 }
 V.write=()=>{
   const d=stored();D=d&&!d.id&&TYPE[d.type]?{...blank(),...d}:blank();
@@ -796,19 +827,28 @@ V.write=()=>{
 };
 V.edit=id=>{
   const e=entry(id);if(!e)return V.journal();const d=stored();
-  D=d&&d.id===id&&TYPE[d.type]?{...blank(),...d}:{...blank(),id,type:e.type,title:e.title,text:e.text,ref:e.ref,subject:e.subject,date:e.date,was:e.text};
+  D=d&&d.id===id&&TYPE[d.type]?{...blank(),...d}:{...blank(),id,type:e.type,title:e.title,text:e.text,ref:e.ref,subject:e.subject,date:e.date,was:e.text,ink:e.ink,wasInk:e.ink,hand:e.ink?1:0};
   return form();
 };
+let storing=false;
 function commit(){
-  if(!D.text.trim()&&!(D.type==='verse'&&D.ref.trim())){$('#err').textContent=T.empty;$('#f-text').focus();return}
+  if(storing)return;
+  if(!D.text.trim()&&!hasInk()&&!(D.type==='verse'&&D.ref.trim())){$('#err').textContent=T.empty;$('#f-text')?.focus();return}
+  if(D.ink!=='draft')return finish(D.ink);
+  if(!hasInk())return finish('');
+  // handwriting goes to its own place first; the page is saved only once it is there
+  storing=true;const d=D,id=uid();clearTimeout(inkT);inkT=0;
+  (async()=>{const v=sheet&&sheet.of===d?pack(sheet):await inkGet('draft');const none=unpack(v)?.s.length===0,ok=none||isInk(v)&&await inkPut(id,v);storing=false;if(D!==d)return;if(ok)finish(none?'':id);else toast(T.saveFail)})();
+}
+function finish(ink){
   const before=JSON.stringify(db);let subject=D.subject;
   if(subject==='+'){
     const name=D.name.trim(),same=db.subjects.find(s=>s.name.toLowerCase()===name.toLowerCase()&&s.kind===D.kind);
     if(!name)subject='';else if(same)subject=same.id;else{subject=uid();db.subjects.push({id:subject,name,kind:D.kind,cat:cat(D.cat)?D.cat:''})}
   }
   const old=D.id&&entry(D.id),text=D.text.replace(/\s+$/,'');
-  const e={...(old||{id:uid(),star:false,marks:{},answered:null}),type:D.type,title:D.title.trim(),text,ref:D.ref.trim(),subject,date:isDate(D.date)?D.date:(old?old.date:today()),updated:Date.now()};
-  if(old&&D.was!=null&&old.text!==D.was&&old.text!==text)db.entries.push({...old,id:uid()}); // changed on another phone meanwhile: keep both
+  const e={...(old||{id:uid(),star:false,marks:{},answered:null}),type:D.type,title:D.title.trim(),text,ref:D.ref.trim(),subject,ink,date:isDate(D.date)?D.date:(old?old.date:today()),updated:Date.now()};
+  if(old&&D.was!=null&&(old.text!==D.was&&old.text!==text||old.ink&&old.ink!==(D.wasInk??old.ink)))db.entries.push({...old,id:uid()}); // changed on another phone meanwhile: keep both
   if(old){e.marks=moveMarks(old.text,text,old.marks);db.entries[db.entries.indexOf(old)]=e}else db.entries.push(e);
   if(!save()){db=JSON.parse(before);return} // words stay in the form
   put(DRAFT,null);D=null;if(!PREVIEW)navigator.storage?.persist?.();
@@ -834,6 +874,149 @@ ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type
 :`<h2>${T.safe}</h2><p>${signedIn()?T.acc.safeText:T.safeText}</p><button class="btn" type="button" data-act="backup">${T.backup}</button><button class="btn line" type="button" data-act="restore">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden>
 <h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}</div>`};
 
+/* ---------- handwriting ---------- */
+/* A handwritten page is one short text kept apart from the notebook (in IndexedDB, which has room for thousands), under an
+   id the page points to in e.ink. It never changes once saved: a new version gets a new id. Lengths are in the CSS pixels
+   of the screen it was written on. Format: 1;width;height;stroke;stroke... and a stroke is its colour, then its points. */
+const LINE=40,INKMAX=300000,TALLEST=4000,INKS={k:['#111111','#f5f5f5'],u:['#1446b8','#8cc0ff'],r:['#b00020','#ff8a96'],y:['#ffe15a','#6b5a00']};
+let inkOpen=null;
+const inkDb=()=>inkOpen||=new Promise((ok,no)=>{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('ink');r.onsuccess=()=>{r.result.onclose=()=>inkOpen=null;ok(r.result)};r.onerror=r.onblocked=()=>no(r.error||Error('blocked'))}).catch(x=>{inkOpen=null;throw x});
+async function inkDo(mode,f,again=true){
+  try{const d=await inkDb();return await new Promise((ok,no)=>{const t=d.transaction('ink',mode),q=f(t.objectStore('ink'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})}
+  catch(x){if(!again||x?.name==='QuotaExceededError')throw x;inkOpen=null;return inkDo(mode,f,false)} // phones sometimes drop the connection
+}
+const inkGet=async id=>{let v;try{v=await inkDo('readonly',s=>s.get(id))}catch{}return typeof v==='string'?v:read(KEY+'-ink-'+id)};
+const inkPut=async(id,v)=>{try{await inkDo('readwrite',s=>s.put(v,id));return true}catch{return put(KEY+'-ink-'+id,v)}};
+const inkDel=async id=>{put(KEY+'-ink-'+id,null);try{await inkDo('readwrite',s=>s.delete(id))}catch{}};
+const inkKeys=async()=>{try{return await inkDo('readonly',s=>s.getAllKeys())}catch{return[]}};
+const inkIds=()=>[...new Set(db.entries.map(e=>e.ink).filter(Boolean))];
+
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const vlq=n=>{let v=n<0?-n*2+1:n*2,o='';do{const d=v%32;v=Math.floor(v/32);o+=B64[v?d+32:d]}while(v);return o};
+function pack(sh){
+  return['1',sh.w,sh.h,...sh.s.map(({t,p})=>{let x=0,y=0,f=0,o=t;for(const q of p){const a=Math.round(q[0]*3),b=Math.round(q[1]*3),c=Math.round(q[2]*15);o+=vlq(a-x)+vlq(b-y)+vlq(c-f);x=a;y=b;f=c}return o})].join(';');
+}
+function unpack(v){
+  const[ver,w,h,...l]=String(v||'').split(';');if(ver!=='1'||!(w>=100&&w<=3000)||!(h>=LINE&&h<=TALLEST*2))return null;
+  const s=[];
+  for(const o of l){const n=[];let v=0,m=1;for(let i=1;i<o.length;i++){const d=B64.indexOf(o[i]);if(d<0)return null;v+=(d%32)*m;m*=32;if(d<32){n.push(v%2?-(v-1)/2:v/2);v=0;m=1}}
+    let x=0,y=0,f=0;const p=[];for(let i=0;i+2<n.length;i+=3){x+=n[i];y+=n[i+1];f+=n[i+2];p.push([x/3,y/3,f/15])}if(INKS[o[0]]&&p.length)s.push({t:o[0],p})}
+  return{w:+w,h:+h,s};
+}
+const isInk=v=>typeof v==='string'&&v.length<=INKMAX*1.3&&!!unpack(v);
+function thin(p){ // fewer points, same line
+  if(p.length<3)return p;const keep=new Set([0,p.length-1]),todo=[[0,p.length-1]];
+  while(todo.length){const[a,b]=todo.pop(),[x,y]=p[a],dx=p[b][0]-x,dy=p[b][1]-y,L=Math.hypot(dx,dy);let far=.35,at=-1;
+    for(let i=a+1;i<b;i++){const ex=p[i][0]-x,ey=p[i][1]-y,d=Math.max(L?Math.abs(dx*ey-dy*ex)/L:Math.hypot(ex,ey),i-a>12?.36:0);if(d>far){far=d;at=i}}
+    if(at>0){keep.add(at);todo.push([a,at],[at,b])}}
+  return p.filter((_,i)=>keep.has(i));
+}
+const isDark=()=>{const m=pref().mode;return m==='dark'||m!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches};
+const wide=(t,f)=>t==='y'?18:1.1+f*2.6;
+function drawStroke(c,{t,p},from=0,open=false){ // open: still being drawn, so stop halfway to the last point; markers go under the words that are already there
+  c.globalCompositeOperation=t==='y'?'destination-over':'source-over';c.strokeStyle=c.fillStyle=INKS[t][+isDark()];c.lineCap=c.lineJoin='round';
+  if(p.length===1){c.beginPath();c.arc(p[0][0],p[0][1],wide(t,p[0][2])/2+.3,0,7);c.fill();return}
+  const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  for(let i=Math.max(1,from);i<p.length;i++){const a=p[i-1],b=p[i],s=i>1?mid(p[i-2],a):a,e=i===p.length-1&&!open?b:mid(a,b);
+    c.beginPath();c.lineWidth=wide(t,(a[2]+b[2])/2);c.moveTo(...s);c.quadraticCurveTo(a[0],a[1],...e);c.stroke()}
+}
+function fit(cv,w,h,k){ // sharp on every screen, and never bigger than an iPad allows
+  const r=Math.min(devicePixelRatio||1,2,Math.sqrt(15e6/(w*k*h*k)));cv.width=Math.ceil(w*k*r);cv.height=Math.ceil(h*k*r);cv.style.width=w*k+'px';cv.style.height=h*k+'px';
+  const c=cv.getContext('2d');c.setTransform(k*r,0,0,k*r,0,0);return c;
+}
+
+/* showing it: whole on its own page, the first lines elsewhere */
+const inkSeen=new Map();
+const inkHTML=(id,small)=>`<span class="sheet${small?' small':''}" data-ink="${id}" role="img" aria-label="${T.hand.page}"></span>`;
+async function showInk(box){
+  const id=box.dataset.ink,small=box.classList.contains('small');let sh=inkSeen.get(id);
+  if(!sh){sh=unpack(await inkGet(id));if(!sh){box.textContent=T.hand.missing;box.classList.add('gone');return}inkSeen.set(id,sh);if(inkSeen.size>40)inkSeen.delete(inkSeen.keys().next().value)}
+  const W=box.clientWidth;if(!box.isConnected||!W)return;
+  let top=Infinity,end=0;for(const{p}of sh.s)for(const q of p){top=Math.min(top,q[1]);end=Math.max(end,q[1])}
+  const cv=document.createElement('canvas'),k=small?Math.max(.42,Math.min(.7,W/sh.w)):Math.min(1.25,W/sh.w),y=small?Math.max(0,Math.floor((top-6)/LINE)*LINE):0,h=small?box.clientHeight/k:Math.min(sh.h,(Math.floor(end/LINE)+2)*LINE);
+  const c=fit(cv,small?W/k:sh.w,h,k);c.translate(0,-y);for(const s of sh.s)if(s.t!=='y')drawStroke(c,s);for(const s of sh.s)if(s.t==='y')drawStroke(c,s);
+  box.style.setProperty('--ln',LINE*k+'px');box.replaceChildren(cv);
+}
+const inkEye='IntersectionObserver'in window?new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){inkEye.unobserve(x.target);showInk(x.target)}},{rootMargin:'200px'}):null;
+const showInks=()=>{for(const b of main.querySelectorAll('[data-ink]'))inkEye?inkEye.observe(b):showInk(b)};
+
+/* writing it */
+let sheet=null,S=null,tool='k',past=[],next=[],inkT=0; // S: the line being drawn
+const fingerOn=()=>pref().finger??!pref().pen;
+const hasInk=()=>!!(sheet?sheet.s.length:D?.ink);
+const PENI={erase:'<path d="m8 19-4-4 9.500-9.500 6 6L12 19zM9 10l6 6M12 19h8"/>',undo:'<path d="M9 6 4 11l5 5M4 11h9a6 6 0 0 1 6 6v1"/>',redo:'<path d="m15 6 5 5-5 5M20 11h-9a6 6 0 0 0-6 6v1"/>'};
+Object.assign(P,PENI);
+const paperHTML=()=>`<div class="inkbar" role="toolbar" aria-label="${T.hand.tools}">${['k','u','r','y'].map(t=>`<button type="button" data-tool="${t}" class="dot${t==='y'?' hi':''}" style="--c:light-dark(${INKS[t]})" aria-label="${T.hand.inks[t]}" aria-pressed="${tool===t}"></button>`).join('')}<button type="button" data-tool="e" aria-label="${T.hand.erase}" aria-pressed="${tool==='e'}">${ic('erase')}</button><i></i><button type="button" data-act="inkundo" aria-label="${T.undo}">${ic('undo')}</button><button type="button" data-act="inkredo" aria-label="${T.hand.redo}">${ic('redo')}</button></div>
+<div id="paper" class="${fingerOn()?'finger':''}" role="img" aria-label="${T.hand.page}"><canvas></canvas></div><p class="err" id="err" role="alert"></p>
+<label class="agree fing"><input type="checkbox" id="ink-finger" ${fingerOn()?'checked':''}><span>${T.hand.finger}<small>${T.hand.fingerNote}</small></span></label><p class="meta">${T.hand.note}</p>`;
+let ctx=null,K=1;
+function drawSheet(){
+  const box=$('#paper');if(!box||!sheet)return;const W=box.clientWidth;if(!W)return;
+  if(!sheet.s.length&&!past.length)sheet.w=W;
+  K=Math.min(1.25,W/sheet.w);ctx=fit(box.firstElementChild,sheet.w,sheet.h,K);box.style.setProperty('--ln',LINE*K+'px');
+  for(const s of sheet.s)if(s.t!=='y')drawStroke(ctx,s);for(const s of sheet.s)if(s.t==='y')drawStroke(ctx,s);
+  $('[data-act=inkundo]').disabled=!past.length;$('[data-act=inkredo]').disabled=!next.length;
+}
+const inkSize=new ResizeObserver(()=>{if(!S&&$('#paper')?.clientWidth!==inkSize.w){inkSize.w=$('#paper')?.clientWidth;drawSheet()}});
+async function mountPaper(){
+  inkSize.disconnect();const box=$('#paper');if(!box)return;
+  if(!sheet||sheet.of!==D){
+    const d=D,v=d.ink?unpack(await inkGet(d.ink)):null;if(D!==d||!$('#paper'))return;
+    if(d.ink&&!v){$('#err').textContent=T.hand.missing;return} // never let an empty sheet replace writing that did not open
+    sheet=v||{w:0,h:LINE*Math.max(10,Math.floor((main.clientHeight-230)/LINE)),s:[]};sheet.of=d;past=[];next=[];
+  }
+  const el=$('#paper');inkSize.w=el.clientWidth;drawSheet();inkSize.observe(el);
+  // a pen or a writing finger must not scroll the page; other fingers may
+  const hold=ev=>{const t=ev.changedTouches[0];if(S||t?.touchType==='stylus'||fingerOn()&&ev.touches.length===1)ev.preventDefault()};
+  el.addEventListener('touchstart',hold,{passive:false});el.addEventListener('touchmove',ev=>{if(S)ev.preventDefault()},{passive:false});
+}
+const keepInk=()=>{D.ink='draft';keep();clearTimeout(inkT);inkT=setTimeout(flushInk,400)};
+const flushInk=()=>{if(!inkT)return;clearTimeout(inkT);inkT=0;if(sheet&&D&&sheet.of===D)return inkPut('draft',pack(sheet))};
+addEventListener('pagehide',()=>flushInk());
+function inkStep(s){past.push(sheet.s);if(past.length>100)past.shift();next=[];sheet.s=s}
+const spot=ev=>{const r=$('#paper canvas').getBoundingClientRect();return[Math.max(0,Math.min(sheet.w,(ev.clientX-r.left)/K)),Math.max(0,Math.min(sheet.h,(ev.clientY-r.top)/K)),ev.pointerType==='pen'&&ev.pressure?ev.pressure:.45]};
+function rub(q){ // the eraser takes whole lines away
+  const near=(p,w)=>p.some((a,i)=>{const b=p[i+1]||a,dx=b[0]-a[0],dy=b[1]-a[1],n=dx*dx+dy*dy,u=n?Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/n)):0;return Math.hypot(a[0]+u*dx-q[0],a[1]+u*dy-q[1])<w});
+  const left=sheet.s.filter(s=>!near(s.p,s.t==='y'?12:9/K));if(left.length===sheet.s.length)return;
+  if(!S.did){S.did=true;inkStep(left)}else sheet.s=left;drawSheet();
+}
+main.addEventListener('pointerdown',ev=>{
+  if(!sheet||sheet.of!==D||!ev.target.closest('#paper'))return;const pen=ev.pointerType==='pen';
+  if(pen&&!pref().pen){setPref('pen',1);const f=fingerOn();$('#ink-finger').checked=f;$('#paper').classList.toggle('finger',f)}
+  if(ev.pointerType==='touch'&&(!fingerOn()||S)){if(S?.kind==='touch'){S=null;drawSheet()}return} // a resting hand, or a second finger
+  if(ev.pointerType==='mouse'&&ev.button)return;
+  if(S&&!pen)return;if(S)drawSheet();
+  if(sheet.s.reduce((n,x)=>n+x.p.length*5,0)>INKMAX){toast(T.hand.full);return}
+  S={id:ev.pointerId,kind:ev.pointerType,rub:tool==='e'||ev.button===5||(ev.buttons&32)>0,t:tool,p:[spot(ev)]};
+  try{$('#paper').setPointerCapture(ev.pointerId)}catch{}
+  if(S.rub)rub(S.p[0]);ev.preventDefault();
+});
+addEventListener('pointermove',ev=>{
+  if(!S||ev.pointerId!==S.id)return;const from=S.p.length,more=ev.getCoalescedEvents?.()||[];
+  for(const x of more.length?more:[ev]){const q=spot(x);if(S.rub){rub(q);continue}const l=S.p.at(-1);if(Math.hypot(q[0]-l[0],q[1]-l[1])>=1)S.p.push(q)}
+  if(!S.rub&&S.p.length>from)drawStroke(ctx,S,from,true);
+});
+function endInk(ev,ok){
+  if(!S||ev.pointerId!==S.id)return;const s=S;S=null;
+  if(s.rub){if(s.did)keepInk();drawSheet();return}
+  if(!ok){drawSheet();return}
+  inkStep([...sheet.s,{t:s.t,p:thin(s.p)}]);const[a,z]=s.p.slice(-2);drawStroke(ctx,{t:s.t,p:z?[[(a[0]+z[0])/2,(a[1]+z[1])/2,a[2]],z]:s.p}); // the last half step
+  const low=Math.max(...s.p.map(q=>q[1]));if(low>sheet.h-LINE*2&&sheet.h<TALLEST)sheet.h+=LINE*6; // more paper as you reach the bottom
+  if($('#paper canvas').clientHeight<Math.floor(sheet.h*K))drawSheet();else{$('[data-act=inkundo]').disabled=false;$('[data-act=inkredo]').disabled=true}
+  keepInk();
+}
+addEventListener('pointerup',ev=>endInk(ev,true));addEventListener('pointercancel',ev=>endInk(ev,S?.kind==='pen'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{drawSheet();showInks()});
+
+/* writing no page points to any more, kept one more day for Undo; and writing this device has lost but the account still has */
+async function tidyInk(){
+  const on=new Set(inkIds()),keys=await inkKeys();
+  if(signedIn()&&keys){const have=new Set(keys),st=jread(SYNC);if(st&&st.rev&&[...on].some(id=>!have.has(id)&&!read(KEY+'-ink-'+id)&&st.base['i'+id]?.[1])){st.rev=0;put(SYNC,JSON.stringify(st));later(200)}}
+  let hurt=broken;try{hurt=hurt||Object.keys(localStorage).some(k=>k.startsWith(KEY+'-damaged-'))}catch{hurt=true}
+  if(hurt||!db.entries.length)return;const old=(Date.now()-864e5).toString(36);
+  for(const k of keys)if(k!=='draft'&&!on.has(k)&&k.slice(0,8)<old)await inkDel(k);
+}
+
 /* ---------- account: a copy of the pages online ---------- */
 const POLICY='2026-12-30'; // the version of the privacy page people agree to
 const SIGNED=KEY+'-account',SYNC=KEY+'-sync';
@@ -844,7 +1027,7 @@ const form0=()=>({step:'email',email:me?.email||'',agree:false,busy:false,err:''
 let ac=form0();
 const signedIn=()=>!!me&&!me.out;
 async function http(path,body,token){
-  let r;try{r=await fetch(CLOUD.url+path,{method:'POST',headers:{apikey:CLOUD.key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})}
+  let r;try{r=await fetch(CLOUD.url+path,{method:'POST',headers:{apikey:CLOUD.key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(60000)})}
   catch{throw Object.assign(Error('offline'),{why:'offline'})}
   const j=await r.json().catch(()=>null);
   if(!r.ok)throw Object.assign(Error('failed'),{status:r.status,why:r.status===429?'busy':j?.message==='consent'?'consent':'failed',code:j?.error_code||''});
@@ -870,6 +1053,7 @@ async function rpc(name,args){
 
 /* Each category (c), person or project (s) and page (e) is saved on its own. SYNC remembers what the online copy
    held at the last visit: base[key]=[rev,sum]. What differs from it here is new here; what comes back is new online. */
+const noInk=new Set(); // handwriting that has not arrived on this device yet
 const LISTS={c:'cats',s:'subjects',e:'entries'},TIDY={c:tidyCat,s:tidySubject,e:tidyEntry};
 const sum=o=>{let a=0xdeadbeef,b=0x41c6ce57;for(const ch of JSON.stringify(o)){const c=ch.codePointAt(0);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)};
 function changes(st){
@@ -878,6 +1062,7 @@ function changes(st){
     const data=TIDY[k](o);if(!data)continue;const key=k+o.id,b=st.base[key],h=sum(data);seen[key]=1;
     if(!b||b[1]!==h)out.push({k,id:o.id,rev:b?b[0]:0,data,h});
   }
+  for(const id of inkIds()){const key='i'+id,b=st.base[key];seen[key]=1;if(!b?.[1]&&!noInk.has(id))out.push({k:'i',id,rev:b?b[0]:0,data:1,h:'1'})} // after its page
   for(const key in st.base)if(!seen[key]&&st.base[key][1])out.push({k:key[0],id:key.slice(1),rev:st.base[key][0],data:null,h:''});
   return out;
 }
@@ -897,7 +1082,7 @@ function takeRow(st,row){
   if(!mine){l.push(theirs);return true} // deleted here, changed there: bring it back
   if(k==='e'){
     const keepMine=mine.updated>theirs.updated,lost=keepMine?theirs:TIDY.e(mine);
-    if(b&&(mine.text!==theirs.text||mine.answered&&theirs.answered&&mine.answered.note!==theirs.answered.note))l.push({...lost,id:uid()});
+    if(b&&(mine.text!==theirs.text||mine.ink!==theirs.ink||mine.answered&&theirs.answered&&mine.answered.note!==theirs.answered.note))l.push({...lost,id:uid()});
     if(!keepMine)Object.assign(mine,theirs);
   }else if(b||theirs.name||!mine.name)Object.assign(mine,theirs);
   return true;
@@ -926,13 +1111,19 @@ async function syncNow(){
   const who=me.id;let more=!st.at,shown=false; // the first visit only looks, before adding anything
   for(let n=0;n<400;n++){
     const all=n===0&&!st.at||more?[]:changes(st),out=[];let size=0;
-    for(const c of all){size+=JSON.stringify(c).length;if(out.length&&(out.length===100||size>800000))break;out.push(c)}
+    for(const c of all){if(c.k==='i'&&c.data){const d=await inkGet(c.id);if(!d){noInk.add(c.id);continue}c.data={d}}size+=JSON.stringify(c).length;if(out.length&&(out.length===100||size>400000))break;out.push(c)}
     if(n&&!more&&!out.length)break;
     if(out.length){for(const c of out)st.sent[c.k+c.id]=c.h;if(!put(SYNC,JSON.stringify(st)))throw Object.assign(Error('full'),{why:'full'})}
     const r=await rpc('sync',{since:st.rev,changes:out.map(({h,...c})=>c)});
     if(!signedIn()||me.id!==who)return;
+    let news=false;
+    for(const row of r.rows)if(row.k==='i'){
+      if(isInk(row.data?.d)&&!await inkGet(row.id)){if(!await inkPut(row.id,row.data.d))throw Object.assign(Error('full'),{why:'full'});news=true}
+      st.base['i'+row.id]=[row.rev,row.data?'1':''];noInk.delete(row.id);
+    }
+    if(!signedIn()||me.id!==who)return;
     while(M)await new Promise(f=>setTimeout(f,300)); // a finger is marking words
-    const before=JSON.stringify(db);let news=false;
+    const before=JSON.stringify(db);
     for(const row of r.rows)news=takeRow(st,row)||news;
     st.rev=r.rev;more=r.more;if(!more){st.sent={};news=join(st)||news;st.at=Date.now()}
     if(news&&!put(KEY,JSON.stringify(db))){db=JSON.parse(before);throw Object.assign(Error('full'),{why:'full'})}
@@ -987,7 +1178,7 @@ async function acVerify(){
 }
 function signOut(wipe){
   const old=me;clearTimeout(syncT);me=null;put(SIGNED,null);
-  if(wipe){db=fresh();put(KEY,JSON.stringify(db));put(SYNC,null);put(DRAFT,null);A.newtalk()}
+  if(wipe){db=fresh();put(KEY,JSON.stringify(db));put(SYNC,null);put(DRAFT,null);A.newtalk();inkSeen.clear();inkKeys().then(l=>l.forEach(inkDel))}
   ac=form0();ac.email='';render();
   if(old&&!old.out)http('/auth/v1/logout?scope=local',{},old.access).catch(()=>{});
 }
@@ -1059,8 +1250,8 @@ let at='';
 function render(){
   const h=location.hash.slice(1)||'home',[v,id]=h.split(/-(.*)/s),name=V[v]?v:'home',y=main.scrollTop;
   if(at!==h){pen='';answering=false;sure=false;adding=false;if(ac.sure){ac.sure='';ac.err=''}}
-  if(name!=='write'&&name!=='edit')D=null;
-  main.innerHTML=V[name](id);main.scrollTop=at===h?y:0;
+  if(name!=='write'&&name!=='edit'){flushInk();D=null;sheet=null}else if(D)flushInk();
+  main.innerHTML=V[name](id);main.scrollTop=at===h?y:0;mountPaper();showInks();
   const tab={entry:'journal',for:'people',cat:'people',edit:'journal',more:'home',account:'home',privacy:'home'}[name]||name;
   nav.hidden=name==='write'||name==='edit';
   nav.setAttribute('aria-label',T.main);nav.innerHTML=TABS.map(k=>`<a href="#${k}" class="${k}" ${tab===k?'aria-current="page"':''}><span>${ic(k)}</span>${T.tabs[k]}</a>`).join('');
@@ -1075,6 +1266,7 @@ const back=()=>depth>0?(depth-=2,history.back()):go('home');
 const current=()=>entry(at.split(/-(.*)/s)[1]);
 function change(fn){const b=JSON.stringify(db);fn();if(!save())db=JSON.parse(b);render()}
 const A={back,
+  inkundo(){if(!past.length)return;next.push(sheet.s);sheet.s=past.pop();drawSheet();keepInk()},inkredo(){if(!next.length)return;past.push(sheet.s);sheet.s=next.pop();drawSheet();keepInk()},
   acsend(){acSend()},acverify(){acVerify()},acback(){const e=ac.email,g=ac.agree;ac=form0();ac.email=e||ac.email;ac.agree=g;render()},syncnow(){sync()},
   askout(){ac.sure='out';ac.err='';render()},askdel(){ac.sure='del';ac.err='';render()},outkeep(){signOut(false)},outwipe(){signOut(true)},delaccount(){deleteAccount()},
   star(){const e=current();change(()=>{e.star=!e.star;e.updated=Date.now()})},
@@ -1087,8 +1279,8 @@ const A={back,
     answering=false;change(()=>{e.answered={date,note};e.updated=Date.now()})},
   unanswer(){const e=current(),old=e.answered;answering=false;change(()=>{e.answered=null;e.updated=Date.now()});toast(T.backStill,()=>change(()=>{e.answered=old}))},
   save:commit,
-  cancel(){const had=!D.id&&D.text.trim();if(!had)put(DRAFT,null);D=null;back();if(had)toast(T.draftKept)},
-  discard(){const old={...D};put(DRAFT,null);D=null;render();toast(T.draftGone,()=>{put(DRAFT,JSON.stringify(old));go('write')})},
+  cancel(){flushInk();const had=!D.id&&(D.text.trim()||hasInk());if(!had)put(DRAFT,null);D=null;back();if(had)toast(T.draftKept)},
+  discard(){flushInk();const old={...D};put(DRAFT,null);D=null;render();toast(T.draftGone,()=>{put(DRAFT,JSON.stringify(old));go('write')})},
   rename(b){const n=$('#rename').value.trim();if(n)change(()=>{subj(b.dataset.id).name=n})},
   opencat(){adding=!adding;render();if(adding)$('#c-new').focus()},
   addcat(){const n=$('#c-new').value.trim();if(!n)return $('#c-new').focus();
@@ -1114,7 +1306,8 @@ const A={back,
   wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();save();put(DRAFT,null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
-    const name=`${{fr:'mes-pages-de-priere',ht:'paj-lapriye-mwen-yo'}[lang]||'my-prayer-pages'}-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
+    const name=`${{fr:'mes-pages-de-priere',ht:'paj-lapriye-mwen-yo'}[lang]||'my-prayer-pages'}-${today()}.json`,ink={};for(const id of inkIds()){const v=await inkGet(id);if(v)ink[id]=v}
+    const f=new File([JSON.stringify(inkIds().length?{...db,ink}:db,null,1)],name,{type:'application/json'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
   },
@@ -1127,6 +1320,8 @@ $('#app').addEventListener('click',ev=>{
   else if(d.pen){pen=pen===d.pen?'':d.pen;render();$(`[data-pen=${d.pen}]`).focus()}
   else if(d.year){F.year=d.year;chips(b)}
   else if(d.show){F.show=d.show;chips(b)}
+  else if(d.tool){tool=d.tool;for(const x of b.parentNode.querySelectorAll('[data-tool]'))x.setAttribute('aria-pressed',x===b)}
+  else if(d.way!=null){flushInk();D.hand=d.way?1:0;setPref('hand',D.hand);keep();render2();if(!D.hand)$('#f-text').focus()}
   else if(d.kind){D.type=d.kind;keep();render2()}
   else if(d.sk){D.kind=d.sk;keep();render2()}
   else if(d.q){chat.draft=d.q;ask()}
@@ -1134,21 +1329,23 @@ $('#app').addEventListener('click',ev=>{
   else if(d.mode){setPref('mode',d.mode);setMode();render()}
   else if(d.size){setPref('size',d.size);setSize();render()}
 });
-function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);$('#list').innerHTML=list()}
-function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y}
+function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);($('#list').innerHTML=list(),showInks())}
+function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y;mountPaper()}
 main.addEventListener('input',ev=>{
   if(ev.target.id==='my-name'){setPref('name',ev.target.value);return}
   if(ev.target.id==='ac-email'){ac.email=ev.target.value;return}
-  if(ev.target.id==='q'){F.q=ev.target.value;$('#list').innerHTML=list();return}
+  if(ev.target.id==='q'){F.q=ev.target.value;($('#list').innerHTML=list(),showInks());return}
   if(ev.target.id==='ask-q'){chat.draft=ev.target.value;keepChat();grow();return}
   const f=ev.target.dataset.f;if(!f||!D)return;D[f]=ev.target.value;keep();
   if(f==='subject'){render2();if(D.subject==='+')$('#f-name').focus();else $('#f-subject').focus()}
 });
 main.addEventListener('change',async ev=>{
+  if(ev.target.id==='ink-finger'){setPref('finger',ev.target.checked);$('#paper').classList.toggle('finger',ev.target.checked);return}
   if(ev.target.id==='ac-agree'){ac.agree=ev.target.checked;return}
   if(ev.target.id==='p-cat'){const s=subj(ev.target.dataset.id),v=ev.target.value;change(()=>{s.cat=v});$('#p-cat').focus();toast(T.saved);return}
   if(ev.target.id!=='file'||!ev.target.files[0])return;
-  try{const n=clean(JSON.parse(await ev.target.files[0].text()));let c=0;
+  try{const raw=JSON.parse(await ev.target.files[0].text()),n=clean(raw);let c=0;
+    for(const e of n.entries)if(e.ink){const v=raw.ink?.[e.ink];if(isInk(v)){if(!await inkGet(e.ink)&&!await inkPut(e.ink,v)){toast(T.saveFail);return}}else if(!await inkGet(e.ink))e.ink=''}
     const b=JSON.stringify(db);
     for(const s of n.subjects)if(!subj(s.id)){const k=n.cats.find(x=>x.id===s.cat);if(k&&!cat(k.id))db.cats.push(k);db.subjects.push(s)}
     for(const e of n.entries){const o=entry(e.id);if(!o){db.entries.push(e);c++}else if(e.updated>o.updated){db.entries[db.entries.indexOf(o)]=e;c++}}
@@ -1179,13 +1376,13 @@ main.addEventListener('keydown',ev=>{
   const w=pen&&ev.target.closest('#words [data-w]');if(!w||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();
   const e=current(),i=+w.dataset.w;M={e,from:i,base:e.marks,erase:e.marks[i]===pen};stroke(i);lift(true);
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(at==='home')render();later(200)}); // the app can stay open from morning to night
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flushInk();return}if(at==='home')render();later(200)}); // the app can stay open from morning to night
 addEventListener('online',()=>later(500));
 addEventListener('storage',ev=>{if(ev.key===SIGNED&&CLOUD){me=jread(SIGNED);if(at==='account'||at==='more')render()}
   if(ev.key===KEY&&!D){load();render()}});
 
 const first=STR[pref().lang]?pref().lang:['fr','ht'].find(l=>(navigator.language||'').startsWith(l))||'en';
-lang=first;load();setLang(first);setSize();setMode();render();later(400);
+lang=first;load();setLang(first);setSize();setMode();render();later(400);setTimeout(tidyInk,3000);
 if(!PREVIEW&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
