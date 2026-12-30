@@ -104,6 +104,16 @@ svg.art,svg.scene,svg.branch{display:block;fill:#fff;color:var(--line-ink);strok
 .addrow{display:flex;gap:8px}.addrow button{flex:none;min-height:48px;padding:0 20px;border-radius:10px;background:var(--cover);color:var(--on);font-weight:600}
 .rows .cl{display:block;font-size:14px;line-height:1.3;color:var(--soft)}.nocl .cl{display:none}
 
+/* account */
+.pad>h2:first-child{margin-top:0}
+.demo{margin-top:12px;padding:10px 12px;border:1px dashed currentColor;border-radius:10px}
+.agree{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-weight:400;align-items:start;min-height:44px}
+.agree input[type=checkbox]{width:26px;height:26px;min-height:0;margin:0;padding:0;accent-color:light-dark(#111,#ffc832)}
+.code{font-size:24px!important;letter-spacing:.2em;text-align:center}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}.links .txt{display:inline-flex;align-items:center}
+.btn.danger{background:#a3001a;color:#fff}.btn:disabled,.txt:disabled{opacity:.6}
+.para{margin:0 0 10px}.para a{text-decoration:underline}
+
 /* settings button */
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px}
 .tools a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px 0 9px;border:1px solid var(--thin);border-radius:10px;color:var(--onhead);font-size:14px}
@@ -240,6 +250,8 @@ const HELPER=''; // web address of the Bible helper's server, such as https://na
 document.documentElement.classList.toggle('preview',PREVIEW);
 const KEY='prayer-notebook', // never change this: people's saved pages are stored under it
   DRAFT=KEY+'-draft',PREF=KEY+'-pref';
+const CLOUD=null; // where accounts are kept: {url:'https://name.supabase.co',key:'sb_publishable_...'} (null: accounts are not turned on)
+const OWNER={name:'',email:'',region:''}; // who runs the app, shown on the privacy page
 const RULES=null; // the preview build puts the helper's instructions here; the real app keeps them on the server
 
 /* ---------- words on screen, in both languages ---------- */
@@ -276,6 +288,27 @@ en:{
  paper:'Copying from a paper notebook? Choose the day you first wrote it.',title:'Title (optional)',discard:'Throw away this draft',
  empty:'Write something first, then save.',saved:'Saved in your notebook',
  greet:['Good morning','Good afternoon','Good evening'],sampleName:'Esther',addName:'Add your first name',yourName:'Your first name',nameNote:'Home greets you by name. It stays on this phone. Leave it empty for no name.',
+ acc:{title:'Your account',short:'Save your pages online, so you can get them back if you lose or change your phone.',open:'Create an account or sign in',manage:'Open your account',
+  why:'Never lose your prayers',whyText:'With an account, your pages are saved online as well as on this phone. If you lose your phone, sign in on the new one and they come back. There is no password: we email you a code.',
+  email:'Your email',agree:'I am 16 or older, and I agree that My Prayer Pages saves my pages online, including what they say about my faith.',privacy:'What we keep, and who can see it',send:'Email me a code',wait:'One moment…',demo0:'This is only a preview. Nothing is sent or saved online. You can type any email.',demo:'Preview: no email is sent. Type 123456.',
+  adds:n=>`The ${n} on this phone will be added to your account.`,adds0:'Already have an account? Use the same email and your pages will come back.',
+  badEmail:'Check your email address.',mustAgree:'Please tick the box to agree first.',soon:n=>`Wait ${n} seconds before asking for another code.`,sent:'New code sent',
+  codeTitle:'Check your email',codeText:e=>`We sent a code to ${e}. It can take a minute. Look in your spam folder too.`,code:'Your code',signIn:'Sign in',resend:'Send a new code',other:'Use another email',badCode:'That code did not work. Check it, or ask for a new one.',
+  welcome:'You are signed in',on:'Your pages are saved online',as:'Signed in as',count:n=>`${n} in your notebook.`,savedAt:d=>`Everything is saved online. Last checked ${d}.`,saving:'Saving online…',notYet:'Some changes are not saved online yet. They are safe on this phone.',
+  offline:'No internet. Your pages are safe on this phone and will be saved online later.',busy:'Too many tries. Wait a few minutes, then try again.',failed:'That did not work. Your pages are safe on this phone. Try again in a moment.',again:'Please sign in again to keep saving online. Your pages are still on this phone.',
+  now:'Save now',newPhone:'New phone? Open the app there, go to Settings, and sign in with this email.',more:'Your choices',out:'Sign out',del:'Delete my account',cancel:'Cancel',
+  outText:'Your pages stay saved online. Should they also stay on this phone?',outWaiting:'Some changes are not saved online yet, so your pages will stay on this phone.',outKeep:'Sign out, keep pages here',outWipe:'Sign out, remove pages from this phone',
+  delText:'This deletes your account and every page saved online, for good. The pages on this phone stay. If other phones use this account, their pages stay on them too.',delYes:'Delete my account for good',gone:'Your account is deleted',
+  safeText:'Your pages are saved online in your account. You can also save a backup file, somewhere you trust.'},
+ priv:{title:'Your privacy',date:'Last changed December 30, 2026.',parts:o=>[
+  ['Without an account',['Your pages stay on your phone. We never receive them and cannot see them.']],
+  ['With an account, we keep',['Your email address, your pages (prayers, verses, dates, marked words), the names of the people, projects and categories you add, and the date you agreed to this.','Your first name, your language and unfinished drafts stay on your phone.']],
+  ['Why',['Only to save your notebook and give it back to you. We do not sell it, show ads, or use it for anything else.','Your pages can show your faith, and sometimes someone’s health. The law gives this special protection, so we save them online only if you agree.']],
+  ['Who can see your pages',['In the app, only you, after signing in with a code sent to your email. Anyone who can open your email could also sign in, so protect it well.',`The person who runs the app${o.name?` (${esc(o.name)})`:''} does not read your pages. But they could technically open the place where pages are kept, for example to repair a problem.`]],
+  ['Companies that help us',[`Supabase keeps the accounts and pages${o.region?` in ${esc(o.region)}`:''}. Resend sends the emails with your code. GitHub puts the app online.`,'If you ask the Bible helper a question, that question goes to the AI company Anthropic. Your notebook does not.']],
+  ['Praying for other people',['Write about others with care. A first name is often enough.']],
+  ['How long',['We keep your pages until you delete them or your account. Safety copies can keep them for a few more days, then they are erased too.']],
+  ['Your rights',['You can read and correct your pages in the app, take them with you with a backup file, and stop at any time by deleting your account, in Settings.',`Questions or requests: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(contact email to be added)'}. In Europe, you can also complain to your data protection authority, such as the CNIL in France.`]]]},
  look:'Light or dark',looks:{light:'Light',dark:'Dark',auto:'Automatic'},lookNote:'Automatic does the same as your phone.',
  size:'Reading size',sizes:{small:'Small',medium:'Medium',large:'Large'},
  about:'About this preview',aboutText:'The people and prayers here are made up so you can see a notebook in use. Please do not keep real prayers in this preview. They stay only in this browser and can be lost.',
@@ -324,6 +357,27 @@ fr:{
  paper:'Vous recopiez un carnet papier ? Choisissez le jour où vous l’avez écrit.',title:'Titre (facultatif)',discard:'Jeter ce brouillon',
  empty:'Écrivez d’abord quelque chose, puis enregistrez.',saved:'Enregistré dans votre carnet',
  greet:['Bonjour','Bonjour','Bonsoir'],sampleName:'Esther',addName:'Ajouter votre prénom',yourName:'Votre prénom',nameNote:'L’accueil vous salue par votre prénom. Il reste sur ce téléphone. Laissez vide pour ne pas en mettre.',
+ acc:{title:'Votre compte',short:'Enregistrez vos pages en ligne, pour les retrouver si vous perdez ou changez votre téléphone.',open:'Créer un compte ou se connecter',manage:'Ouvrir votre compte',
+  why:'Ne perdez jamais vos prières',whyText:'Avec un compte, vos pages sont enregistrées en ligne et sur ce téléphone. Si vous perdez votre téléphone, connectez-vous sur le nouveau et elles reviennent. Pas de mot de passe : nous vous envoyons un code par e-mail.',
+  email:'Votre e-mail',agree:'J’ai 16 ans ou plus, et j’accepte que Mes pages de prière enregistre mes pages en ligne, y compris ce qu’elles disent de ma foi.',privacy:'Ce que nous gardons, et qui peut le voir',send:'M’envoyer un code',wait:'Un instant…',demo0:'Ceci est un aperçu. Rien n’est envoyé ni enregistré en ligne. Vous pouvez écrire n’importe quel e-mail.',demo:'Aperçu : aucun e-mail n’est envoyé. Écrivez 123456.',
+  adds:n=>`Ce téléphone contient ${n}. Tout sera ajouté à votre compte.`,adds0:'Vous avez déjà un compte ? Utilisez le même e-mail et vos pages reviendront.',
+  badEmail:'Vérifiez votre adresse e-mail.',mustAgree:'Cochez d’abord la case pour accepter.',soon:n=>`Attendez ${n} secondes avant de demander un autre code.`,sent:'Nouveau code envoyé',
+  codeTitle:'Regardez vos e-mails',codeText:e=>`Nous avons envoyé un code à ${e}. Cela peut prendre une minute. Regardez aussi dans les indésirables.`,code:'Votre code',signIn:'Se connecter',resend:'Envoyer un nouveau code',other:'Utiliser un autre e-mail',badCode:'Ce code n’a pas marché. Vérifiez-le, ou demandez-en un nouveau.',
+  welcome:'Vous êtes connecté(e)',on:'Vos pages sont enregistrées en ligne',as:'Compte :',count:n=>`${n} dans votre carnet.`,savedAt:d=>`Tout est enregistré en ligne. Dernière vérification : ${d}.`,saving:'Enregistrement en ligne…',notYet:'Des changements ne sont pas encore en ligne. Ils sont en sécurité sur ce téléphone.',
+  offline:'Pas d’internet. Vos pages sont en sécurité sur ce téléphone et seront enregistrées en ligne plus tard.',busy:'Trop d’essais. Attendez quelques minutes, puis réessayez.',failed:'Cela n’a pas marché. Vos pages sont en sécurité sur ce téléphone. Réessayez dans un instant.',again:'Reconnectez-vous pour continuer à enregistrer en ligne. Vos pages sont toujours sur ce téléphone.',
+  now:'Enregistrer maintenant',newPhone:'Nouveau téléphone ? Ouvrez-y l’application, allez dans Réglages et connectez-vous avec cet e-mail.',more:'Vos choix',out:'Se déconnecter',del:'Supprimer mon compte',cancel:'Annuler',
+  outText:'Vos pages restent enregistrées en ligne. Doivent-elles aussi rester sur ce téléphone ?',outWaiting:'Des changements ne sont pas encore en ligne, alors vos pages resteront sur ce téléphone.',outKeep:'Se déconnecter, garder les pages ici',outWipe:'Se déconnecter, retirer les pages de ce téléphone',
+  delText:'Cela supprime votre compte et toutes les pages enregistrées en ligne, pour toujours. Les pages de ce téléphone restent. Si d’autres téléphones utilisent ce compte, leurs pages y restent aussi.',delYes:'Supprimer mon compte pour toujours',gone:'Votre compte est supprimé',
+  safeText:'Vos pages sont enregistrées en ligne dans votre compte. Vous pouvez aussi enregistrer une sauvegarde, dans un endroit sûr.'},
+ priv:{title:'Votre vie privée',date:'Dernière modification : 30 décembre 2026.',parts:o=>[
+  ['Sans compte',['Vos pages restent sur votre téléphone. Nous ne les recevons jamais et ne pouvons pas les voir.']],
+  ['Avec un compte, nous gardons',['Votre adresse e-mail, vos pages (prières, versets, dates, mots surlignés), les noms des personnes, projets et catégories que vous ajoutez, et la date de votre accord.','Votre prénom, votre langue et vos brouillons restent sur votre téléphone.']],
+  ['Pourquoi',['Seulement pour enregistrer votre carnet et vous le rendre. Nous ne le vendons pas, nous n’affichons pas de publicité et nous ne l’utilisons pour rien d’autre.','Vos pages peuvent montrer votre foi, et parfois la santé de quelqu’un. La loi protège spécialement ces informations. Nous les enregistrons donc en ligne seulement si vous êtes d’accord.']],
+  ['Qui peut voir vos pages',['Dans l’application, vous seulement, après connexion avec un code envoyé à votre e-mail. Une personne qui peut ouvrir votre e-mail pourrait aussi se connecter, alors protégez-le bien.',`La personne qui gère l’application${o.name?` (${esc(o.name)})`:''} ne lit pas vos pages. Mais elle pourrait techniquement ouvrir l’endroit où elles sont gardées, par exemple pour réparer un problème.`]],
+  ['Les entreprises qui nous aident',[`Supabase garde les comptes et les pages${o.region?` (${esc(o.region)})`:''}. Resend envoie les e-mails avec votre code. GitHub met l’application en ligne.`,'Si vous posez une question à l’aide biblique, cette question est envoyée à Anthropic, une entreprise d’IA. Votre carnet ne l’est pas.']],
+  ['Prier pour les autres',['Écrivez sur les autres avec délicatesse. Un prénom suffit souvent.']],
+  ['Combien de temps',['Nous gardons vos pages jusqu’à ce que vous les supprimiez, ou que vous supprimiez votre compte. Des copies de sécurité peuvent les garder quelques jours de plus, puis elles sont effacées aussi.']],
+  ['Vos droits',['Vous pouvez lire et corriger vos pages dans l’application, les emporter avec une sauvegarde, et arrêter à tout moment en supprimant votre compte, dans Réglages.',`Questions ou demandes : ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(e-mail de contact à ajouter)'}. En Europe, vous pouvez aussi vous adresser à votre autorité de protection des données, comme la CNIL en France.`]]]},
  look:'Clair ou sombre',looks:{light:'Clair',dark:'Sombre',auto:'Automatique'},lookNote:'Automatique suit le réglage de votre téléphone.',
  size:'Taille du texte',sizes:{small:'Petite',medium:'Moyenne',large:'Grande'},
  about:'À propos de cet aperçu',aboutText:'Les personnes et les prières sont inventées pour montrer un carnet déjà utilisé. N’y gardez pas de vraies prières. Elles restent seulement dans ce navigateur et peuvent être perdues.',
@@ -394,27 +448,34 @@ let db=fresh(),broken=false;
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dt(s))===s;
+const okId=x=>typeof x==='string'&&/^[a-z0-9]+$/i.test(x);
+function tidyCat(c){return c&&okId(c.id)&&(c.name||START.includes(c.id))?{id:c.id,name:String(c.name||'')}:null}
+function tidySubject(s){return s&&okId(s.id)&&s.name?{id:s.id,name:String(s.name),kind:s.kind==='project'?'project':'person',cat:okId(s.cat)?s.cat:''}:null}
+function tidyEntry(e){return e&&okId(e.id)&&isDate(e.date)&&TYPE[e.type]?{id:e.id,type:e.type,date:e.date,title:String(e.title||''),text:String(e.text||''),ref:String(e.ref||''),
+  subject:okId(e.subject)?e.subject:'',star:!!e.star,
+  marks:Object.fromEntries(Object.entries(e.marks||{}).filter(([k,c])=>/^\d+$/.test(k)&&['y','p','b'].includes(c))),
+  answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}:null}
 function clean(o){ // accept only well-formed records, from storage or a backup file
   if(!o||!Array.isArray(o.entries)||!Array.isArray(o.subjects))throw Error('not a notebook');
-  const okId=x=>typeof x==='string'&&/^[a-z0-9]+$/i.test(x);
-  const cats=Array.isArray(o.cats)?o.cats.filter(c=>c&&okId(c.id)&&(c.name||START.includes(c.id))).map(c=>({id:c.id,name:String(c.name||'')})):fresh().cats;
-  const subjects=o.subjects.filter(s=>s&&okId(s.id)&&s.name).map(s=>({id:s.id,name:String(s.name),kind:s.kind==='project'?'project':'person',cat:cats.some(c=>c.id===s.cat)?s.cat:''}));
-  const entries=o.entries.filter(e=>e&&okId(e.id)&&isDate(e.date)&&TYPE[e.type]).map(e=>({id:e.id,type:e.type,date:e.date,title:String(e.title||''),text:String(e.text||''),ref:String(e.ref||''),
-    subject:subjects.some(s=>s.id===e.subject)?e.subject:'',star:!!e.star,
-    marks:Object.fromEntries(Object.entries(e.marks||{}).filter(([k,c])=>/^\d+$/.test(k)&&['y','p','b'].includes(c))),
-    answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}));
+  const cats=Array.isArray(o.cats)?o.cats.map(tidyCat).filter(Boolean):fresh().cats;
+  const subjects=o.subjects.map(tidySubject).filter(Boolean),entries=o.entries.map(tidyEntry).filter(Boolean);
+  for(const s of subjects)if(!cats.some(c=>c.id===s.cat))s.cat='';
+  for(const e of entries)if(!subjects.some(s=>s.id===e.subject))e.subject='';
   return{v:1,cats,subjects,entries};
 }
 function load(){
   const raw=read(KEY);
-  if(raw){try{const o=JSON.parse(raw);db=clean(o);
+  // pages that went missing by accident must never look like pages someone deleted: compare with the online copy from the start
+  const lost=()=>put(KEY+'-sync',null);
+  if(!raw)lost();
+  if(raw){try{const o=JSON.parse(raw);db=clean(o);if(db.entries.length<o.entries.length||db.subjects.length<o.subjects.length)lost();
     if(PREVIEW&&!o.cats)db.subjects.forEach(s=>{const i=SAMPLE_CAT[s.id];if(i)s.cat=i}); // example people saved before categories existed
-    return}catch{put(KEY+'-damaged-'+Date.now(),raw)}}
+    return}catch{put(KEY+'-damaged-'+Date.now(),raw);lost()}}
   db=PREVIEW?sample():fresh();
 }
 function save(){
   const ok=put(KEY,JSON.stringify(db));broken=!ok;
-  if(!ok)toast(T.saveFail);
+  if(!ok)toast(T.saveFail);else later();
   return ok;
 }
 
@@ -652,7 +713,7 @@ V.write=()=>{
 };
 V.edit=id=>{
   const e=entry(id);if(!e)return V.journal();const d=stored();
-  D=d&&d.id===id&&TYPE[d.type]?{...blank(),...d}:{...blank(),id,type:e.type,title:e.title,text:e.text,ref:e.ref,subject:e.subject,date:e.date};
+  D=d&&d.id===id&&TYPE[d.type]?{...blank(),...d}:{...blank(),id,type:e.type,title:e.title,text:e.text,ref:e.ref,subject:e.subject,date:e.date,was:e.text};
   return form();
 };
 function commit(){
@@ -664,6 +725,7 @@ function commit(){
   }
   const old=D.id&&entry(D.id),text=D.text.replace(/\s+$/,'');
   const e={...(old||{id:uid(),star:false,marks:{},answered:null}),type:D.type,title:D.title.trim(),text,ref:D.ref.trim(),subject,date:isDate(D.date)?D.date:(old?old.date:today()),updated:Date.now()};
+  if(old&&D.was!=null&&old.text!==D.was&&old.text!==text)db.entries.push({...old,id:uid()}); // changed on another phone meanwhile: keep both
   if(old){e.marks=moveMarks(old.text,text,old.marks);db.entries[db.entries.indexOf(old)]=e}else db.entries.push(e);
   if(!save()){db=JSON.parse(before);return} // words stay in the form
   put(DRAFT,null);D=null;if(!PREVIEW)navigator.storage?.persist?.();
@@ -681,12 +743,174 @@ const setMode=()=>{ // the choice in Settings wins over the phone's own setting
 const setPref=(k,v)=>put(PREF,JSON.stringify({...pref(),[k]:v}));
 let sure=false;
 V.more=()=>{if(!pref().seen)setPref('seen',1);return`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div><header class="top" style="padding-top:4px"><h1>${T.settings}</h1></header><div class="pad"><h2 style="margin-top:0"><label for="my-name" style="all:unset">${T.yourName}</label></h2><input id="my-name" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" value="${esc(myName())}"><p class="meta" style="margin-top:8px">${T.nameNote}</p>
+${CLOUD?`<h2>${T.acc.title}</h2>${signedIn()?`<p>${T.acc.as} <b style="overflow-wrap:anywhere">${esc(me.email)}</b></p><p id="acc-line" class="${sv.err?'err':'meta'}">${esc(saveLine())}</p>`:`<p>${me?T.acc.again:T.acc.short}</p>`}<a class="btn ${signedIn()?'line':''}" href="#account">${signedIn()?T.acc.manage:T.acc.open}</a>`:''}
 <h2>${T.language}</h2><div class="seg" role="group" aria-label="${T.language}">${[['en','English'],['fr','Français']].map(([k,v])=>`<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${lang===k}">${v}</button>`).join('')}</div>
 <h2>${T.look}</h2><div class="seg looks" role="group" aria-label="${T.look}">${[['light','sun'],['dark','moon'],['auto','phone']].map(([k,i])=>`<button type="button" data-mode="${k}" aria-pressed="${(pref().mode||'auto')===k}">${ic(i)}${T.looks[k]}</button>`).join('')}</div><p class="meta" style="margin-top:8px">${T.lookNote}</p>
 <h2>${T.size}</h2><div class="seg" role="group" aria-label="${T.size}">${Object.keys(SIZES).map(k=>`<button type="button" data-size="${k}" aria-pressed="${(pref().size||'medium')===k}">${T.sizes[k]}</button>`).join('')}</div>
 ${PREVIEW?`<h2>${T.about}</h2><p>${T.aboutText}</p><button class="btn line" type="button" data-act="wipe">${sure?T.wipeSure:T.wipe}</button>${db.entries.some(e=>e.id==='e0')?'':`<button class="btn line" type="button" data-act="samples">${T.samples}</button>`}`
-:`<h2>${T.safe}</h2><p>${T.safeText}</p><button class="btn" type="button" data-act="backup">${T.backup}</button><button class="btn line" type="button" data-act="restore">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden>
+:`<h2>${T.safe}</h2><p>${signedIn()?T.acc.safeText:T.safeText}</p><button class="btn" type="button" data-act="backup">${T.backup}</button><button class="btn line" type="button" data-act="restore">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden>
 <h2>${T.homeScreen}</h2><p>${T.ios}</p><p style="margin-top:8px">${T.android}</p>`}</div>`};
+
+/* ---------- account: a copy of the pages online ---------- */
+const POLICY='2026-12-30'; // the version of the privacy page people agree to
+const SIGNED=KEY+'-account',SYNC=KEY+'-sync';
+const jread=k=>{try{return JSON.parse(read(k))||null}catch{return null}};
+let me=CLOUD?jread(SIGNED):null, // {id,email,access,refresh,until}, and out:1 when the sign-in has ended
+  sv={busy:false,err:''};
+const form0=()=>({step:'email',email:me?.email||'',agree:false,busy:false,err:'',at:0,sure:''});
+let ac=form0();
+const signedIn=()=>!!me&&!me.out;
+async function http(path,body,token){
+  let r;try{r=await fetch(CLOUD.url+path,{method:'POST',headers:{apikey:CLOUD.key,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})}
+  catch{throw Object.assign(Error('offline'),{why:'offline'})}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw Object.assign(Error('failed'),{status:r.status,why:r.status===429?'busy':j?.message==='consent'?'consent':'failed',code:j?.error_code||''});
+  return j;
+}
+const lock=(n,f)=>navigator.locks?navigator.locks.request(KEY+'-'+n,f):f(); // one tab at a time
+function keepSign(s){
+  me={id:s.user?.id||me.id,email:s.user?.email||me.email,access:s.access_token,refresh:s.refresh_token,until:Date.now()+(+s.expires_in||3600)*1000};
+  put(SIGNED,JSON.stringify(me));
+}
+const token=force=>lock('token',async()=>{
+  const old=me?.access,now=jread(SIGNED);if(!now)throw Object.assign(Error('signin'),{why:'signin'});me=now; // another tab may have renewed it
+  if(me.out)throw Object.assign(Error('signin'),{why:'signin'});
+  if(force?me.access!==old:me.until-Date.now()>60000)return me.access;
+  try{keepSign(await http('/auth/v1/token?grant_type=refresh_token',{refresh_token:me.refresh}))}
+  catch(x){if(x.status>=400&&x.status<500&&x.status!==429){me.out=1;put(SIGNED,JSON.stringify(me));x.why='signin'}throw x}
+  return me.access;
+});
+async function rpc(name,args){
+  try{return await http('/rest/v1/rpc/'+name,args,await token())}
+  catch(x){if(x.status!==401)throw x;return http('/rest/v1/rpc/'+name,args,await token(true))}
+}
+
+/* Each category (c), person or project (s) and page (e) is saved on its own. SYNC remembers what the online copy
+   held at the last visit: base[key]=[rev,sum]. What differs from it here is new here; what comes back is new online. */
+const LISTS={c:'cats',s:'subjects',e:'entries'},TIDY={c:tidyCat,s:tidySubject,e:tidyEntry};
+const sum=o=>{let a=0xdeadbeef,b=0x41c6ce57;for(const ch of JSON.stringify(o)){const c=ch.codePointAt(0);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)};
+function changes(st){
+  const out=[],seen={};
+  for(const k in LISTS)for(const o of db[LISTS[k]]){
+    const data=TIDY[k](o);if(!data)continue;const key=k+o.id,b=st.base[key],h=sum(data);seen[key]=1;
+    if(!b||b[1]!==h)out.push({k,id:o.id,rev:b?b[0]:0,data,h});
+  }
+  for(const key in st.base)if(!seen[key]&&st.base[key][1])out.push({k:key[0],id:key.slice(1),rev:st.base[key][0],data:null,h:''});
+  return out;
+}
+function takeRow(st,row){
+  const k=row.k,l=db[LISTS[k]],key=k+row.id;if(!l)return false;
+  const theirs=row.data?TIDY[k]({...row.data,id:row.id}):null,th=theirs?sum(theirs):'',b=st.base[key];
+  if(st.sent[key]===th){st.base[key]=[row.rev,th];return false} // our own change, saved
+  const i=l.findIndex(o=>o.id===row.id),mine=l[i],mh=mine?sum(TIDY[k](mine)):'',same=mh===(b?b[1]:'');
+  st.base[key]=[row.rev,th];
+  if(mh===th)return false;
+  if(same){ // nothing new here: take what is online
+    if(!theirs)l.splice(i,1);else if(mine)Object.assign(mine,theirs);else l.push(theirs);
+    return true;
+  }
+  // changed on both sides: never lose words
+  if(!theirs){if(k==='c'&&!b&&!mine.name){l.splice(i,1);return true}return false} // deleted there, changed here: keep
+  if(!mine){l.push(theirs);return true} // deleted here, changed there: bring it back
+  if(k==='e'){
+    const keepMine=mine.updated>theirs.updated,lost=keepMine?theirs:TIDY.e(mine);
+    if(b&&(mine.text!==theirs.text||mine.answered&&theirs.answered&&mine.answered.note!==theirs.answered.note))l.push({...lost,id:uid()});
+    if(!keepMine)Object.assign(mine,theirs);
+  }else if(b||theirs.name||!mine.name)Object.assign(mine,theirs);
+  return true;
+}
+function join(st){ // the same person, project or category made on two phones becomes one
+  let did=false;
+  const twin=(k,same)=>{const l=db[LISTS[k]];for(const o of[...l]){if(st.base[k+o.id])continue;const t=l.find(x=>x!==o&&st.base[k+x.id]?.[1]&&same(x,o));if(!t)continue;
+    l.splice(l.indexOf(o),1);did=true;if(k==='c')db.subjects.forEach(s=>{if(s.cat===o.id)s.cat=t.id});else{db.entries.forEach(e=>{if(e.subject===o.id)e.subject=t.id});if(!t.cat)t.cat=o.cat}}};
+  const low=x=>x.trim().toLowerCase();
+  twin('c',(a,b)=>b.name&&low(catName(a))===low(catName(b)));twin('s',(a,b)=>a.kind===b.kind&&low(a.name)===low(b.name));
+  for(const s of db.subjects)if(s.cat&&!cat(s.cat)){s.cat='';did=true}
+  for(const e of db.entries)if(e.subject&&!subj(e.subject)){e.subject='';did=true}
+  return did;
+}
+let running=null,again=false,syncT;
+const later=(ms=1500)=>{if(!CLOUD||!signedIn())return;clearTimeout(syncT);syncT=setTimeout(sync,ms)};
+function sync(){
+  if(!CLOUD||!signedIn())return Promise.resolve();
+  if(running){again=true;return running}
+  sv={busy:true,err:''};drawAccount();
+  running=lock('sync',syncNow).then(()=>{sv={busy:false,err:''}},x=>{sv={busy:false,err:x.why||'failed'};if(x.why==='signin'){ac=form0();if((at==='account'||at==='more')&&!typing())render()}}).then(()=>{running=null;drawAccount();if(again){again=false;later(300)}});
+  return running;
+}
+async function syncNow(){
+  let st=jread(SYNC);if(!st||st.id!==me.id)st={id:me.id,rev:0,base:{},sent:{},at:0};
+  const who=me.id;let more=!st.at,shown=false; // the first visit only looks, before adding anything
+  for(let n=0;n<400;n++){
+    const all=n===0&&!st.at||more?[]:changes(st),out=[];let size=0;
+    for(const c of all){size+=JSON.stringify(c).length;if(out.length&&(out.length===100||size>800000))break;out.push(c)}
+    if(n&&!more&&!out.length)break;
+    if(out.length){for(const c of out)st.sent[c.k+c.id]=c.h;if(!put(SYNC,JSON.stringify(st)))throw Object.assign(Error('full'),{why:'full'})}
+    const r=await rpc('sync',{since:st.rev,changes:out.map(({h,...c})=>c)});
+    if(!signedIn()||me.id!==who)return;
+    while(M)await new Promise(f=>setTimeout(f,300)); // a finger is marking words
+    const before=JSON.stringify(db);let news=false;
+    for(const row of r.rows)news=takeRow(st,row)||news;
+    st.rev=r.rev;more=r.more;if(!more){st.sent={};news=join(st)||news;st.at=Date.now()}
+    if(news&&!put(KEY,JSON.stringify(db))){db=JSON.parse(before);throw Object.assign(Error('full'),{why:'full'})}
+    if(!put(SYNC,JSON.stringify(st)))throw Object.assign(Error('full'),{why:'full'});
+    shown=shown||news;
+  }
+  if(shown&&!typing())render();
+}
+const typing=()=>D||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+const waiting=()=>{const st=jread(SYNC);return st&&me&&st.id===me.id?changes(st).length:1};
+
+const errText=x=>({offline:T.acc.offline,busy:T.acc.busy,signin:T.acc.again,full:T.saveFail})[x]||T.acc.failed;
+const saveLine=()=>{const st=jread(SYNC),at=st&&me&&st.id===me.id&&st.at;
+  return sv.busy?T.acc.saving:sv.err?errText(sv.err):at&&!waiting()?T.acc.savedAt(new Date(at).toLocaleString(lang==='fr'?'fr-FR':'en-US',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})):T.acc.notYet};
+function drawAccount(){const n=$('#acc-line');if(n){n.textContent=saveLine();n.className=sv.err?'err':'meta'}}
+const bar=()=>`<div class="bar"><button type="button" data-act="back" aria-label="${T.back}">${ic('back')}</button></div>`;
+V.account=()=>{
+  if(!CLOUD)return V.more();
+  const a=T.acc,n=db.entries.length,head=`${bar()}<header class="top" style="padding-top:4px"><h1>${a.title}</h1></header><div class="pad">`,err=`<p class="err" id="ac-err" role="alert">${esc(ac.err)}</p>`,off=ac.busy?'disabled':'';
+  if(signedIn()&&ac.sure)return`${head}<h2>${ac.sure==='out'?a.out:a.del}</h2>${ac.sure==='out'
+    ?`<p>${waiting()?a.outWaiting:a.outText}</p><button class="btn line" type="button" data-act="outkeep" ${off}>${a.outKeep}</button>${waiting()?'':`<button class="btn line" type="button" data-act="outwipe" ${off}>${a.outWipe}</button>`}`
+    :`<p>${a.delText}</p><button class="btn danger" type="button" data-act="delaccount" ${off}>${a.delYes}</button>`}<button class="btn line" type="button" data-act="acback">${a.cancel}</button>${err}</div>`;
+  if(signedIn())return`${head}<h2>${a.on}</h2><p>${a.as} <b style="overflow-wrap:anywhere">${esc(me.email)}</b></p><p>${a.count(T.unit(n,'page'))}</p><p id="acc-line" role="status" class="${sv.err?'err':'meta'}" style="margin-top:8px">${esc(saveLine())}</p>
+<button class="btn" type="button" data-act="syncnow">${a.now}</button><p style="margin-top:18px">${a.newPhone}</p>
+<h2>${a.more}</h2><p class="links"><a class="txt" href="#privacy">${a.privacy}</a><button class="txt" type="button" data-act="askout">${a.out}</button><button class="txt" type="button" data-act="askdel">${a.del}</button></p></div>`;
+  if(ac.step==='code')return`${head}<h2>${a.codeTitle}</h2><p>${a.codeText(`<b style="overflow-wrap:anywhere">${esc(ac.email)}</b>`)}</p>${PREVIEW?`<p class="demo">${a.demo}</p>`:''}<label for="ac-code">${a.code}</label><input id="ac-code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" class="code">${err}
+<button class="btn" type="button" data-act="acverify" ${off}>${ac.busy?a.wait:a.signIn}</button><p class="links"><button class="txt" type="button" data-act="acsend" ${off}>${a.resend}</button><button class="txt" type="button" data-act="acback">${a.other}</button></p></div>`;
+  return`${head}${me?.out?`<h2>${a.again}</h2>`:`<h2>${a.why}</h2>`}<p>${a.whyText}</p>${PREVIEW?`<p class="demo">${a.demo0}</p>`:''}
+<label for="ac-email">${a.email}</label><input id="ac-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" value="${esc(ac.email)}">
+<label class="agree"><input id="ac-agree" type="checkbox" ${ac.agree?'checked':''}><span>${a.agree}</span></label><p><a class="txt" href="#privacy">${a.privacy}</a></p>${err}
+<button class="btn" type="button" data-act="acsend" ${off}>${ac.busy?a.wait:a.send}</button><p class="meta" style="margin-top:12px">${n?a.adds(T.unit(n,'page')):a.adds0}</p></div>`;
+};
+V.privacy=()=>`${bar()}<header class="top" style="padding-top:4px"><h1>${T.priv.title}</h1></header><div class="pad">${T.priv.parts(OWNER).map(([h,p],i)=>`<h2${i?'':' style="margin-top:0"'}>${h}</h2>${p.map(x=>`<p class="para">${x}</p>`).join('')}`).join('')}<p class="meta">${T.priv.date}</p></div>`;
+const acErr=(m,focus)=>{ac.err=m;ac.busy=false;if(at==='account'){render();if(focus)$(focus)?.focus()}};
+async function acSend(){
+  if(ac.busy)return;const email=ac.email.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email))return acErr(T.acc.badEmail,'#ac-email');
+  if(!ac.agree)return acErr(T.acc.mustAgree,'#ac-agree');
+  const left=60-Math.floor((Date.now()-ac.at)/1000);if(ac.step==='code'&&left>0)return acErr(T.acc.soon(left));
+  Object.assign(ac,{email,busy:true,err:''});render();
+  try{await http('/auth/v1/otp',{email,create_user:true});const again_=ac.step==='code';Object.assign(ac,{step:'code',busy:false,at:Date.now()});if(at==='account'){render();$('#ac-code')?.focus()}if(again_)toast(T.acc.sent)}
+  catch(x){acErr(errText(x.why))}
+}
+async function acVerify(){
+  if(ac.busy)return;const code=($('#ac-code')?.value||'').replace(/\D/g,'');if(code.length<6)return acErr(T.acc.badCode,'#ac-code');
+  ac.busy=true;ac.err='';render();
+  try{
+    const s=await http('/auth/v1/verify',{type:'email',email:ac.email,token:code});if(!s?.access_token||!s.user)throw Error('failed');
+    keepSign(s);await rpc('agree',{version:POLICY});ac=form0();render();toast(T.acc.welcome);await sync();if(at==='account'&&!typing())render();
+  }catch(x){if(me&&!me.out&&x.why!=='signin'){me.out=1;put(SIGNED,JSON.stringify(me))}acErr(x.status===403||x.status===400||x.status===401?T.acc.badCode:errText(x.why),'#ac-code')}
+}
+function signOut(wipe){
+  const old=me;clearTimeout(syncT);me=null;put(SIGNED,null);
+  if(wipe){db=fresh();put(KEY,JSON.stringify(db));put(SYNC,null);put(DRAFT,null);A.newtalk()}
+  ac=form0();ac.email='';render();
+  if(old&&!old.out)http('/auth/v1/logout?scope=local',{},old.access).catch(()=>{});
+}
+async function deleteAccount(){
+  if(ac.busy)return;ac.busy=true;ac.err='';render();
+  try{await rpc('delete_account',{});if(me)me.out=1;put(SYNC,null);signOut(false);toast(T.acc.gone)}catch(x){acErr(errText(x.why))}
+}
 
 /* ---------- bible helper ---------- */
 const ASK=KEY+'-ask';
@@ -750,10 +974,10 @@ const TABS=['home','journal','write','people','ask'];
 let at='';
 function render(){
   const h=location.hash.slice(1)||'home',[v,id]=h.split(/-(.*)/s),name=V[v]?v:'home',y=main.scrollTop;
-  if(at!==h){pen='';answering=false;sure=false;adding=false}
+  if(at!==h){pen='';answering=false;sure=false;adding=false;if(ac.sure){ac.sure='';ac.err=''}}
   if(name!=='write'&&name!=='edit')D=null;
   main.innerHTML=V[name](id);main.scrollTop=at===h?y:0;
-  const tab={entry:'journal',for:'people',cat:'people',edit:'journal',more:'home'}[name]||name;
+  const tab={entry:'journal',for:'people',cat:'people',edit:'journal',more:'home',account:'home',privacy:'home'}[name]||name;
   nav.hidden=name==='write'||name==='edit';
   nav.setAttribute('aria-label',T.main);nav.innerHTML=TABS.map(k=>`<a href="#${k}" class="${k}" ${tab===k?'aria-current="page"':''}><span>${ic(k)}</span>${T.tabs[k]}</a>`).join('');
   if(name==='ask'){grow();if(at!==h)toEnd()}
@@ -767,6 +991,8 @@ const back=()=>depth>0?(depth-=2,history.back()):go('home');
 const current=()=>entry(at.split(/-(.*)/s)[1]);
 function change(fn){const b=JSON.stringify(db);fn();if(!save())db=JSON.parse(b);render()}
 const A={back,
+  acsend(){acSend()},acverify(){acVerify()},acback(){const e=ac.email,g=ac.agree;ac=form0();ac.email=e||ac.email;ac.agree=g;render()},syncnow(){sync()},
+  askout(){ac.sure='out';ac.err='';render()},askdel(){ac.sure='del';ac.err='';render()},outkeep(){signOut(false)},outwipe(){signOut(true)},delaccount(){deleteAccount()},
   star(){const e=current();change(()=>{e.star=!e.star;e.updated=Date.now()})},
   del(){const e=current(),i=db.entries.indexOf(e);db.entries.splice(i,1);
     if(!save()){db.entries.splice(i,0,e);return}
@@ -801,7 +1027,7 @@ const A={back,
   keepverse(b){const e={id:uid(),type:'verse',date:today(),title:'',text:b.dataset.text,ref:b.dataset.ref,subject:'',star:false,marks:{},answered:null,updated:Date.now()};
     db.entries.push(e);if(!save()){db.entries.pop();return}
     b.disabled=true;b.textContent=T.saved;toast(T.saved,()=>{db.entries=db.entries.filter(x=>x!==e);save();b.disabled=false;b.textContent=T.keepVerse})},
-  wipe(){if(!sure){sure=true;return render()}sure=false;db=fresh();save();put(DRAFT,null);go('home')},
+  wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();save();put(DRAFT,null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
     const name=`${lang==='fr'?'mes-pages-de-priere':'my-prayer-pages'}-${today()}.json`,f=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
@@ -828,12 +1054,14 @@ function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pres
 function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y}
 main.addEventListener('input',ev=>{
   if(ev.target.id==='my-name'){setPref('name',ev.target.value);return}
+  if(ev.target.id==='ac-email'){ac.email=ev.target.value;return}
   if(ev.target.id==='q'){F.q=ev.target.value;$('#list').innerHTML=list();return}
   if(ev.target.id==='ask-q'){chat.draft=ev.target.value;keepChat();grow();return}
   const f=ev.target.dataset.f;if(!f||!D)return;D[f]=ev.target.value;keep();
   if(f==='subject'){render2();if(D.subject==='+')$('#f-name').focus();else $('#f-subject').focus()}
 });
 main.addEventListener('change',async ev=>{
+  if(ev.target.id==='ac-agree'){ac.agree=ev.target.checked;return}
   if(ev.target.id==='p-cat'){const s=subj(ev.target.dataset.id),v=ev.target.value;change(()=>{s.cat=v});$('#p-cat').focus();toast(T.saved);return}
   if(ev.target.id!=='file'||!ev.target.files[0])return;
   try{const n=clean(JSON.parse(await ev.target.files[0].text()));let c=0;
@@ -860,17 +1088,20 @@ function lift(ok){if(!M)return;const m=M;M=null;if(ok){m.e.updated=Date.now();if
 addEventListener('pointerup',ev=>{if(M&&ev.pointerId===M.id)lift(true)});
 addEventListener('pointercancel',()=>lift(false));
 main.addEventListener('keydown',ev=>{
+  const step={'ac-email':'acsend','ac-code':'acverify'}[ev.target.id];if(step&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();A[step]();return}
   if(ev.target.id==='my-name'&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();ev.target.blur();return}
   const add={'c-new':'addcat','c-who':'addwho'}[ev.target.id];if(add&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$(`[data-act=${add}]`).click();return}
   if(ev.target.id==='ask-q'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&matchMedia('(pointer:fine)').matches){ev.preventDefault();ask();return}
   const w=pen&&ev.target.closest('#words [data-w]');if(!w||(ev.key!=='Enter'&&ev.key!==' '))return;ev.preventDefault();
   const e=current(),i=+w.dataset.w;M={e,from:i,base:e.marks,erase:e.marks[i]===pen};stroke(i);lift(true);
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&at==='home')render()}); // the app can stay open from morning to night
-addEventListener('storage',ev=>{if(ev.key===KEY&&!D){load();render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(at==='home')render();later(200)}); // the app can stay open from morning to night
+addEventListener('online',()=>later(500));
+addEventListener('storage',ev=>{if(ev.key===SIGNED&&CLOUD){me=jread(SIGNED);if(at==='account'||at==='more')render()}
+  if(ev.key===KEY&&!D){load();render()}});
 
 const first=STR[pref().lang]?pref().lang:(navigator.language||'').startsWith('fr')?'fr':'en';
-lang=first;load();setLang(first);setSize();setMode();render();
+lang=first;load();setLang(first);setSize();setMode();render();later(400);
 if(!PREVIEW&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
