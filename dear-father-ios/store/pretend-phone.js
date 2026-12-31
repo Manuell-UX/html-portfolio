@@ -1,0 +1,5 @@
+(()=>{const L=window.LOG={sets:[],store:JSON.parse(sessionStorage.nat||'{}'),perm:sessionStorage.perm||'prompt',ask:0,cover:null,share:[],scan:true,pend:[]};
+const pl={LocalNotifications:{checkPermissions:async()=>({display:L.perm}),requestPermissions:async()=>{L.ask++;if(L.perm==='prompt')L.perm=sessionStorage.perm=sessionStorage.answer||'granted';return{display:L.perm}},getPending:async()=>({notifications:L.pend}),cancel:async()=>{L.pend=[]},schedule:async o=>{L.pend=o.notifications;L.sets.push(o.notifications)},addListener:(n,f)=>{L.tap=id=>f({notification:{extra:{entry:id}}})}},
+Preferences:{set:async({key,value})=>{L.store[key]=value;sessionStorage.nat=JSON.stringify(L.store)},get:async({key})=>({value:L.store[key]??null})},
+Filesystem:{writeFile:async o=>{L.file=o;return{uri:'file:///x/'+o.path}}},Share:{share:async o=>{L.share.push(o)}},Guard:{langs:async()=>({list:sessionStorage.langs?JSON.parse(sessionStorage.langs):[...navigator.languages]}),can:async()=>({ok:true}),scan:async()=>({ok:L.scan}),cover:async o=>{L.cover=o.on}}};
+window.Capacitor={isNativePlatform:()=>true};window.capacitorExports={registerPlugin:n=>pl[n]}})()
