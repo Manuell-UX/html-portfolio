@@ -71,6 +71,23 @@ final class UseTheApp: XCTestCase {
         see("Lord, thank You"); shot("6-journal"); print("SEEN page kept after closing")
     }
 
+    /// The prayer at the top of Home changes, and the old one is found in the Journal.
+    func test6Heart() {
+        start("en")
+        ready()
+        for (i, words) in ["Hold my family close tonight.", "Thank You for peace at home."].enumerated() {
+            press(i == 0 ? "Add a prayer from my heart" : "Edit: Prayer of my heart")
+            let box = app.webViews.textViews.firstMatch
+            XCTAssert(box.waitForExistence(timeout: 10)); box.tap(); sleep(1)
+            if i == 1 { box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 40)) }
+            box.typeText(words); shot("13-heart-\(i)")
+            press("Save"); see(words); sleep(1)
+        }
+        shot("14-heart")
+        app.webViews.links["Journal"].firstMatch.tap()
+        see("Hold my family"); shot("15-heart-journal"); print("SEEN old prayer of the heart in the Journal")
+    }
+
     /// Runs last, because the lock stays on for whatever comes after it.
     func test9Lock() {
         start("en"); ready(); press("Settings"); sleep(1); shot("7-settings")
