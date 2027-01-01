@@ -57,6 +57,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 
 /* app shell */
 #app{height:100%;display:flex;flex-direction:column;container-type:size;background:var(--wall);position:relative;overflow:hidden}
+/* under the iPhone's clock: a strip that appears once the page has moved, so words never run into the time */
+#app::before{content:"";position:absolute;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--wallbar) 0 0/100cqw 100cqh no-repeat;z-index:4;opacity:0;pointer-events:none}#app.slid::before{opacity:1}
 main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:0}
 nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;border-top:1px solid var(--thin);background:light-dark(#0000,#141414);padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))}
 nav a{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);padding:4px 0;min-height:48px;border-radius:10px;white-space:nowrap}
@@ -194,7 +196,7 @@ svg.art,svg.scene{display:block;fill:#fff;color:var(--line-ink);stroke:var(--ol)
 .heart+.leaf,.hadd+.leaf{margin-top:18px}
 .heart h2{display:flex;align-items:center;gap:8px;margin-right:40px}:is(.heart,.hadd) .stamp{width:38px;flex:none;border-radius:9px}.heart h2 label{all:unset}
 .hpen{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--link)}.hpen svg{width:20px;height:20px}
-#heart-w{white-space:pre-line;overflow-wrap:anywhere}.heart textarea{min-height:130px;max-height:50vh}.heart .links{margin:6px 0 0}
+#heart-w{white-space:pre-line;overflow-wrap:anywhere}.heart{scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}.heart textarea{min-height:130px;max-height:38vh}.heart .links{margin:6px 0 0}
 .hadd{display:flex;align-items:center;gap:10px;position:relative;z-index:1;width:calc(100% - 40px);min-height:56px;margin:-54px 24px 0 16px;padding:6px 16px;background:var(--page);border:1px solid var(--thin);border-radius:6px;font-size:16px;font-weight:600;text-align:left}.hadd .t{flex:1}.hadd svg.i{width:20px;height:20px;flex:none;color:var(--link)}
 .leaf .meta{margin-top:10px;font-size:14px}
 .meta{color:var(--soft);font-size:15px}
@@ -889,6 +891,8 @@ function heartHTML(){
   if(!h)return`<button class="hadd" type="button" data-act="heartedit"><span class="stamp">${art('prayer')}</span><span class="t">${H.add}</span>${ic('plus')}</button>`;
   return`<section class="leaf heart"><h2><span class="stamp">${art('prayer')}</span>${H.title}</h2><button class="hpen" type="button" data-act="heartedit" aria-label="${T.edit}: ${H.title}">${ic('write')}</button><div class="ruled"><div class="${hAll?'':'clip'}" id="heart-w">${esc(h.text)}</div></div><button class="txt" type="button" id="heart-more" data-act="heartall" aria-expanded="${hAll}" ${hAll?'':'hidden'}>${hAll?H.less:H.all}</button></section>`;
 }
+// the keyboard is up: bring the whole box and its Save button above it, never half under the menu
+visualViewport?.addEventListener('resize',()=>{const t=$('#heart-t');if(t&&document.activeElement===t)t.closest('.heart').scrollIntoView({block:'start'})});
 const heartFit=()=>{const w=$('#heart-w');if(w&&!hAll)$('#heart-more').hidden=w.scrollHeight<=w.clientHeight+2};
 V.home=()=>{
   const e=lookBack(),s=e&&subj(e.subject);
@@ -1705,6 +1709,7 @@ $('#app').addEventListener('click',ev=>{
 });
 function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);($('#list').innerHTML=list(),showInks())}
 function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y;mountPaper();showVoices()}
+main.addEventListener('scroll',()=>$('#app').classList.toggle('slid',main.scrollTop>8),{passive:true});
 main.addEventListener('input',ev=>{
   if(ev.target.id==='heart-t'){keepHd(ev.target.value);return}
   if(ev.target.id==='my-name'){setPref('name',ev.target.value);return}
