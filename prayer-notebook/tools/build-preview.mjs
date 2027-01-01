@@ -30,4 +30,7 @@ swap(html.match(/const CLOUD=\{[^}]*\}/)?.[0] || 'const CLOUD=null', `const CLOU
   };
   return{url,key:'preview'};
 })()`);
+// Prayer groups are only an idea so far: they are added here, to the preview, and index.html does not have them.
+swap("\nconst first=STR[pref().lang]", '\n' + readFileSync(new URL('./groups-preview.js', import.meta.url), 'utf8').replaceAll('</script', '<\\/script') + "\nconst first=STR[pref().lang]");
+swap("past:'journal'}[name]||name;", "past:'journal',group:'people',newgroup:'people',join:'people'}[name]||name;");
 writeFileSync(out, html);
