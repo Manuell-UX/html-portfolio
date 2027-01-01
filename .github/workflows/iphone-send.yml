@@ -1,0 +1,39 @@
+# Signs the iPhone app and sends it to App Store Connect (TestFlight). It does not ask for review or release anything.
+# It runs only when dear-father-ios/SEND.txt changes on a claude/ branch. The Apple key lives in this repository's secrets.
+name: Send the iPhone app to Apple
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['dear-father-ios/SEND.txt']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-send
+jobs:
+  send:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: dear-father-ios
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run sync && git diff --exit-code -- ios
+      - name: Build (not signed yet)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath /tmp/App.xcarchive CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO archive | grep -E "error|ARCHIVE"
+      - name: Sign and send
+        env:
+          KEY: ${{ secrets.APPLE_KEY }}
+          KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -o pipefail
+          for v in KEY KEY_ID ISSUER_ID TEAM_ID; do [ -n "${!v}" ] || { echo "The secret APPLE_$v is missing"; exit 1; }; done
+          umask 077; F=$RUNNER_TEMP/apple.p8; printf '%s\n' "$KEY" > $F; trap 'rm -f $F' EXIT
+          plutil -insert teamID -string "$TEAM_ID" ExportOptions.plist
+          xcodebuild -exportArchive -archivePath /tmp/App.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath /tmp/sent -allowProvisioningUpdates -authenticationKeyPath $F -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" 2>&1 | grep -E "error|Error|EXPORT|Upload|upload"
