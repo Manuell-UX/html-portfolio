@@ -32,7 +32,7 @@
         const all = [];
         for (let i = 0; i < 7 && all.length < MOST; i++) for (const p of per) if (p[i]) all.push(p[i]); // every reminder gets its first bell before any gets a second
         const from = old.some(n => n.id <= 100) ? 101 : 1; // never the numbers just cancelled: iOS removes those in the background, and could take the new ones with them
-        const notifications = all.slice(0, MOST).map((x, i) => ({ id: from + i, title: words.title, body: words.body, sound: 'default', schedule: { on: x.on }, extra: { entry: x.entry } }));
+        const notifications = all.slice(0, MOST).map((x, i) => ({ id: from + i, title: words.title, body: words.body, sound: 'bell.wav', schedule: { on: x.on }, extra: { entry: x.entry } }));
         if (notifications.length) await Bells.schedule({ notifications });
         return true;
       });
