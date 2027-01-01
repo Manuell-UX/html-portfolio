@@ -48,7 +48,12 @@ final class UseTheApp: XCTestCase {
         app.launch()
     }
     /// The first start on a cold simulated iPhone is slow, and a tap during the opening words only skips them.
-    func ready() { _ = find("Write", 90); sleep(6) }
+    func ready() {
+        _ = find("Write", 90); sleep(6)
+        let words = app.webViews.staticTexts.matching(NSPredicate(format: "label ==[c] 'Dear Father' OR label ==[c] 'Cher Père' OR label ==[c] 'Papa Bondye'")).firstMatch
+        for _ in 0..<30 where words.exists { sleep(1) }
+        sleep(1)
+    }
 
     func test1WriteAndRemind() {
         start("en")
