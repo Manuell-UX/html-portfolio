@@ -191,6 +191,11 @@ svg.art,svg.scene{display:block;fill:#fff;color:var(--line-ink);stroke:var(--ol)
 .ruled{font-size:17px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
 .clip{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .rib{position:absolute;top:-1px;right:18px;width:14px;height:36px;background:var(--cr);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.heart+.leaf,.hadd+.leaf{margin-top:18px}
+.heart h2{display:flex;align-items:center;gap:8px;margin-right:40px}:is(.heart,.hadd) .stamp{width:38px;flex:none;border-radius:9px}.heart h2 label{all:unset}
+.hpen{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--link)}.hpen svg{width:20px;height:20px}
+#heart-w{white-space:pre-line;overflow-wrap:anywhere}.heart textarea{min-height:130px;max-height:50vh}.heart .links{margin:6px 0 0}
+.hadd{display:flex;align-items:center;gap:10px;position:relative;z-index:1;width:calc(100% - 40px);min-height:56px;margin:-54px 24px 0 16px;padding:6px 16px;background:var(--page);border:1px solid var(--thin);border-radius:6px;font-size:16px;font-weight:600;text-align:left}.hadd .t{flex:1}.hadd svg.i{width:20px;height:20px;flex:none;color:var(--link)}
 .leaf .meta{margin-top:10px;font-size:14px}
 .meta{color:var(--soft);font-size:15px}
 .ok{display:inline-flex;gap:5px;align-items:center;font-weight:600;color:var(--okay)}
@@ -271,7 +276,7 @@ main,nav{--side:max(28px,calc((100cqw - 720px)/2))}main:has(.kinds){--side:max(2
 .bar{padding-left:max(10px,calc(var(--side) - 14px));padding-right:max(10px,calc(var(--side) - 14px))}
 nav{padding-left:max(6px,calc((100cqw - 640px)/2));padding-right:max(6px,calc((100cqw - 640px)/2))}
 .shelf{margin-left:calc(var(--side)*-1);margin-right:calc(var(--side)*-1);padding-left:var(--side);padding-right:var(--side)}
-.leaf{margin-left:var(--side);margin-right:var(--side)}
+.leaf,.hadd{margin-left:var(--side);margin-right:var(--side)}.hadd{width:calc(100% - 2*var(--side))}
 .top.cover{--sw:min(100cqw,640px,66cqh);padding-bottom:calc(var(--sw)*.56)}
 .top.cover .scene{width:var(--sw);left:calc((100% - var(--sw))/2);height:calc(var(--sw)*.667);-webkit-mask:none;mask:none}
 .branch{width:min(600px,100%);margin:-30px auto -20px}#tree-say{left:var(--side);bottom:calc(var(--sw)*.26);width:170px;font-size:16px}#tree-say strong{font-size:19px}.treetap{right:calc((100% - var(--sw))/2);bottom:calc(var(--sw)*.15);width:calc(var(--sw)*.62);height:calc(var(--sw)*.46)}
@@ -323,7 +328,7 @@ const RULES=null; // the preview build puts the helper's instructions here; the 
 const STR={
 en:{
  app:'Dear Father',main:'Main',language:'Language',settings:'Settings',
- guide:['New: your olive tree on Home grows with every page. Tap it to remember an answered prayer.','New: Home has Gratitude, for the blessings of each day.','New: tap Praying for to see My life: marriage, children, healing and more.','New: open a prayer to add a Bible verse or a reminder.','New: tap Look back at the bottom of Home.','New: in Settings, choose a color, or lock the app with a code.','New: tap Write, then Write by hand, to use a pen, a finger or the mouse.','New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
+ guide:['New: keep a prayer from your heart at the top of Home, and change it at any time.','New: your olive tree on Home grows with every page. Tap it to remember an answered prayer.','New: Home has Gratitude, for the blessings of each day.','New: tap Praying for to see My life: marriage, children, healing and more.','New: open a prayer to add a Bible verse or a reminder.','New: tap Look back at the bottom of Home.','New: in Settings, choose a color, or lock the app with a code.','New: tap Write, then Write by hand, to use a pen, a finger or the mouse.','New: the app speaks Haitian Creole. Choose Kreyòl in Settings.','New: Home greets you by name. Type yours in Settings.','New: tap a book on the Journal shelf to open that year.','New: tap Settings on Home to change the language, or light and dark.','Tap the page on Home to open a prayer from 5 years ago.','Pick a marker colour and slide across the words.','Tap Ask to put a Bible question to the AI helper.','Tap Write to add your own prayer.'],
  guideNote:'This is a preview. The people and prayers in it are made up. Verses are from the King James Version.',
  tabs:{home:'Home',journal:'Journal',write:'Write',people:'Praying for',ask:'Ask'},
  type:{prayer:'Prayer',verse:'Verse',word:'God shared',thanks:'Gratitude',reflect:'Reflection'},
@@ -375,6 +380,7 @@ en:{
   ['How long',['We keep your pages until you delete them or your account. Safety copies can keep them for a few more days, then they are erased too.']],
   ['Your rights',['You can read and correct your pages in the app, take them with you with a backup file, and stop at any time by deleting your account, in Settings.',`Questions or requests: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(contact email to be added)'}. You can also complain to the privacy office where you live, if there is one: for example the Office of the Privacy Commissioner in Canada, or the Commission d’accès à l’information in Quebec.`]]]},
  tagline:'Every prayer begins with You.',
+ hp:{title:'Prayer of my heart',add:'Add a prayer from my heart',hint:'What is on your heart right now? You can change it at any time.',remove:'Remove',gone:'Moved to your Journal',kept:'Saved. Your old prayer is in the Journal.',note:'When you write a new prayer, the old one goes to your Journal.',all:'Read it all',less:'Show less'},
  life:'My life',lifeText:'Prayers about your own life, by category.',topic:'Category (optional)',noTopic:'No category',lifeEmpty:'Nothing here yet',lifeHint:'Write a prayer below, or choose this category when you write a page.',
  remind:{title:'Remind me to pray',every:{day:'Every day',week:'Every week',once:'One time'},how:'How often',time:'Time',day:'Starting on',save:'Save the reminder',del:'Remove the reminder',line:(k,wd,d,t)=>({day:`Every day at ${t}`,week:`Every ${wd} at ${t}`,once:`${d} at ${t}`}[k]),
   today:'Pray today',did:'I prayed',doneToday:'You prayed for this today.',done:'Marked as prayed today',note:'This prayer will also wait for you on Home.',ring:'To make your phone ring, add it to your calendar. The title of the prayer will show there.',google:'Add to Google Calendar',ics:'Add to iPhone or another calendar',phone:'Your phone will ring at this time.',denied:'Notifications are off, so your phone will not ring. To turn them on, open Settings on your phone, then Notifications, then Dear Father.',body:'A prayer is waiting for you.',share:'Share this page',plain:'Time to pray',bad:'Choose a day and a time.',saved:'Reminder saved',gone:'Reminder removed'},
@@ -405,7 +411,7 @@ en:{
 },
 fr:{
  app:'Cher Père',main:'Navigation',language:'Langue',settings:'Réglages',
- guide:['Nouveau : votre olivier, sur l’accueil, grandit avec chaque page. Touchez-le pour revoir une prière exaucée.','Nouveau : l’accueil propose Gratitude, pour les bénédictions de chaque jour.','Nouveau : touchez Prier pour, et voyez Ma vie : mariage, enfants, guérison et plus.','Nouveau : ouvrez une prière pour ajouter un verset ou un rappel.','Nouveau : touchez Regarder en arrière en bas de l’accueil.','Nouveau : dans Réglages, choisissez une couleur, ou verrouillez l’application avec un code.','Nouveau : touchez Écrire, puis À la main, pour écrire au stylet, au doigt ou à la souris.','Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
+ guide:['Nouveau : gardez une prière de votre cœur en haut de l’accueil, et changez-la à tout moment.','Nouveau : votre olivier, sur l’accueil, grandit avec chaque page. Touchez-le pour revoir une prière exaucée.','Nouveau : l’accueil propose Gratitude, pour les bénédictions de chaque jour.','Nouveau : touchez Prier pour, et voyez Ma vie : mariage, enfants, guérison et plus.','Nouveau : ouvrez une prière pour ajouter un verset ou un rappel.','Nouveau : touchez Regarder en arrière en bas de l’accueil.','Nouveau : dans Réglages, choisissez une couleur, ou verrouillez l’application avec un code.','Nouveau : touchez Écrire, puis À la main, pour écrire au stylet, au doigt ou à la souris.','Nouveau : l’application parle créole haïtien. Choisissez Kreyòl dans Réglages.','Nouveau : l’accueil vous salue par votre prénom. Écrivez le vôtre dans Réglages.','Nouveau : touchez un livre de l’étagère du Journal pour ouvrir cette année.','Nouveau : touchez Réglages sur l’accueil pour changer la langue, ou le mode clair ou sombre.','Touchez la page de l’accueil pour ouvrir une prière d’il y a 5 ans.','Choisissez une couleur et glissez sur les mots.','Touchez Question pour interroger l’aide biblique IA.','Touchez Écrire pour ajouter votre prière.'],
  guideNote:'Ceci est un aperçu. Les personnes et les prières sont inventées. Les versets viennent de la Bible Louis Segond 1910.',
  tabs:{home:'Accueil',journal:'Journal',write:'Écrire',people:'Prier pour',ask:'Question'},
  type:{prayer:'Prière',verse:'Verset',word:'Parole reçue',thanks:'Gratitude',reflect:'Réflexion'},
@@ -457,6 +463,7 @@ fr:{
   ['Combien de temps',['Nous gardons vos pages jusqu’à ce que vous les supprimiez, ou que vous supprimiez votre compte. Des copies de sécurité peuvent les garder quelques jours de plus, puis elles sont effacées aussi.']],
   ['Vos droits',['Vous pouvez lire et corriger vos pages dans l’application, les emporter avec une sauvegarde, et arrêter à tout moment en supprimant votre compte, dans Réglages.',`Questions ou demandes : ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(e-mail de contact à ajouter)'}. Vous pouvez aussi vous plaindre auprès de l’organisme qui protège la vie privée là où vous vivez, s’il y en a un : par exemple le Commissariat à la protection de la vie privée au Canada, ou la Commission d’accès à l’information au Québec.`]]]},
  tagline:'Chaque prière commence avec Toi.',
+ hp:{title:'La prière de mon cœur',add:'Ajouter une prière de mon cœur',hint:'Qu’avez-vous sur le cœur en ce moment ? Vous pouvez la changer à tout moment.',remove:'Retirer',gone:'Déplacée dans votre journal',kept:'Enregistré. L’ancienne prière est dans votre journal.',note:'Quand vous écrivez une nouvelle prière, l’ancienne va dans votre journal.',all:'Tout lire',less:'Réduire'},
  life:'Ma vie',lifeText:'Les prières pour votre propre vie, par catégorie.',topic:'Catégorie (facultatif)',noTopic:'Sans catégorie',lifeEmpty:'Rien ici pour l’instant',lifeHint:'Écrivez une prière ci-dessous, ou choisissez cette catégorie en écrivant une page.',
  remind:{title:'Me rappeler de prier',every:{day:'Chaque jour',week:'Chaque semaine',once:'Une fois'},how:'Fréquence',time:'Heure',day:'À partir du',save:'Enregistrer le rappel',del:'Retirer le rappel',line:(k,wd,d,t)=>({day:`Chaque jour à ${t}`,week:`Chaque ${wd} à ${t}`,once:`Le ${d} à ${t}`}[k]),
   today:'À prier aujourd’hui',did:'J’ai prié',doneToday:'Vous avez prié pour cela aujourd’hui.',done:'C’est noté : vous avez prié aujourd’hui',note:'Cette prière vous attendra aussi sur l’accueil.',ring:'Pour que votre téléphone sonne, ajoutez le rappel à votre calendrier. Le titre de la prière y sera visible.',google:'Ajouter à Google Agenda',ics:'Ajouter à l’iPhone ou à un autre calendrier',phone:'Votre téléphone sonnera à cette heure.',denied:'Les notifications sont désactivées, donc votre téléphone ne sonnera pas. Pour les activer, ouvrez les Réglages du téléphone, puis Notifications, puis Cher Père.',body:'Une prière vous attend.',share:'Partager cette page',plain:'Un moment pour prier',bad:'Choisissez un jour et une heure.',saved:'Rappel enregistré',gone:'Rappel retiré'},
@@ -487,7 +494,7 @@ fr:{
 },
 ht:{
  app:'Papa Bondye',main:'Navigasyon',language:'Lang',settings:'Reglaj',
- guide:['Nouvo: pye oliv ou a, sou akèy la, grandi ak chak paj. Touche l pou sonje yon lapriyè Bondye reponn.','Nouvo: akèy la gen Rekonesans, pou benediksyon chak jou.','Nouvo: touche Priye pou, pou wè Lavi mwen: maryaj, timoun, gerizon ak lòt ankò.','Nouvo: ouvri yon lapriyè pou ajoute yon vèsè oswa yon rapèl.','Nouvo: touche Gade chemen ou fè a, anba nèt sou akèy la.','Nouvo: nan Reglaj, chwazi yon koulè, oswa mete yon kòd sou aplikasyon an.','Nouvo: touche Ekri, epi Ekri alamen, pou ekri ak yon plim, dwèt ou oswa sourit la.','Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
+ guide:['Nouvo: mete yon lapriyè ki sou kè ou anlè akèy la, epi chanje l nenpòt lè.','Nouvo: pye oliv ou a, sou akèy la, grandi ak chak paj. Touche l pou sonje yon lapriyè Bondye reponn.','Nouvo: akèy la gen Rekonesans, pou benediksyon chak jou.','Nouvo: touche Priye pou, pou wè Lavi mwen: maryaj, timoun, gerizon ak lòt ankò.','Nouvo: ouvri yon lapriyè pou ajoute yon vèsè oswa yon rapèl.','Nouvo: touche Gade chemen ou fè a, anba nèt sou akèy la.','Nouvo: nan Reglaj, chwazi yon koulè, oswa mete yon kòd sou aplikasyon an.','Nouvo: touche Ekri, epi Ekri alamen, pou ekri ak yon plim, dwèt ou oswa sourit la.','Nouvo: aplikasyon an pale kreyòl. Chwazi lang ou nan Reglaj.','Nouvo: akèy la salye ou ak non ou. Ekri non ou nan Reglaj.','Nouvo: touche yon liv sou etajè Jounal la pou ouvri ane sa a.','Nouvo: touche Reglaj sou akèy la pou chanje lang lan, oswa koulè klè ak fonse.','Touche paj ki sou akèy la pou ouvri yon lapriyè ki gen 5 an.','Chwazi yon koulè epi glise dwèt ou sou mo yo.','Touche Kesyon pou poze asistan IA a yon kesyon sou Bib la.','Touche Ekri pou ajoute pwòp lapriyè ou.'],
  guideNote:'Sa a se yon apèsi. Moun yo ak lapriyè yo envante. Vèsè yo soti nan Bib La (1985).',
  tabs:{home:'Akèy',journal:'Jounal',write:'Ekri',people:'Priye pou',ask:'Kesyon'},
  type:{prayer:'Lapriyè',verse:'Vèsè',word:'Sa Bondye di',thanks:'Rekonesans',reflect:'Refleksyon'},
@@ -539,6 +546,7 @@ ht:{
   ['Konbyen tan',['Nou kenbe paj ou yo jiskaske ou efase yo, oswa ou efase kont ou. Kopi sekirite yo ka kenbe yo kèk jou anplis, epi yo efase tou.']],
   ['Dwa ou',['Ou ka li epi korije paj ou yo nan aplikasyon an, pran yo ak ou nan yon kopi, epi sispann nenpòt lè si ou efase kont ou, nan Reglaj.',`Kesyon oswa demann: ${o.email?`<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:'(imèl kontak la ap vini)'}. Ou ka pote plent tou nan biwo ki pwoteje vi prive kote w ap viv la, si gen youn: pa egzanp Commissariat à la protection de la vie privée nan Kanada, oswa Commission d’accès à l’information nan Kebèk.`]]]},
  tagline:'Chak lapriyè kòmanse avèk Ou.',
+ hp:{title:'Lapriyè ki sou kè mwen',add:'Ajoute yon lapriyè ki sou kè mwen',hint:'Kisa ki sou kè ou kounye a? Ou ka chanje l nenpòt lè.',remove:'Retire l',gone:'Lapriyè a nan jounal ou kounye a',kept:'Anrejistre. Ansyen lapriyè a nan jounal ou.',note:'Lè ou ekri yon nouvo lapriyè, ansyen an ale nan jounal ou.',all:'Li tout',less:'Montre mwens'},
  life:'Lavi mwen',lifeText:'Lapriyè sou pwòp lavi ou, pa kategori.',topic:'Kategori (si ou vle)',noTopic:'San kategori',lifeEmpty:'Poko gen anyen isit la',lifeHint:'Ekri yon lapriyè anba a, oswa chwazi kategori sa a lè w ap ekri yon paj.',
  remind:{title:'Fè m sonje priye',every:{day:'Chak jou',week:'Chak semèn',once:'Yon fwa'},how:'Konbyen fwa',time:'Lè',day:'Apati de',save:'Anrejistre rapèl la',del:'Retire rapèl la',line:(k,wd,d,t)=>({day:`Chak jou a ${t}`,week:`Chak ${wd} a ${t}`,once:`Le ${d} a ${t}`}[k]),
   today:'Pou priye jodi a',did:'Mwen priye',doneToday:'Ou priye pou sa jodi a.',done:'Nou make ou priye jodi a',note:'Lapriyè sa a ap tann ou sou akèy la tou.',ring:'Pou telefòn ou sonnen, ajoute rapèl la nan kalandriye ou. Tit lapriyè a ap parèt ladan l.',google:'Ajoute nan Google Calendar',ics:'Ajoute nan iPhone oswa yon lòt kalandriye',phone:'Telefòn ou ap sonnen lè sa a.',denied:'Notifikasyon yo fèmen, kidonk telefòn ou p ap sonnen. Pou w limen yo, ouvri Settings (Réglages) nan telefòn ou, epi Notifications, epi Papa Bondye.',body:'Gen yon lapriyè k ap tann ou.',share:'Pataje paj sa a',plain:'Lè pou priye',bad:'Chwazi yon jou ak yon lè.',saved:'Rapèl la anrejistre',gone:'Rapèl la retire'},
@@ -621,7 +629,7 @@ function ago(s){
 const START=['family','friends','pastors','group','partners'];
 const LIFE=['marriage','motherhood','children','finances','healing','career','growth'];
 const lifeCats=()=>LIFE.map(id=>({id,name:'',life:1}));
-const fresh=()=>({v:2,cats:[...START.map(id=>({id,name:''})),...lifeCats()],subjects:[],entries:[]});
+const fresh=()=>({v:2,cats:[...START.map(id=>({id,name:''})),...lifeCats()],subjects:[],entries:[],heart:null});
 let db=fresh(),broken=false;
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);if(PHONE&&k===KEY)copyLater();return true}catch{return false}};
@@ -634,6 +642,8 @@ function tidyEntry(e){return e&&okId(e.id)&&isDate(e.date)&&TYPE[e.type]?{id:e.i
   subject:okId(e.subject)?e.subject:'',star:!!e.star,
   marks:Object.fromEntries(Object.entries(e.marks||{}).filter(([k,c])=>/^\d+$/.test(k)&&['y','p','b'].includes(c))),
   ink:okId(e.ink)?e.ink:'',voice:okId(e.voice)?e.voice:'',topic:okId(e.topic)?e.topic:'',verses:tidyVerses(e.verses),remind:tidyRemind(e.remind),season:/^\d{4}$/.test(e.season)?String(e.season):'',answered:e.answered&&isDate(e.answered.date)?{date:e.answered.date,note:String(e.answered.note||'')}:null,updated:+e.updated||0}:null}
+// The prayer of the heart: one short text at the top of Home that its owner changes at any time. It is not a page of the journal.
+function tidyHeart(h){return h&&typeof h.text==='string'&&h.text.trim()?{id:'heart',text:h.text,updated:+h.updated||0}:null}
 function clean(o){ // accept only well-formed records, from storage or a backup file
   if(!o||!Array.isArray(o.entries)||!Array.isArray(o.subjects))throw Error('not a notebook');
   const cats=Array.isArray(o.cats)?o.cats.map(tidyCat).filter(Boolean):fresh().cats;
@@ -641,7 +651,7 @@ function clean(o){ // accept only well-formed records, from storage or a backup 
   const subjects=o.subjects.map(tidySubject).filter(Boolean),entries=o.entries.map(tidyEntry).filter(Boolean);
   for(const s of subjects)if(!cats.some(c=>c.id===s.cat))s.cat='';
   for(const e of entries){if(!subjects.some(s=>s.id===e.subject))e.subject='';if(!cats.some(c=>c.id===e.topic&&c.life))e.topic=''}
-  return{v:2,cats,subjects,entries};
+  return{v:2,cats,subjects,entries,heart:tidyHeart(o.heart)};
 }
 function load(){
   const raw=read(KEY);
@@ -871,12 +881,22 @@ function lookBack(){
 const OLD=CLOUD&&location.hostname==='manuell-ux.github.io',NEW='https://dearfatherapp.com/';
 const movedHTML=()=>{const M=T.moved,on=signedIn(),any=db.entries.length||db.subjects.length;
   return`<section class="answer moved"><h2>${M.title}</h2><p>${on?M.ready:any?M.make:M.plain}</p>${any&&!on?`<a class="btn" href="#account">${T.acc.open}</a>`:''}<a class="btn${any&&!on?' line':''}" href="${NEW}" target="_blank" rel="noopener">${M.open}</a></section>`};
+const HEART=KEY+'-heart';let hd=read(HEART),hAll=false; // hd: the words being written now, kept if the phone closes the app
+const keepHd=v=>{hd=v;put(HEART,v)};
+function heartHTML(){
+  const h=db.heart,H=T.hp;
+  if(hd!=null)return`<section class="leaf heart"><h2><label for="heart-t">${H.title}</label></h2><textarea id="heart-t" rows="5" maxlength="5000" placeholder="${H.hint}">${esc(hd)}</textarea><button class="btn" type="button" data-act="heartsave">${T.save}</button><p class="links"><button class="txt" type="button" data-act="heartcancel">${T.acc.cancel}</button>${h?`<button class="txt" type="button" data-act="heartdel">${H.remove}</button>`:''}</p>${h?`<p class="meta">${H.note}</p>`:''}</section>`;
+  if(!h)return`<button class="hadd" type="button" data-act="heartedit"><span class="stamp">${art('prayer')}</span><span class="t">${H.add}</span>${ic('plus')}</button>`;
+  return`<section class="leaf heart"><h2><span class="stamp">${art('prayer')}</span>${H.title}</h2><button class="hpen" type="button" data-act="heartedit" aria-label="${T.edit}: ${H.title}">${ic('write')}</button><div class="ruled"><div class="${hAll?'':'clip'}" id="heart-w">${esc(h.text)}</div></div><button class="txt" type="button" id="heart-more" data-act="heartall" aria-expanded="${hAll}" ${hAll?'':'hidden'}>${hAll?H.less:H.all}</button></section>`;
+}
+const heartFit=()=>{const w=$('#heart-w');if(w&&!hAll)$('#heart-more').hidden=w.scrollHeight<=w.clientHeight+2};
 V.home=()=>{
   const e=lookBack(),s=e&&subj(e.subject);
   const open=db.subjects.map(s=>({s,l:db.entries.filter(x=>x.subject===s.id&&x.type==='prayer'&&!x.answered)})).filter(x=>x.l.length)
     .map(x=>({...x,first:x.l.reduce((a,b)=>a.date<b.date?a:b)})).sort((a,b)=>a.first.date.localeCompare(b.first.date));
   const a=e&&ago(e.date),me=myName(),now=db.entries.filter(due).sort((x,y)=>x.remind.time.localeCompare(y.remind.time));
   return`<header class="top cover"><div class="tools"><span>${esc(cap(fmt(today(),{weekday:'long',day:'numeric',month:'long'})))}</span><a href="#more">${ic('gear')}${T.settings}</a></div><h1>${greeting()}${me?`,<span class="me-name">${esc(me)}</span>`:''}</h1>${!me&&!pref().seen?`<a class="txt addname" href="#more">${T.addName}</a>`:''}<p id="tree-say" aria-live="polite">${treeSay()}</p>${scene()}<button class="treetap" type="button" data-act="tree" aria-label="${T.tree.label}"></button></header>
+${heartHTML()}
 ${e?`<a class="leaf" href="#entry-${e.id}">${e.star?'<i class="rib"></i>':''}<h2>${esc(cap(a))}, ${esc(T.you(e.type,s?.name))}</h2>${e.text||!e.ink&&!e.voice?`<div class="ruled"><div class="clip">${wordsHTML(e)}</div></div>`:e.ink?inkHTML(e.ink,1):`<p class="vo">${ic('mic')}${T.voice.page}</p>`}<p class="meta">${e.answered?`<span class="ok">${ic('check')}${esc(T.answeredOn(long(e.answered.date)))}</span>`:esc(long(e.date))}</p></a>`
 :db.entries.length?`<a class="leaf" href="#write"><h2>${T.heart}</h2><p class="meta">${T.later}</p></a>`
 :`<a class="leaf" href="#write"><i class="rib"></i><h2>${T.first}</h2><p class="tag">${T.tagline}</p><div class="ruled">${T.vision}</div><p class="meta">${T.visionRef}</p><span class="btn">${T.firstBtn}</span></a>`}
@@ -1216,11 +1236,28 @@ function changes(st){
     const data=TIDY[k](o);if(!data)continue;const key=k+o.id,b=st.base[key],h=sum(data);seen[key]=1;
     if(!b||b[1]!==h)out.push({k,id:o.id,rev:b?b[0]:0,data,h});
   }
+  if(db.heart){const data=tidyHeart(db.heart),b=st.base.cheart,h=sum(data);seen.cheart=1;if(!b||b[1]!==h)out.push({k:'c',id:'heart',rev:b?b[0]:0,data,h})} // travels among the categories
   for(const id of inkIds()){const key='i'+id,b=st.base[key];seen[key]=1;if(!b?.[1]&&!noInk.has(id))out.push({k:'i',id,rev:b?b[0]:0,data:1,h:'1'})} // after its page
   for(const key in st.base)if(!seen[key]&&st.base[key][1])out.push({k:key[0],id:key.slice(1),rev:st.base[key][0],data:null,h:''});
   return out;
 }
+// An old prayer of the heart becomes a page of the journal. Its id comes from its words, so two phones that keep the same one make one page.
+function heartToPage(h){
+  const t=h.updated||Date.now(),id='h'+t.toString(36)+sum(h.text);if(entry(id))return'';
+  db.entries.push(tidyEntry({id,type:'prayer',date:iso(new Date(t)),title:T.hp.title,text:h.text,updated:t}));return id;
+}
+// A small correction is still the same prayer: at most two of its words, or one in five, are gone.
+const samePrayer=(old,now)=>{const w=x=>x.toLowerCase().split(/\s+/).filter(Boolean),left=w(now),a=w(old);let gone=0;for(const x of a){const i=left.indexOf(x);if(i<0)gone++;else left.splice(i,1)}return gone<a.length&&gone<=Math.max(2,a.length/5)};
+function takeHeart(st,row){
+  const theirs=tidyHeart(row.data),th=theirs?sum(theirs):'',b=st.base.cheart,mine=tidyHeart(db.heart),mh=mine?sum(mine):'';
+  st.base.cheart=[row.rev,th];if(st.sent.cheart===th||mh===th)return false;
+  if(mh===(b?b[1]:'')||!mine){db.heart=theirs;return true}
+  if(!theirs)return false; // removed there, changed here: keep
+  const [win,lost]=mine.updated>theirs.updated?[mine,theirs]:[theirs,mine]; // changed on two phones: the newest stays on Home, the other goes to the journal
+  db.heart=win;if(win.text.trim()!==lost.text.trim())heartToPage(lost);return true;
+}
 function takeRow(st,row){
+  if(row.k==='c'&&row.id==='heart')return takeHeart(st,row);
   const k=row.k,l=db[LISTS[k]],key=k+row.id;if(!l)return false;
   const theirs=row.data?TIDY[k]({...row.data,id:row.id}):null,th=theirs?sum(theirs):'',b=st.base[key];
   if(st.sent[key]===th){st.base[key]=[row.rev,th];return false} // our own change, saved
@@ -1263,6 +1300,7 @@ function sync(){
 }
 async function syncNow(){
   let st=jread(SYNC);if(!st||st.id!==me.id)st={id:me.id,rev:0,base:{},sent:{},at:0};
+  if(!st.heart){if(st.base.cheart)st.rev=0;st.heart=1} // an older version of the app passed over the prayer of the heart: ask again
   const who=me.id;let more=!st.at,shown=false; // the first visit only looks, before adding anything
   for(let n=0;n<400;n++){
     const all=n===0&&!st.at||more?[]:changes(st),out=[];let size=0;
@@ -1333,7 +1371,7 @@ async function acVerify(){
 }
 function signOut(wipe){
   const old=me;clearTimeout(syncT);me=null;put(SIGNED,null);
-  if(wipe){db=fresh();put(KEY,JSON.stringify(db));put(SYNC,null);put(DRAFT,null);A.newtalk();inkSeen.clear();inkKeys().then(l=>l.forEach(inkDel))}
+  if(wipe){db=fresh();keepHd(null);put(KEY,JSON.stringify(db));put(SYNC,null);put(DRAFT,null);A.newtalk();inkSeen.clear();inkKeys().then(l=>l.forEach(inkDel))}
   ac=form0();ac.email='';render();
   if(old&&!old.out)http('/auth/v1/logout?scope=local',{},old.access).catch(()=>{});
 }
@@ -1558,7 +1596,7 @@ function render(){
   nav.hidden=name==='write'||name==='edit';
   nav.setAttribute('aria-label',T.main);nav.innerHTML=TABS.map(k=>`<a href="#${k}" class="${k}" ${tab===k?'aria-current="page"':''}><span>${ic(k)}</span>${T.tabs[k]}</a>`).join('');
   if(name==='ask'){grow();if(at!==h)toEnd()}
-  if(at&&at!==h)main.focus({preventScroll:true});at=h;bells();if(name==='home'){told=0;if(!$('#open'))treeNews()}
+  if(at&&at!==h)main.focus({preventScroll:true});at=h;bells();if(name==='home'){heartFit();told=0;if(!$('#open'))treeNews()}
 }
 let depth=0;
 addEventListener('hashchange',()=>{depth++;render()});
@@ -1568,6 +1606,15 @@ const back=()=>depth>0?(depth-=2,history.back()):go('home');
 const current=()=>entry(at.split(/-(.*)/s)[1]);
 function change(fn){const b=JSON.stringify(db);fn();if(!save())db=JSON.parse(b);render()}
 const A={back,
+  heartedit(){keepHd(db.heart?.text||'');render();const t=$('#heart-t');t.focus();t.setSelectionRange(t.value.length,t.value.length)},
+  heartcancel(){keepHd(null);render()},
+  heartsave(){const t=(hd||'').trim();if(!t){if(db.heart)return A.heartdel();return A.heartcancel()}
+    const was=db.heart,b=JSON.stringify(db);let kept='';
+    if(was?.text!==t){if(was&&!samePrayer(was.text,t))kept=heartToPage(was);db.heart={id:'heart',text:t,updated:Date.now()};if(!save()){db=JSON.parse(b);return}}
+    keepHd(null);hAll=false;render();toast(kept?T.hp.kept:T.saved)},
+  heartdel(){const was=db.heart,b=JSON.stringify(db),id=heartToPage(was);db.heart=null;if(!save()){db=JSON.parse(b);return}
+    keepHd(null);hAll=false;render();toast(T.hp.gone,()=>{if(id)db.entries=db.entries.filter(e=>e.id!==id);db.heart={...was,updated:Date.now()};save();render()})},
+  heartall(){hAll=!hAll;render()},
   inkundo(){if(!past.length)return;next.push(sheet.s);sheet.s=past.pop();drawSheet();keepInk()},inkredo(){if(!next.length)return;past.push(sheet.s);sheet.s=next.pop();drawSheet();keepInk()},
   acsend(){acSend()},acverify(){acVerify()},acback(){const e=ac.email,g=ac.agree;ac=form0();ac.email=e||ac.email;ac.agree=g;render()},syncnow(){sync()},
   askout(){ac.sure='out';ac.err='';render()},askdel(){ac.sure='del';ac.err='';render()},outkeep(){signOut(false)},outwipe(){signOut(true)},delaccount(){deleteAccount()},
@@ -1627,7 +1674,7 @@ const A={back,
   keepverse(b){const e={id:uid(),type:'verse',date:today(),title:'',text:b.dataset.text,ref:b.dataset.ref,subject:'',star:false,marks:{},answered:null,updated:Date.now()};
     db.entries.push(e);if(!save()){db.entries.pop();return}
     b.disabled=true;b.textContent=T.saved;toast(T.saved,()=>{db.entries=db.entries.filter(x=>x!==e);save();b.disabled=false;b.textContent=T.keepVerse})},
-  wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();save();put(DRAFT,null);putLock(null);go('home')},
+  wipe(){if(!sure){sure=true;return render()}sure=false;if(me)signOut(true);db=fresh();keepHd(null);save();put(DRAFT,null);putLock(null);go('home')},
   samples(){const s=sample();change(()=>{db.subjects.push(...s.subjects.filter(x=>!subj(x.id)));db.entries.push(...s.entries.filter(x=>!entry(x.id)))});go('home')},
   async backup(){
     const name=`dear-father-${today()}.json`,ink={};for(const id of inkIds()){const v=await inkGet(id);if(v)ink[id]=v}
@@ -1659,6 +1706,7 @@ $('#app').addEventListener('click',ev=>{
 function chips(b){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);($('#list').innerHTML=list(),showInks())}
 function render2(){const y=main.scrollTop;main.innerHTML=form();main.scrollTop=y;mountPaper();showVoices()}
 main.addEventListener('input',ev=>{
+  if(ev.target.id==='heart-t'){keepHd(ev.target.value);return}
   if(ev.target.id==='my-name'){setPref('name',ev.target.value);return}
   if(ev.target.id==='ac-email'){ac.email=ev.target.value;return}
   if(ev.target.id==='q'){F.q=ev.target.value;($('#list').innerHTML=list(),showInks());return}
@@ -1677,8 +1725,9 @@ main.addEventListener('change',async ev=>{
     const b=JSON.stringify(db);
     for(const s of n.subjects)if(!subj(s.id)){const k=n.cats.find(x=>x.id===s.cat);if(k&&!cat(k.id))db.cats.push(k);db.subjects.push(s)}
     for(const e of n.entries){const o=entry(e.id),k=n.cats.find(x=>x.id===e.topic);if(k&&!cat(k.id))db.cats.push(k);if(!o){db.entries.push(e);c++}else if(e.updated>o.updated){db.entries[db.entries.indexOf(o)]=e;c++}}
+    const h=n.heart,was=db.heart,took=h&&(!was||h.updated>was.updated&&h.text!==was.text);if(took){if(was)heartToPage(was);db.heart=h}
     if(!save()){db=JSON.parse(b);return}
-    toast(c?T.added(T.unit(c,'page')):T.same);
+    toast(c?T.added(T.unit(c,'page')):took?T.saved:T.same);
   }catch{toast(T.badFile)}
   ev.target.value='';
 });
@@ -1706,7 +1755,7 @@ main.addEventListener('keydown',ev=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){flushInk();left=Date.now();if(!locked&&lockOf()){const b=$('#lock');b.hidden=false;b.className='veil';b.innerHTML=''}return}
   if(!locked&&lockOf()){if(Date.now()-left>AWAY)lockNow();else $('#lock').hidden=true}else if(locked)drawLock();
-  if(at==='home')render();later(200)}); // the app can stay open from morning to night
+  if(at==='home'&&!typing())render();later(200)}); // the app can stay open from morning to night
 addEventListener('online',()=>later(500));
 addEventListener('storage',ev=>{if(ev.key===SIGNED&&CLOUD){me=jread(SIGNED);if(at==='account'||at==='more')render()}
   if(ev.key===KEY&&!D){load();render()}});
