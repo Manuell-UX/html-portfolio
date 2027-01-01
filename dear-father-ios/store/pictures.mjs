@@ -1,5 +1,6 @@
 import{createRequire}from'node:module';import{readFileSync,writeFileSync}from'node:fs';import http from'node:http';const{chromium}=createRequire('/opt/')('playwright');
 import{fileURLToPath}from'node:url';import{mkdirSync}from'node:fs';
+// Apple asks for the medium iPhone size: shrink the iphone-*.png files from 1320x2868 to 1206x2622 before uploading. The iPad size is right as it is.
 // Makes the App Store pictures from the iPhone app's own pages, with example prayers: node build-web.mjs && node store/pictures.mjs <folder>
 const here=n=>fileURLToPath(new URL(n,import.meta.url)),OUT=process.argv[2],W=here('../www/'),STUB=readFileSync(here('pretend-phone.js'),'utf8'),samples=JSON.parse(readFileSync(here('example-pages.json')));mkdirSync(OUT,{recursive:true});
 const ty={html:'text/html',js:'text/javascript',css:'text/css',png:'image/png',woff2:'font/woff2'};
