@@ -1,2 +1,3 @@
 Change this file on a claude/ branch to sign the app and send it to TestFlight.
 1: version 1.0, first try, 2027-01-01
+2: version 1.0 again, with its own bell for reminders and Save always in view, 2027-01-01
