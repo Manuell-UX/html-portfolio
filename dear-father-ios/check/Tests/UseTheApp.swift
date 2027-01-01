@@ -71,6 +71,31 @@ final class UseTheApp: XCTestCase {
         see("Lord, thank You"); shot("6-journal"); print("SEEN page kept after closing")
     }
 
+    /// A reminder two minutes ahead really arrives on a locked phone.
+    func test7Ring() {
+        start("en")
+        ready(); app.webViews.links["Journal"].firstMatch.tap()
+        see("Lord, thank You"); app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Lord, thank You")).allElementsBoundByIndex.last!.tap(); sleep(1)
+        let change = app.webViews.buttons["Change"].firstMatch
+        if change.waitForExistence(timeout: 5) { press("Change") } else { press("Remind me to pray") }
+        let save = find("Save the reminder"); for _ in 0..<4 where !save.isHittable { app.swipeUp() }
+        sleep(1); shot("16-time")
+        let typed = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == 'Time' OR value CONTAINS '7:00'")).allElementsBoundByIndex
+        for e in typed { print("SEEN time box \(e.elementType.rawValue) \(e.label) \(e.value ?? "")") }
+        typed.last!.tap(); sleep(2); shot("16-wheel")
+        let when = Date().addingTimeInterval(150), f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX")
+        let wheels = app.pickerWheels; print("SEEN wheels \(wheels.count)")
+        for (i, part) in ["h", "mm", "a"].enumerated() where i < wheels.count { f.dateFormat = part; wheels.element(boundBy: i).adjust(toPickerWheelValue: f.string(from: when)) }
+        f.dateFormat = "h:mm a"; print("SEEN asked for \(f.string(from: when))"); shot("16-set")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap(); sleep(1)
+        press("Save the reminder"); allow(); _ = find("Your phone will ring"); sleep(2); shot("17-saved")
+        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")); sleep(2)
+        let bell = phone.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Time to pray'")).firstMatch
+        let came = bell.waitForExistence(timeout: 200); shot("17-ring")
+        XCTAssert(came, "the reminder never arrived"); print("SEEN the reminder arrived")
+        XCUIDevice.shared.press(.home); sleep(1); app.activate()
+    }
+
     /// The prayer at the top of Home changes, and the old one is found in the Journal.
     func test6Heart() {
         start("en")
