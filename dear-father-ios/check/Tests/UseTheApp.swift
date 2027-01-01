@@ -78,12 +78,12 @@ final class UseTheApp: XCTestCase {
         for (i, words) in ["Hold my family close tonight.", "Thank You for peace at home."].enumerated() {
             press(i == 0 ? "Add a prayer from my heart" : "Edit: Prayer of my heart")
             let box = app.webViews.textViews.firstMatch
-            XCTAssert(box.waitForExistence(timeout: 10)); box.tap(); sleep(1)
+            XCTAssert(box.waitForExistence(timeout: 10)); sleep(2) // the app opens the keyboard itself, with the cursor after the last word
             if i == 1 { box.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 40)) }
             box.typeText(words); shot("13-heart-\(i)")
             press("Save"); see(words); sleep(1)
         }
-        shot("14-heart")
+        app.swipeUp(); sleep(1); shot("14-heart-moved")
         app.webViews.links["Journal"].firstMatch.tap()
         see("Hold my family"); shot("15-heart-journal"); print("SEEN old prayer of the heart in the Journal")
     }
